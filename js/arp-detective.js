@@ -6,7 +6,7 @@
   const stageElement = document.querySelector('.game-stage');
   const ui = Object.fromEntries([
     'gameHud', 'objectiveText', 'objectiveSub', 'interactionPrompt', 'sceneCaption',
-    'menuScreen', 'introScreen', 'devicePanel', 'deviceTitle', 'deviceEyebrow',
+    'menuScreen', 'chapterSelectScreen', 'extraBriefScreen', 'introScreen', 'devicePanel', 'deviceTitle', 'deviceEyebrow',
     'deviceData', 'deviceNote', 'deviceEvidenceStatus', 'casePanel', 'candidateRecords',
     'caseFeedback', 'caseStatus', 'inventoryPanel', 'evidenceList', 'inventoryCount',
     'novaPanel', 'novaMessage', 'pauseScreen',
@@ -27,12 +27,53 @@
     { x: 2310, y: 360, width: 160, height: 16 },
     { x: 2780, y: 390, width: 140, height: 16 }
   ];
-  const devices = [
-    { id: 'pcA', name: 'PC-A', x: 420, ip: '192.168.1.10', mac: 'AA:AA:AA:AA:AA:10', kind: 'source' },
-    { id: 'pcC', name: 'PC-C', x: 1320, ip: '192.168.1.30', mac: 'CC:CC:CC:CC:CC:30', kind: 'candidate' },
-    { id: 'pcD', name: 'PC-D', x: 2050, ip: '192.168.1.40', mac: 'DD:DD:DD:DD:DD:40', kind: 'candidate' },
-    { id: 'pcB', name: 'PC-B', x: 2730, ip: '192.168.1.20', mac: 'BB:BB:BB:BB:BB:20', kind: 'candidate' }
-  ];
+  let devices = [];
+
+  function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function randomMac() {
+    const bytes = Array.from({ length: 6 }, () => randomInt(0, 255).toString(16).padStart(2, '0'));
+    return bytes.join(':').toUpperCase();
+  }
+
+  function uniqueRandomIPv4(base, count, exclude = []) {
+    const results = [];
+    const used = new Set(exclude);
+    while (results.length < count) {
+      const value = randomInt(10, 254);
+      const ip = `${base}.${value}`;
+      if (used.has(ip)) continue;
+      used.add(ip);
+      results.push(ip);
+    }
+    return results;
+  }
+
+  function buildChapterOneScenario() {
+    const targetIp = `${'192.168.1'}.${randomInt(20, 254)}`;
+    const candidateDeviceIds = ['pcB', 'pcC', 'pcD'];
+    const correctDeviceId = candidateDeviceIds[randomInt(0, candidateDeviceIds.length - 1)];
+    const otherIpPool = uniqueRandomIPv4('192.168.1', 3, [targetIp]);
+    const macPool = Array.from({ length: 4 }, () => randomMac());
+    const uniqueMacs = Array.from(new Set(macPool));
+    while (uniqueMacs.length < 4) uniqueMacs.push(randomMac());
+    const assigned = [
+      { id: 'pcA', name: 'PC-A', x: 420, ip: '192.168.1.10', mac: uniqueMacs[0], kind: 'source' },
+      { id: 'pcC', name: 'PC-C', x: 1320, ip: correctDeviceId === 'pcC' ? targetIp : otherIpPool[0], mac: uniqueMacs[1], kind: 'candidate' },
+      { id: 'pcD', name: 'PC-D', x: 2050, ip: correctDeviceId === 'pcD' ? targetIp : otherIpPool[1], mac: uniqueMacs[2], kind: 'candidate' },
+      { id: 'pcB', name: 'PC-B', x: 2730, ip: correctDeviceId === 'pcB' ? targetIp : otherIpPool[2], mac: uniqueMacs[3], kind: 'candidate' }
+    ];
+    const correctDevice = assigned.find((device) => device.id === correctDeviceId);
+    const targetMac = correctDevice.mac;
+    return {
+      targetIp,
+      targetMac,
+      correctDeviceId,
+      devices: assigned
+    };
+  }
   const collectibles = [
     { id: 'clueIp', x: 750, y: WORLD.floor - 18, type: 'clue', title: 'Addressing note', description: 'An IP address identifies a device interface logically on an IP network.' },
     { id: 'clueFrame', x: 1640, y: WORLD.floor - 18, type: 'clue', title: 'Frame checklist', description: 'An Ethernet frame needs a destination MAC for delivery on the local link.' },
@@ -44,7 +85,8 @@
     mode: 'menu', started: false, player: { x: 115, y: WORLD.floor - PLAYER_HEIGHT, vx: 0, vy: 0, grounded: true, facing: 1, frame: 0 },
     cameraX: 0, lastTime: 0, dpr: 1, width: 0, height: 0, elapsed: 0,
     inspected: new Set(), foundClues: new Set(), caseSolved: false, activeTarget: null,
-    toastTimer: 0, novaTimer: 0, interactionLock: false, doorOpenProgress: 0
+    toastTimer: 0, novaTimer: 0, interactionLock: false, doorOpenProgress: 0,
+    caseTargetIp: '192.168.1.20', caseCorrectDeviceId: 'pcB', caseCorrectMac: 'BB:BB:BB:BB:BB:20', sessionId: null
   };
 
   function resizeCanvas() {
@@ -82,6 +124,8 @@
 
   function renderUI() {
     ui.menuScreen.hidden = state.mode !== 'menu';
+    ui.chapterSelectScreen.hidden = state.mode !== 'chapter-select';
+    ui.extraBriefScreen.hidden = state.mode !== 'extra-brief';
     ui.introScreen.hidden = state.mode !== 'intro';
     ui.devicePanel.hidden = state.mode !== 'device';
     ui.casePanel.hidden = state.mode !== 'case';
@@ -167,11 +211,11 @@
     ui.deviceTitle.textContent = device.name;
     ui.deviceEyebrow.textContent = device.kind === 'source' ? 'NEXUS ENDPOINT · SOURCE WORKSTATION' : 'NEXUS ENDPOINT · DEVICE INSPECTION';
     const rows = device.kind === 'source'
-      ? [['DEVICE NAME', device.name], ['IP ADDRESS', device.ip], ['MAC ADDRESS', device.mac], ['DESTINATION IP', '192.168.1.20'], ['DESTINATION MAC', 'UNKNOWN']]
+      ? [['DEVICE NAME', device.name], ['IP ADDRESS', device.ip], ['MAC ADDRESS', device.mac], ['DESTINATION IP', state.caseTargetIp], ['DESTINATION MAC', 'UNKNOWN']]
       : [['DEVICE NAME', device.name], ['IP ADDRESS', device.ip], ['MAC ADDRESS', device.mac], ['NETWORK', '192.168.1.0 / 24']];
     ui.deviceData.innerHTML = rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
     ui.deviceNote.textContent = device.kind === 'source'
-      ? 'PC-A knows the destination IP but has no destination MAC. An Ethernet frame needs that link-layer address before it can be sent.'
+      ? `PC-A knows the destination IP but has no destination MAC. An Ethernet frame needs that link-layer address before it can be sent.`
       : 'Record the IP and MAC together. Compare the IP against PC-A’s destination before deciding this device is the match.';
     ui.deviceEvidenceStatus.textContent = 'DEVICE RECORD SAVED TO NOTEBOOK';
   }
@@ -182,7 +226,7 @@
       const inspected = state.inspected.has(device.id);
       return `<article class="candidate-card" data-candidate="${device.id}"><strong>${device.name}</strong><code>${inspected ? device.ip : 'NOT INSPECTED'}</code><button type="button" data-compare="${device.id}" ${inspected ? '' : 'disabled'}>${inspected ? 'PIN RECORD' : 'LOCKED'}</button></article>`;
     }).join('');
-    ui.caseFeedback.textContent = 'Each device record is evidence. Match its IP before trusting the MAC.';
+    ui.caseFeedback.textContent = `Each device record is evidence. Match its IP before trusting the MAC. The destination from PC-A is ${state.caseTargetIp}.`;
     ui.caseStatus.textContent = 'CASE BOARD READY';
   }
 
@@ -251,17 +295,17 @@
     if (!device || !state.inspected.has(device.id)) return;
     const card = ui.candidateRecords.querySelector(`[data-candidate="${deviceId}"]`);
     const button = card.querySelector('button');
-    if (device.ip === '192.168.1.20') {
+    if (device.ip === state.caseTargetIp) {
       card.classList.add('is-right');
       button.textContent = 'MATCH CONFIRMED';
       button.disabled = true;
-      ui.caseFeedback.textContent = `${device.name} has the exact destination IP. Its MAC belongs to that endpoint, so pinning this record resolves the case.`;
+      ui.caseFeedback.textContent = `${device.name} has the exact destination IP. Its MAC (${device.mac}) belongs to that endpoint, so pinning this record resolves the case.`;
       ui.caseStatus.textContent = 'DESTINATION VERIFIED';
       state.caseSolved = true;
       window.setTimeout(restoreCommunication, 900);
     } else {
       card.classList.add('is-wrong');
-      ui.caseFeedback.textContent = `Not this one: ${device.ip} does not match PC-A’s destination 192.168.1.20. Keep the record and compare another device.`;
+      ui.caseFeedback.textContent = `Not this one: ${device.ip} does not match PC-A’s destination ${state.caseTargetIp}. Keep the record and compare another device.`;
       ui.caseStatus.textContent = 'MISMATCH · KEEP INVESTIGATING';
       showNova('NOVA: Good investigation, wrong match. The IP identifies the endpoint; compare the exact destination value again.');
       window.setTimeout(() => card.classList.remove('is-wrong'), 550);
@@ -271,6 +315,7 @@
   function restoreCommunication() {
     if (!state.caseSolved || state.mode !== 'case') return;
     state.mode = 'success';
+    window.ArpChapters?.complete(1);
     renderUI();
   }
 
@@ -308,6 +353,11 @@
   }
 
   function resetGame(mode = 'intro') {
+    const scenario = buildChapterOneScenario();
+    state.caseTargetIp = scenario.targetIp;
+    state.caseCorrectDeviceId = scenario.correctDeviceId;
+    state.caseCorrectMac = scenario.targetMac;
+    devices = scenario.devices;
     state.mode = mode;
     state.started = mode !== 'intro';
     state.player = { x: 115, y: WORLD.floor - PLAYER_HEIGHT, vx: 0, vy: 0, grounded: true, facing: 1, frame: 0 };
@@ -581,6 +631,10 @@
     const delta = Math.min((timestamp - (state.lastTime || timestamp)) / 1000, .04);
     state.lastTime = timestamp;
     state.elapsed += delta;
+    if (state.mode === 'advanced') {
+      requestAnimationFrame(frame);
+      return;
+    }
     if (state.inspected.has('pcA')) state.doorOpenProgress = Math.min(1, state.doorOpenProgress + delta * 1.6);
     if (state.mode === 'playing') {
       movePlayer(delta);
@@ -597,9 +651,28 @@
     renderUI();
   }
 
-  document.getElementById('newGameButton').addEventListener('click', () => resetGame('intro'));
+  document.getElementById('newGameButton').addEventListener('click', () => {
+    state.started = false;
+    state.mode = 'chapter-select';
+    renderUI();
+    window.ArpChapters?.refreshSelection();
+  });
+  document.getElementById('resetProgressButton')?.addEventListener('click', () => window.resetAllProgress?.());
+  document.getElementById('finishChapterSelect').addEventListener('click', () => {
+    state.mode = 'chapter-select';
+    state.started = false;
+    renderUI();
+    window.ArpChapters?.refreshSelection();
+  });
+  document.getElementById('finishChapterReplay').addEventListener('click', () => window.replayArpExtraChapter?.());
+  document.getElementById('chapterSelectButton').addEventListener('click', () => window.showArpChapterSelection?.());
+  document.getElementById('extraBriefBegin').addEventListener('click', () => window.startArpExtraChapter?.(state.extraChapter));
+  document.getElementById('extraBriefBack').addEventListener('click', () => window.showArpChapterSelection?.());
   document.getElementById('enterOfficeButton').addEventListener('click', startPlaying);
-  document.getElementById('pauseButton').addEventListener('click', () => { if (state.mode === 'playing') showPanel('paused'); });
+  document.getElementById('pauseButton').addEventListener('click', () => {
+    if (state.mode === 'advanced') return;
+    if (state.mode === 'playing') showPanel('paused');
+  });
   document.getElementById('resumeButton').addEventListener('click', () => { state.mode = 'playing'; renderUI(); });
   document.getElementById('restartButton').addEventListener('click', () => resetGame('intro'));
   document.getElementById('playAgainButton').addEventListener('click', () => resetGame('intro'));
@@ -615,7 +688,65 @@
     if (button && !button.disabled) compareEvidence(button.dataset.compare);
   });
 
+  window.startArpExtraChapter = (chapter) => {
+    state.mode = 'advanced';
+    state.started = true;
+    keys.clear();
+    renderUI();
+    window.dispatchEvent(new CustomEvent('arp-extra-chapter-start', { detail: { chapter } }));
+  };
+  state.extraChapter = 0;
+  window.openArpExtraBrief = (chapter) => {
+    state.extraChapter = chapter;
+    state.started = false;
+    state.mode = 'extra-brief';
+    renderUI();
+    window.dispatchEvent(new CustomEvent('arp-extra-chapter-brief', { detail: { chapter } }));
+  };
+  window.startArpChapterOne = () => {
+    const scenario = buildChapterOneScenario();
+    state.caseTargetIp = scenario.targetIp;
+    state.caseCorrectDeviceId = scenario.correctDeviceId;
+    state.caseCorrectMac = scenario.targetMac;
+    devices = scenario.devices;
+    state.started = false;
+    state.mode = 'intro';
+    document.getElementById('chapterHeading').innerHTML = '<span class="live-dot"></span> CHAPTER 01 <i></i> THE MISSING ADDRESS';
+    document.getElementById('footerChapterLabel').innerHTML = 'ARP DETECTIVE <i>·</i> CHAPTER 01';
+    renderUI();
+    window.dispatchEvent(new CustomEvent('arp-extra-chapter-stop'));
+  };
+  window.showArpChapterSelection = () => {
+    state.started = false;
+    state.mode = 'chapter-select';
+    renderUI();
+    window.ArpChapters?.refreshSelection();
+    window.dispatchEvent(new CustomEvent('arp-extra-chapter-stop'));
+  };
+
+  window.resetAllProgress = () => {
+    const confirmed = window.confirm('Reset all saved ARP Detective progress and investigation history? This cannot be undone.');
+    if (!confirmed) return;
+    if (window.ArpChapters?.resetAllProgress) {
+      window.ArpChapters.resetAllProgress();
+    } else {
+      localStorage.removeItem('arp-detective-progress-v1');
+      localStorage.removeItem('arp-detective-history-v1');
+      localStorage.removeItem('arp-detective-session-v1');
+    }
+    window.ArpChapters?.refreshSelection();
+    const scenario = buildChapterOneScenario();
+    state.caseTargetIp = scenario.targetIp;
+    state.caseCorrectDeviceId = scenario.correctDeviceId;
+    state.caseCorrectMac = scenario.targetMac;
+    devices = scenario.devices;
+    state.started = false;
+    state.mode = 'menu';
+    renderUI();
+  };
+
   window.addEventListener('keydown', (event) => {
+    if (state.mode === 'advanced') return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     if (['ArrowLeft', 'ArrowRight', ' ', 'ArrowUp'].includes(event.key)) event.preventDefault();
     if (event.key === 'Escape') {

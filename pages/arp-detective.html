@@ -7,14 +7,16 @@
   <title>ARP Detective: The Missing Address | NETLAB</title>
   <link rel="stylesheet" href="../css/arp-detective.css">
   <link rel="stylesheet" href="../css/arp-evidence.css">
+  <link rel="stylesheet" href="../css/arp-chapters.css">
   <script src="../js/arp-detective.js" defer></script>
+  <script src="../js/arp-chapters.js" defer></script>
 </head>
 <body class="arp-page">
   <main class="game-shell" aria-label="ARP Detective game">
     <header class="game-topbar">
       <a class="back-link" href="../index.html" aria-label="Back to NETLAB">← <span>NETLAB</span></a>
       <div class="game-brand"><span class="brand-symbol">N</span><span>NEXUS <b>CYBER SYSTEMS</b></span></div>
-      <div class="chapter-label"><span class="live-dot"></span> CHAPTER 01 <i></i> THE MISSING ADDRESS</div>
+      <div class="chapter-label" id="chapterHeading"><span class="live-dot"></span> CHAPTER 01 <i></i> THE MISSING ADDRESS</div>
     </header>
 
     <section class="game-stage" aria-label="Game scene">
@@ -33,13 +35,34 @@
           <p class="menu-subtitle">A network mystery is waiting to be solved.</p>
           <div class="menu-divider"></div>
           <p class="chapter-intro"><span class="chapter-number">01</span><span><b>THE MISSING ADDRESS</b><small>PC-A knows where the message needs to go.<br>It doesn't know how to reach it.</small></span></p>
-          <button class="primary-button" id="newGameButton">START INVESTIGATION <span aria-hidden="true">↗</span></button>
+          <button class="primary-button" id="newGameButton">CHOOSE CHAPTER <span aria-hidden="true">↗</span></button>
           <p class="menu-footnote">CHAPTER ONE · SINGLE PLAYER · LOCAL SIMULATION</p>
         </div>
         <div class="menu-art" aria-hidden="true">
           <div class="art-window"><span class="window-top"><i></i><i></i><i></i><b>NETWORK // UNRESOLVED</b></span><div class="art-workspace"><div class="art-monitor"><span>PC-A</span><i></i><b>?</b></div><div class="art-cable"></div><div class="art-monitor distant"><span>UNKNOWN</span><i></i><b>···</b></div><div class="art-floor"></div><div class="art-detective"><i></i><b></b></div><span class="art-pin">IP ≠ MAC</span></div></div>
           <div class="art-note note-a">DESTINATION IP<br><b>192.168.1.20</b></div><div class="art-note note-b">DESTINATION MAC<br><b>NOT FOUND</b></div>
         </div>
+      </section>
+
+      <section class="screen-panel chapter-select-screen" id="chapterSelectScreen" hidden>
+        <p class="panel-kicker"><span class="live-dot"></span> FIELD CASES · NEXUS CYBER SYSTEMS</p>
+        <h2>Select an <em>investigation.</em></h2>
+        <div class="chapter-list">
+          <button class="chapter-choice" data-select-chapter="1"><span class="chapter-choice-number">01</span><span class="chapter-choice-copy"><b>THE MISSING ADDRESS</b><small>Trace an IP address to its MAC address.</small></span><span class="chapter-choice-state" data-chapter-state="1">AVAILABLE</span></button>
+          <button class="chapter-choice" data-select-chapter="2"><span class="chapter-choice-number">02</span><span class="chapter-choice-copy"><b>THE BROADCAST MYSTERY</b><small>Follow an ARP Request across the local network.</small></span><span class="chapter-choice-state" data-chapter-state="2">LOCKED</span></button>
+          <button class="chapter-choice" data-select-chapter="3"><span class="chapter-choice-number">03</span><span class="chapter-choice-copy"><b>THE DEVICE THAT ANSWERED</b><small>Investigate valid, missing, and stale cache entries.</small></span><span class="chapter-choice-state" data-chapter-state="3">LOCKED</span></button>
+        </div>
+        <p class="chapter-progress-note" id="chapterProgressNote">Progress is saved on this browser.</p>
+        <button class="text-button reset-progress-button" id="resetProgressButton" type="button">RESET ALL PROGRESS</button>
+      </section>
+
+      <section class="screen-panel extra-brief-screen" id="extraBriefScreen" hidden>
+        <p class="panel-kicker" id="extraBriefKicker">NEXUS CYBER SYSTEMS · FIELD BRIEF</p>
+        <h2 id="extraBriefTitle">New investigation</h2>
+        <p class="intro-text" id="extraBriefCopy"></p>
+        <div class="nova-brief"><span class="nova-avatar">N</span><p id="extraBriefNova"></p></div>
+        <button class="primary-button" id="extraBriefBegin">ENTER THE LAB <span>→</span></button>
+        <button class="text-button extra-brief-back" id="extraBriefBack">← CHAPTER SELECT</button>
       </section>
 
       <section class="screen-panel intro-screen" id="introScreen" hidden>
@@ -73,6 +96,19 @@
         <div class="dialog-footer"><span class="evidence-status" id="inventoryCount">NO EVIDENCE COLLECTED</span><button class="text-button" data-close>RETURN TO OFFICE <span>↗</span></button></div>
       </section>
 
+      <section class="game-dialog extra-dialog" id="extraDialog" hidden aria-labelledby="extraDialogTitle">
+        <div class="dialog-header"><div><p class="panel-kicker" id="extraDialogEyebrow">NEXUS NETWORK INVESTIGATION</p><h2 id="extraDialogTitle">Investigation</h2></div><button class="icon-button" id="extraDialogClose" aria-label="Close investigation panel">×</button></div>
+        <div class="extra-dialog-content" id="extraDialogContent"></div>
+        <div class="extra-dialog-actions" id="extraDialogActions"></div>
+      </section>
+
+      <section class="screen-panel chapter-finish-screen" id="chapterFinishScreen" hidden>
+        <div class="success-seal"><span>✓</span></div><p class="panel-kicker" id="chapterFinishKicker">CHAPTER COMPLETE</p>
+        <h2 id="chapterFinishTitle">Mission<br><em>complete.</em></h2>
+        <p class="success-copy" id="chapterFinishCopy"></p>
+        <div class="chapter-finish-actions"><button class="primary-button" id="finishChapterSelect">CHAPTER SELECT <span>→</span></button><button class="secondary-button" id="finishChapterReplay">REPLAY CHAPTER</button></div>
+      </section>
+
       <section class="nova-panel" id="novaPanel" hidden aria-live="polite"><div class="nova-avatar">N</div><div><p class="nova-name">NOVA <span>FIELD ASSISTANT</span></p><p id="novaMessage"></p></div><button class="icon-button" data-close aria-label="Dismiss NOVA hint">×</button></section>
 
       <section class="screen-panel pause-screen" id="pauseScreen" hidden>
@@ -85,10 +121,11 @@
         <div class="success-cache"><span class="cache-led"></span><span><b>PC-A ARP CACHE</b><small>192.168.1.20 → BB:BB:BB:BB:BB:20</small></span><span class="cache-state">RECORDED</span></div>
         <p class="success-learning">ARP resolves an IPv4 address to a local MAC address. With that mapping, PC-A can build its Ethernet frame.</p>
         <button class="primary-button" id="playAgainButton">PLAY CHAPTER AGAIN <span>↻</span></button>
+        <button class="secondary-button" id="chapterSelectButton">CHAPTER SELECT</button>
       </section>
       <div class="toast" id="toast" role="status" hidden></div>
     </section>
-    <footer class="game-footer"><span>ARP DETECTIVE <i>·</i> CHAPTER 01</span><span class="footer-keys"><kbd>←</kbd><kbd>→</kbd> MOVE <kbd>SPACE</kbd> JUMP <kbd>E</kbd> INTERACT <kbd>I</kbd> EVIDENCE <kbd>H</kbd> HINT <kbd>ESC</kbd> PAUSE</span><span>SIMULATED NETWORK · NO PACKETS SENT</span></footer>
+    <footer class="game-footer"><span id="footerChapterLabel">ARP DETECTIVE <i>·</i> CHAPTER 01</span><span class="footer-keys"><kbd>←</kbd><kbd>→</kbd> MOVE <kbd>SPACE</kbd> JUMP <kbd>E</kbd> INTERACT <kbd>I</kbd> EVIDENCE <kbd>H</kbd> HINT <kbd>ESC</kbd> PAUSE</span><span>SIMULATED NETWORK · NO PACKETS SENT</span></footer>
   </main>
 </body>
 </html>
