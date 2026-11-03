@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congestion Control Algorithm Laboratory</title>
+    <link rel="stylesheet" href="../css/congestion-lab.css">
+</head>
+
+<body class="lab">
+
+<header>
+    <div class="logo">NETLAB <span> / UNIT 3</span></div>
+    <a href="unit-3.html" class="home-link">← Back to Unit 3</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <p class="eyebrow">COMPUTER NETWORKS · INTERACTIVE LAB</p>
+        <h1>Congestion Control<br><span>Algorithm Laboratory</span></h1>
+        <p>
+            Configure network traffic, conduct experiments and compare
+            how different traffic-shaping mechanisms regulate packet flow.
+        </p>
+    </section>
+
+    <!-- EXPERIMENT CONFIGURATION -->
+
+    <section class="panel">
+        <p class="eyebrow">EXPERIMENT SETUP</p>
+        <h2>Configure Network Conditions</h2>
+
+        <div class="controls">
+
+            <label>
+                Guided experiment
+                <select id="scenario">
+                    <option value="normal">1. Normal traffic</option>
+                    <option value="burst">2. Sudden traffic burst</option>
+                    <option value="shortage">3. Token shortage</option>
+                </select>
+            </label>
+
+            <label>
+                Arrival Rate
+                <b><span id="av">3</span> packets/tick</b>
+                <input id="arrival" type="range" min="1" max="12" value="3">
+            </label>
+
+            <label>
+                Link Capacity
+                <b><span id="lv">5</span> packets/tick</b>
+                <input id="link" type="range" min="1" max="10" value="5">
+            </label>
+
+            <label>
+                Leaky Bucket Output Rate
+                <b><span id="leakValue">3</span> packets/tick</b>
+                <input id="leakRate" type="range" min="1" max="10" value="3">
+            </label>
+
+            <label>
+                Queue Capacity
+                <b><span id="qv">12</span> packets</b>
+                <input id="queueCap" type="range" min="4" max="30" value="12">
+            </label>
+
+            <label>
+                Token Bucket Capacity
+                <b><span id="bv">8</span> tokens</b>
+                <input id="bucketCap" type="range" min="2" max="20" value="8">
+            </label>
+
+            <label>
+                Token Generation Rate
+                <b><span id="tv">3</span> tokens/tick</b>
+                <input id="tokenRate" type="range" min="1" max="10" value="3">
+            </label>
+
+        </div>
+
+        <p id="experimentNote" class="experiment-note" aria-live="polite"></p>
+
+        <div class="actions">
+            <div class="mode-switch" role="group" aria-label="Operating mode">
+                <button id="stepMode" class="mode-button" aria-pressed="true">Step-by-Step</button>
+                <button id="autoMode" class="mode-button" aria-pressed="false">Automatic</button>
+            </div>
+            <div id="stepControls">
+                <button id="next" class="primary-button">Next Step</button>
+            </div>
+            <div id="autoControls" hidden>
+                <button id="run" class="primary-button">Run</button>
+                <button id="pause" class="secondary-button" disabled>Pause</button>
+                <button id="resume" class="secondary-button" disabled>Resume</button>
+                <label class="speed-control">
+                    Step duration
+                    <b><span id="speedValue">450</span> ms</b>
+                    <input id="speed" type="range" min="200" max="1000" step="50" value="450">
+                </label>
+            </div>
+            <button id="reset">Reset</button>
+            <span id="status">Ready</span>
+        </div>
+    </section>
+
+    <section class="panel explanation-panel" aria-live="polite">
+        <div>
+            <p class="eyebrow">LIVE OPERATION · <span id="tickLabel">TICK 0 / 24</span></p>
+            <h2 id="explanationTitle">Ready to start</h2>
+            <p id="explanationText">Choose an experiment, then advance one operation or run the simulation automatically.</p>
+        </div>
+        <div class="operation-order">
+            <span>1 Arrivals</span><span>2 Queue / drops</span><span>3 Generate tokens</span><span>4 Transmit</span>
+        </div>
+    </section>
+
+    <!-- MECHANISM COMPARISON -->
+
+    <section class="cards">
+
+        <article class="panel">
+            <p class="eyebrow">MECHANISM A</p>
+            <h2>Leaky Bucket</h2>
+
+            <p>
+                Packets enter a finite queue and leave at a fixed rate.
+                New packets are dropped if the queue is full.
+            </p>
+
+            <div class="network" id="leakyNetwork">
+                <div class="network-stages">
+                    <div class="network-node" data-role="sender">Sender<small>traffic source</small></div>
+                    <div class="network-node incoming-node" data-role="incoming">Incoming<strong id="li">0</strong><small>this tick</small></div>
+                    <div class="network-node queue-node" data-role="queue">Finite queue
+                        <div id="lQueuePackets" class="queue-packets" aria-label="Leaky Bucket waiting packets"></div>
+                        <strong id="lq">0 / 12</strong>
+                    </div>
+                    <div class="network-node link-node" data-role="link">Link<strong id="lo">0 / 5</strong><small>packets / tick</small></div>
+                    <div class="network-node receiver-node" data-role="receiver">Receiver<strong id="ld">0</strong><small>delivered total</small></div>
+                </div>
+                <div class="packet-layer" aria-hidden="true"></div>
+                <div class="drop-bin" data-role="drop">Drop bin <strong id="lx">0</strong></div>
+                <div class="queue-level" aria-label="Queue occupancy">
+                    <span>Queue fill</span><div class="level-track"><div id="lf"></div></div>
+                    <b id="lo">Output: 0</b>
+                </div>
+            </div>
+
+                <div>Incoming this tick<strong id="lIncomingMetric">0</strong></div>
+                <div>Waiting now<strong id="lr">0</strong></div>
+                <div>Transmitted this tick<strong id="lOutputMetric">0</strong></div>
+                <div>Dropped total<strong id="lDropMetric">0</strong></div>
+                <div>Queued<strong id="lr">0</strong></div>
+            </div>
+        </article>
+
+        <article class="panel">
+            <p class="eyebrow">MECHANISM B</p>
+            <h2>Token Bucket</h2>
+
+            <p>
+                Tokens accumulate up to a limit. Sending a packet consumes
+                one token, allowing controlled bursts when tokens are available.
+            </p>
+
+            <div class="network" id="tokenNetwork">
+                <div class="network-stages">
+                    <div class="network-node" data-role="sender">Sender<small>traffic source</small></div>
+                    <div class="network-node incoming-node" data-role="incoming">Incoming<strong id="bi">0</strong><small>this tick</small></div>
+                    <div class="network-node queue-node" data-role="queue">Finite queue
+                        <div id="bQueuePackets" class="queue-packets" aria-label="Token Bucket waiting packets"></div>
+                        <strong id="br">0 / 12</strong>
+                    </div>
+                    <div class="network-node link-node" data-role="link">Link<strong id="bo">0 / 5</strong><small>packets / tick</small></div>
+                    <div class="network-node receiver-node" data-role="receiver">Receiver<strong id="bd">0</strong><small>delivered total</small></div>
+                </div>
+                <div class="packet-layer" aria-hidden="true"></div>
+                <div class="drop-bin" data-role="drop">Drop bin <strong id="bx">0</strong></div>
+                <div class="queue-level" aria-label="Queue occupancy">
+                    <span>Queue fill</span><div class="level-track"><div id="bf"></div></div>
+                </div>
+            </div>
+
+            <div class="token-status">
+                <div class="token-feed" data-role="tokenSource">Generator<strong>+<span id="tokenRateReadout">3</span> / tick</strong></div>
+                <div class="jar" data-role="tokens">
+                    <div id="dots"></div>
+                    <span id="bt">8 / 8 tokens</span>
+                </div>
+                <div class="token-details">
+                    <strong>Available tokens</strong>
+                    <span id="tokenTick">Generated this tick: 0</span>
+                    <span id="tokenGenerated">Generated total: 0</span>
+                    <span id="tokenConsumed">Consumed by packets: 0</span>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <div>Incoming this tick<strong id="bIncomingMetric">0</strong></div>
+                <div>Waiting now<strong id="bWaitingMetric">0</strong></div>
+                <div>Transmitted this tick<strong id="bOutputMetric">0</strong></div>
+                <div>Dropped total<strong id="bDropMetric">0</strong></div>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- TRAFFIC CHART -->
+
+    <section class="panel">
+        <p class="eyebrow">LIVE EXPERIMENT DATA</p>
+        <h2>Traffic Behaviour</h2>
+
+        <div class="legend">
+            <span><i class="legend-dot incoming-color"></i>Incoming packets</span>
+            <span><i class="legend-dot leaky-color"></i>Leaky Bucket output</span>
+            <span><i class="legend-dot token-color"></i>Token Bucket output</span>
+        </div>
+
+        <div class="chart-wrap">
+            <span class="axis-label y-axis-label">Packets / tick</span>
+            <canvas id="chart" height="220" aria-label="Incoming and transmitted packets per tick"></canvas>
+            <span class="axis-label x-axis-label">Simulation tick</span>
+        </div>
+
+        <p id="empty">Run an experiment to generate the chart.</p>
+    </section>
+
+    <section class="panel challenge-panel">
+        <p class="eyebrow">PRACTICE · YOUR TURN</p>
+        <h2>Try a challenge</h2>
+        <div class="challenges">
+            <p><strong>1. Avoid overflow:</strong> Adjust arrival rate and queue capacity. Can you keep drops at zero during the burst?</p>
+            <p><strong>2. Empty the queue:</strong> Raise the link capacity or token generation rate. Which change helps each algorithm?</p>
+            <p><strong>3. Compare bursts:</strong> Increase token storage, then lower it. Watch how many packets leave together and how long recovery takes.</p>
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+
+    <section class="panel">
+        <p class="eyebrow">RESULT ANALYSIS</p>
+        <h2>Compare Outcomes</h2>
+
+        <div class="tablewrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Leaky Bucket</th>
+                        <th>Token Bucket</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Packets Generated</td>
+                        <td id="gl">—</td>
+                        <td id="gt">—</td>
+                    </tr>
+
+                    <tr>
+                        <td>Packets Delivered</td>
+                        <td id="dl">—</td>
+                        <td id="dt">—</td>
+                    </tr>
+
+                    <tr>
+                        <td>Packets Dropped</td>
+                        <td id="xl">—</td>
+                        <td id="xt">—</td>
+                    </tr>
+
+                    <tr>
+                        <td>Remaining Queue</td>
+                        <td id="rl">—</td>
+                        <td id="rt">—</td>
+                    </tr>
+
+                    <tr>
+                        <td>Average Output/Tick</td>
+                        <td id="al">—</td>
+                        <td id="at">—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="analysis" class="analysis">
+            Your experiment interpretation will appear here.
+        </div>
+    </section>
+
+    <!-- LEARNING SECTION -->
+
+    <section class="panel">
+        <p class="eyebrow">CONCEPT NOTES</p>
+        <h2>What Should You Observe?</h2>
+
+        <div class="notes">
+
+            <div>
+                <h3>Leaky Bucket</h3>
+                <p>
+                    Smooths outgoing traffic to a configured rate.
+                    Bursts wait in the queue. Packets arriving when
+                    the queue is full are discarded.
+                </p>
+            </div>
+
+            <div>
+                <h3>Token Bucket</h3>
+                <p>
+                    Tokens are generated over time and stored up to a limit.
+                    Stored tokens allow short bursts while regulating
+                    the long-term rate.
+                </p>
+            </div>
+
+            <div>
+                <h3>Important Distinction</h3>
+                <p>
+                    These are traffic-shaping mechanisms.
+                    They are not identical to every congestion-control approach.
+                </p>
+            </div>
+
+        </div>
+
+        <small>
+            Educational model: simplified discrete-time packets,
+            not live network traffic or a complete Internet protocol implementation.
+        </small>
+    </section>
+
+</main>
+
+<script src="../js/congestion-lab.js"></script>
+
+</body>
+</html>
