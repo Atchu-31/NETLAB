@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NETLAB: interactive Computer Networks simulations and games.">
+  <title>NETLAB | Computer Networks Interactive Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="NETLAB home"><span class="brand-mark">N</span><span>NET<span class="brand-accent">LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span></a>
+    <nav class="top-nav" aria-label="Main navigation"><a class="active" href="index.html">Home</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> INTERACTIVE LEARNING ENVIRONMENT</p>
+        <h1>Understand networks.<br><span>By doing.</span></h1>
+        <p class="hero-description">Explore Computer Networks through hands-on simulations and challenges. Experiment, make mistakes, and see how the protocols work.</p>
+        <a class="button button-primary" href="#projects">Explore the labs <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="network-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="network-line line-a"></div><div class="network-line line-b"></div><div class="network-line line-c"></div><div class="network-line line-d"></div>
+        <div class="network-node node-center"><span>NET</span><strong>LAB</strong></div>
+        <div class="network-node node-a"><span>CRC</span></div><div class="network-node node-b"><span>DLL</span></div><div class="network-node node-c"><span>ARP</span></div><div class="network-node node-d"><span>ACK</span></div>
+        <span class="packet packet-one"></span><span class="packet packet-two"></span><span class="packet packet-three"></span>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+      <div class="section-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Choose your lab</h2></div><p class="section-note">Three concepts. Three ways to learn.</p></div>
+      <div class="project-grid">
+        <a class="project-card crc-card" href="pages/crc.html">
+          <div class="card-top"><span class="project-number">01 / SIMULATION</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="card-visual crc-visual" aria-hidden="true"><div class="bit-row"><span>1</span><span>1</span><span>0</span><span>1</span><span class="bit-muted">0</span><span class="bit-muted">1</span></div><div class="xor-symbol">⊕</div><div class="crc-output"><span>CRC</span><strong>101</strong></div><div class="visual-caption">ERROR DETECTION</div></div>
+          <h3>CRC Error Detection Lab</h3><p>Calculate a CRC, transmit a codeword, and test whether corrupted data is detected.</p><span class="card-cta">Open simulation <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="project-card crc-card" href="pages/switching.html"><div class="card-top"><span class="project-number">02 / SIMULATION</span><span class="card-arrow">↗</span></div><div class="card-visual switch-visual" aria-hidden="true"><div class="switch-box">SWITCH</div><div class="switch-links"><i></i><i></i><i></i><i></i></div><div class="computer-row"><span>PC 1</span><span>PC 2</span><span>PC 3</span><span>PC 4</span></div></div><h3>Smart Switch Lab</h3><p>Watch a switch learn MAC addresses and forward, flood, or filter frames.</p><span class="card-cta">Open simulation →</span></a>
+        <a class="project-card crc-card" href="pages/arp-detective.html"><div class="card-top"><span class="project-number">03 / CHAPTER 01</span><span class="coming-soon">PLAYABLE</span></div><div class="card-visual arp-visual" aria-hidden="true"><div class="address-chip"><small>DESTINATION IP</small><strong>192.168.1.20</strong></div><div class="arp-question">?</div><div class="address-chip mac-chip"><small>DESTINATION MAC</small><strong>INVESTIGATE</strong></div><div class="visual-caption">THE MISSING ADDRESS</div></div><h3>ARP Detective: The Missing Address</h3><p>Explore the NEXUS office and investigate which device owns the destination IP.</p><span class="card-cta">Play Chapter 1 <span aria-hidden="true">→</span></span></a>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about"><div class="about-icon">⌘</div><div><p class="eyebrow">LEARN BY EXPERIMENTING</p><h2>Not just definitions. See the logic in action.</h2><p>NETLAB is a collection of educational simulations and games. It models networking concepts in your browser; it does not send real network packets.</p></div></section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="index.html">NETLAB</a><span>Computer Networks Interactive Lab</span><span>Built for learning · Made to explore</span></footer>
+</body>
+</html>

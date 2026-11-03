@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Experiment with CRC error detection, binary division, and corrupted codewords in NETLAB.">
+  <title>CRC Error Detection Lab | NETLAB</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/crc.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="NETLAB home"><span class="brand-mark">N</span><span>NET<span class="brand-accent">LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span></a>
+    <nav class="top-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a class="active" href="../index.html#projects">Projects</a><a href="../index.html#about">About</a></nav>
+  </header>
+
+  <main class="lab-main">
+    <div class="breadcrumb"><a href="../index.html">NETLAB</a> / SIMULATIONS / CRC ERROR DETECTION</div>
+    <section class="lab-heading">
+      <div><p class="eyebrow">SIMULATION 01 · ERROR DETECTION</p><h1>CRC <span>Error Detection Lab</span></h1><p>Build a codeword, transmit it through a simulated channel, and check whether the receiver detects corrupted data. Follow the XOR division instead of treating CRC as a black box.</p></div>
+      <span class="lab-tag">MODE: LEARN BY DOING</span>
+    </section>
+
+    <div class="lab-layout">
+      <div>
+        <section class="panel">
+          <div class="panel-heading"><h2>01 / Configure your data</h2><span class="step-label">SENDER</span></div>
+          <div class="field-grid">
+            <div><label class="field-label" for="dataInput">Data bits</label><input class="text-field" id="dataInput" value="1101" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="dataHelp"><div class="field-help" id="dataHelp">Enter a binary string containing only 0 and 1.</div></div>
+            <div><label class="field-label" for="generatorInput">Generator bits</label><input class="text-field" id="generatorInput" value="1011" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="generatorHelp"><div class="field-help" id="generatorHelp">Must start and end with 1 and contain at least 2 bits.</div></div>
+          </div>
+          <p class="field-error" id="inputError" role="alert"></p>
+          <div class="button-row"><button class="button button-primary" id="calculateBtn" type="button">Calculate CRC <span aria-hidden="true">→</span></button><button class="button button-quiet" id="exampleBtn" type="button">Load example</button></div>
+          <div id="senderOutput" hidden>
+            <div class="output-block"><div class="output-label">CRC REMAINDER</div><div class="code-output" id="remainderOutput"></div></div>
+            <div class="output-block"><div class="output-label">TRANSMITTED CODEWORD = DATA + CRC</div><div class="code-output" id="codewordOutput"></div><div class="output-meta"><div class="mini-stat"><span>Data length</span><strong id="dataLength"></strong></div><div class="mini-stat"><span>CRC length</span><strong id="crcLength"></strong></div></div></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><h2>02 / Follow the XOR division</h2><span class="step-label">SENDER LOGIC</span></div>
+          <div id="divisionOutput" class="empty-state">Enter valid data and a generator, then select <strong>Calculate CRC</strong> to see the division steps here.</div>
+          <p class="division-note">CRC uses modulo-2 division: subtraction is performed with XOR, without carries or borrows. The generator's degree determines how many zero bits are appended before division.</p>
+        </section>
+
+        <section class="panel transmission-panel">
+          <div class="panel-heading">
+            <h2>03 / Simulate transmission</h2>
+            <span class="step-label">CHANNEL → RECEIVER</span>
+          </div>
+
+          <p class="field-help">
+            First calculate a codeword. Select any bit positions to introduce errors.
+            After each flip, you can select a different set of bits without resetting the lab.
+          </p>
+
+          <div class="multi-bit-box">
+            <div class="multi-bit-heading">
+              <strong>Select bits to corrupt</strong>
+              <span class="field-help">
+                Select one or more bits and flip them. Use Clear Selection at any time
+                to remove previous flips and start a fresh experiment without recalculating CRC.
+              </span>
+            </div>
+
+            <div id="bitCheckboxes" class="bit-checkboxes">
+              <span class="field-help">Calculate CRC to generate the bit choices.</span>
+            </div>
+
+            <div class="button-row">
+              <button class="button button-secondary" id="flipSelectedBitsBtn" type="button" disabled>
+                Flip selected bits
+              </button>
+              <button class="button button-quiet" id="clearBitSelectionBtn" type="button" disabled>
+                Clear selection
+              </button>
+            </div>
+
+            <p class="field-help" id="flipFeedback" role="status" aria-live="polite">
+              No bits have been flipped yet.
+            </p>
+
+            <p class="burst-info" id="burstInfo" role="status" aria-live="polite">
+              Burst length will appear after you flip bits.
+            </p>
+          </div>
+
+          <div class="button-row">
+            <button class="button button-secondary" id="sendCorruptBtn" type="button" disabled>
+              Transmit to Receiver
+            </button>
+            <button class="button button-quiet" id="resetBtn" type="button">
+              Reset lab
+            </button>
+          </div>
+
+          <div id="channelOutput" class="empty-state">
+            The channel is waiting for a codeword.
+          </div>
+
+          <div id="receiverStatus" class="status-box neutral" hidden aria-live="polite">
+            <strong id="receiverTitle"></strong>
+            <p id="receiverMessage"></p>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="panel">
+          <div class="panel-heading"><h2>CRC at a glance</h2><span class="step-label">CONCEPT</span></div>
+          <p class="field-help">Cyclic Redundancy Check adds check bits to data. The receiver divides the received codeword by the same generator.</p>
+          <div class="formula">Valid codeword → remainder 0</div>
+          <ul class="theory-list"><li>The sender appends <strong>r zero bits</strong>, where r is the generator length minus one.</li><li>Modulo-2 division uses XOR instead of ordinary subtraction.</li><li>The final remainder is appended to the original data to form the codeword.</li><li>The receiver checks the complete received codeword using the same generator.</li><li>A nonzero remainder indicates a detected error; a zero remainder does not prove that no error occurred.</li></ul>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><h2>What to observe</h2><span class="step-label">LEARNING GOALS</span></div>
+          <ul class="theory-list"><li>How changing the data or generator changes the remainder.</li><li>Why the sender appends CRC bits before transmission.</li><li>How a flipped bit can change the receiver's remainder.</li><li>Why CRC detects errors but does not repair the corrupted data.</li></ul>
+        </section>
+        <p class="footer-note">Educational simulation only · No real network packets are sent.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="../index.html">NETLAB</a><span>CRC Error Detection Lab</span><span>Experiment · Observe · Understand</span></footer>
+</body>
+</html>

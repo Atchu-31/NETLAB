@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Switch Decision Lab | NETLAB</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/switching.css">
+    <script src="../js/switching.js" defer></script>
+</head>
+<body>
+<header class="sw-header">
+    <a class="sw-brand" href="../index.html">NETLAB</a>
+    <a class="sw-home" href="../index.html">← Back to Home</a>
+</header>
+
+<main class="sw-container">
+    <section class="sw-intro">
+        <div>
+            <p class="sw-kicker">UNIT 2 · DATA LINK LAYER</p>
+            <h1>Smart Switch <span>Decision Lab</span></h1>
+            <p>Explore how a Layer 2 learning switch learns MAC addresses and decides whether to flood, forward or filter an Ethernet frame.</p>
+        </div>
+        <span class="sw-tag">SIMULATION 02</span>
+    </section>
+
+    <section class="sw-card">
+        <div class="sw-card-heading">
+            <h2>1. Network Topology</h2>
+            <span class="sw-hint">Four computers connected to one switch</span>
+        </div>
+
+        <div class="sw-network">
+            <div class="sw-computers">
+                <div class="sw-pc" data-device="PC1">
+                    <span class="sw-pc-icon">▣</span>
+                    <strong>PC1</strong><small>Port 1</small>
+                    <code>AA:AA:AA:AA:AA:01</code>
+                </div>
+                <div class="sw-pc" data-device="PC2">
+                    <span class="sw-pc-icon">▣</span>
+                    <strong>PC2</strong><small>Port 2</small>
+                    <code>BB:BB:BB:BB:BB:02</code>
+                </div>
+                <div class="sw-pc" data-device="PC3">
+                    <span class="sw-pc-icon">▣</span>
+                    <strong>PC3</strong><small>Port 3</small>
+                    <code>CC:CC:CC:CC:CC:03</code>
+                </div>
+                <div class="sw-pc" data-device="PC4">
+                    <span class="sw-pc-icon">▣</span>
+                    <strong>PC4</strong><small>Port 4</small>
+                    <code>DD:DD:DD:DD:DD:04</code>
+                </div>
+            </div>
+
+            <div class="sw-switch">
+                <span class="sw-switch-icon">⇄</span>
+                <strong>LEARNING SWITCH</strong>
+                <small>Layer 2 · MAC Address Table</small>
+                <div class="sw-port-lights">
+                    <i data-port="1"></i><i data-port="2"></i>
+                    <i data-port="3"></i><i data-port="4"></i>
+                </div>
+            </div>
+            <p id="networkStatus" class="sw-network-status">Waiting for a frame...</p>
+        </div>
+
+        <div class="sw-legend">
+            <span><i class="legend-source"></i> Source</span>
+            <span><i class="legend-destination"></i> Destination</span>
+            <span><i class="legend-output"></i> Active output port</span>
+        </div>
+    </section>
+
+    <div class="sw-grid">
+        <section class="sw-card">
+            <div class="sw-card-heading">
+                <h2>2. Frame Generator</h2>
+            </div>
+
+            <label for="sourceSelect">Source Computer</label>
+            <select id="sourceSelect">
+                <option value="PC1">PC1</option>
+                <option value="PC2">PC2</option>
+                <option value="PC3">PC3</option>
+                <option value="PC4">PC4</option>
+            </select>
+
+            <label for="destinationSelect">Destination Computer</label>
+            <select id="destinationSelect">
+                <option value="PC2">PC2</option>
+                <option value="PC1">PC1</option>
+                <option value="PC3">PC3</option>
+                <option value="PC4">PC4</option>
+                <option value="UNKNOWN">Unknown Device</option>
+            </select>
+
+            <div class="sw-mac-preview">
+                <div><small>SOURCE MAC</small><code id="sourceMac"></code></div>
+                <span>→</span>
+                <div><small>DESTINATION MAC</small><code id="destinationMac"></code></div>
+            </div>
+
+            <div class="sw-prediction">
+                <h3>Predict the switch action</h3>
+                <p>Choose what you think the switch will do before processing.</p>
+                <div class="sw-prediction-buttons">
+                    <button type="button" data-prediction="Flood">Flood</button>
+                    <button type="button" data-prediction="Forward">Forward</button>
+                    <button type="button" data-prediction="Filter">Filter</button>
+                </div>
+                <p id="predictionFeedback" class="sw-feedback">No prediction selected.</p>
+            </div>
+
+            <div class="sw-button-row">
+                <button id="startFrameBtn" class="sw-btn sw-primary">Start Frame</button>
+                <button id="exampleBtn" class="sw-btn sw-secondary">Run Example Sequence</button>
+            </div>
+            <div class="sw-button-row">
+                <button id="resetBtn" class="sw-btn sw-quiet">Reset Lab</button>
+                <button id="clearTableBtn" class="sw-btn sw-quiet">Clear MAC Table</button>
+            </div>
+        </section>
+
+        <section class="sw-card">
+            <div class="sw-card-heading">
+                <h2>3. Switch Processing</h2>
+                <span id="stageCounter" class="sw-tag">WAITING</span>
+            </div>
+
+            <div class="sw-progress"><div id="progressFill"></div></div>
+
+            <div class="sw-stages">
+                <div class="sw-stage active"><b>1</b><div><strong>Frame Created</strong><small>Sender prepares the frame</small></div></div>
+                <div class="sw-stage"><b>2</b><div><strong>Frame Arrives</strong><small>Incoming port is identified</small></div></div>
+                <div class="sw-stage"><b>3</b><div><strong>Learn Source MAC</strong><small>Update the MAC address table</small></div></div>
+                <div class="sw-stage"><b>4</b><div><strong>Destination Lookup</strong><small>Search the MAC address table</small></div></div>
+                <div class="sw-stage"><b>5</b><div><strong>Switch Decision</strong><small>Flood, forward or filter</small></div></div>
+                <div class="sw-stage"><b>6</b><div><strong>Delivery Outcome</strong><small>Show the output ports</small></div></div>
+            </div>
+
+            <div id="stageExplanation" class="sw-explanation">
+                <strong>Ready to begin</strong>
+                <p>Choose a source, destination and prediction, then start the frame.</p>
+            </div>
+
+            <div class="sw-button-row">
+                <button id="nextStepBtn" class="sw-btn sw-primary" disabled>Next Step →</button>
+                <button id="processAllBtn" class="sw-btn sw-secondary" disabled>Process All</button>
+            </div>
+        </section>
+
+        <section class="sw-card">
+            <div class="sw-card-heading">
+                <h2>4. Switch Decision</h2>
+                <span id="decisionLabel" class="sw-tag">NO RESULT</span>
+            </div>
+
+            <div id="decisionResult" class="sw-decision neutral">
+                <strong>Waiting for result</strong>
+                <p>The switch decision will appear here.</p>
+            </div>
+
+            <div class="sw-facts">
+                <div><span>Incoming Port</span><strong id="incomingPort">—</strong></div>
+                <div><span>Destination Lookup</span><strong id="destinationLookup">—</strong></div>
+                <div><span>Output Ports</span><strong id="outputPorts">—</strong></div>
+            </div>
+
+            <div class="sw-stats">
+                <div><strong id="framesCount">0</strong><small>Frames</small></div>
+                <div><strong id="floodCount">0</strong><small>Flooded</small></div>
+                <div><strong id="forwardCount">0</strong><small>Forwarded</small></div>
+                <div><strong id="filterCount">0</strong><small>Filtered</small></div>
+            </div>
+        </section>
+
+        <section class="sw-card">
+            <div class="sw-card-heading">
+                <h2>5. Dynamic MAC Address Table</h2>
+                <span id="tableCount" class="sw-tag">0 ENTRIES</span>
+            </div>
+            <div class="sw-table-wrap">
+                <table class="sw-table">
+                    <thead>
+                        <tr><th>MAC Address</th><th>Port</th><th>Device</th><th>Type</th></tr>
+                    </thead>
+                    <tbody id="macTableBody">
+                        <tr><td colspan="4" class="sw-empty">No addresses learned yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="sw-small-note">A learning switch records the source MAC address and the port on which the frame arrived.</p>
+        </section>
+
+        <section class="sw-card">
+            <div class="sw-card-heading">
+                <h2>6. Frame History</h2>
+                <button id="clearHistoryBtn" class="sw-text-btn">Clear History</button>
+            </div>
+            <ol id="frameHistory" class="sw-history">
+                <li class="sw-empty">No frames processed yet.</li>
+            </ol>
+        </section>
+
+        <section class="sw-card sw-concepts">
+            <div class="sw-card-heading"><h2>Quick Concept Guide</h2></div>
+            <div class="sw-concept-grid">
+                <article><b>01</b><h3>Learning</h3><p>Stores the source MAC address and its incoming port.</p></article>
+                <article><b>02</b><h3>Forwarding</h3><p>Sends a frame only through the known destination port.</p></article>
+                <article><b>03</b><h3>Flooding</h3><p>Sends a frame through all ports except the incoming port when the destination is unknown.</p></article>
+                <article><b>04</b><h3>Filtering</h3><p>Does not forward a frame when its destination is on the same port on which it arrived.</p></article>
+            </div>
+        </section>
+    </div>
+
+    <p class="sw-disclaimer">This is a conceptual browser simulation. It does not transmit real Ethernet frames.</p>
+</main>
+
+<footer class="sw-footer">NETLAB · Computer Networks Interactive Lab</footer>
+</body>
+</html>

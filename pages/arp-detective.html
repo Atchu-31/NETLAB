@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore a computer lab and solve the missing address mystery in Chapter 1 of ARP Detective.">
+  <title>ARP Detective: The Missing Address | NETLAB</title>
+  <link rel="stylesheet" href="../css/arp-detective.css">
+  <link rel="stylesheet" href="../css/arp-evidence.css">
+  <script src="../js/arp-detective.js" defer></script>
+</head>
+<body class="arp-page">
+  <main class="game-shell" aria-label="ARP Detective game">
+    <header class="game-topbar">
+      <a class="back-link" href="../index.html" aria-label="Back to NETLAB">← <span>NETLAB</span></a>
+      <div class="game-brand"><span class="brand-symbol">N</span><span>NEXUS <b>CYBER SYSTEMS</b></span></div>
+      <div class="chapter-label"><span class="live-dot"></span> CHAPTER 01 <i></i> THE MISSING ADDRESS</div>
+    </header>
+
+    <section class="game-stage" aria-label="Game scene">
+      <canvas id="gameCanvas" aria-label="Side-scrolling computer office. Use the keyboard to explore."></canvas>
+      <div class="hud-top" id="gameHud" hidden>
+        <div class="objective-box"><span class="hud-kicker">CASE 01 / ACTIVE</span><strong id="objectiveText">Investigate PC-A</strong><small id="objectiveSub">Find the workstation with the blinking amber light.</small></div>
+        <div class="hud-actions"><span class="control-hint"><kbd>I</kbd> EVIDENCE</span><span class="control-hint"><kbd>H</kbd> NOVA</span><button class="icon-button" id="pauseButton" aria-label="Pause game" title="Pause">Ⅱ</button></div>
+      </div>
+      <div class="interaction-prompt" id="interactionPrompt" hidden><kbd>E</kbd><span>INTERACT</span></div>
+      <div class="scene-caption" id="sceneCaption" hidden>NETWORK OPERATIONS · EAST WING</div>
+
+      <section class="screen-panel menu-screen" id="menuScreen">
+        <div class="menu-copy">
+          <p class="panel-kicker"><span class="live-dot"></span> NEXUS CYBER SYSTEMS · FIELD TRAINING</p>
+          <h1>ARP<br><em>DETECTIVE</em></h1>
+          <p class="menu-subtitle">A network mystery is waiting to be solved.</p>
+          <div class="menu-divider"></div>
+          <p class="chapter-intro"><span class="chapter-number">01</span><span><b>THE MISSING ADDRESS</b><small>PC-A knows where the message needs to go.<br>It doesn't know how to reach it.</small></span></p>
+          <button class="primary-button" id="newGameButton">START INVESTIGATION <span aria-hidden="true">↗</span></button>
+          <p class="menu-footnote">CHAPTER ONE · SINGLE PLAYER · LOCAL SIMULATION</p>
+        </div>
+        <div class="menu-art" aria-hidden="true">
+          <div class="art-window"><span class="window-top"><i></i><i></i><i></i><b>NETWORK // UNRESOLVED</b></span><div class="art-workspace"><div class="art-monitor"><span>PC-A</span><i></i><b>?</b></div><div class="art-cable"></div><div class="art-monitor distant"><span>UNKNOWN</span><i></i><b>···</b></div><div class="art-floor"></div><div class="art-detective"><i></i><b></b></div><span class="art-pin">IP ≠ MAC</span></div></div>
+          <div class="art-note note-a">DESTINATION IP<br><b>192.168.1.20</b></div><div class="art-note note-b">DESTINATION MAC<br><b>NOT FOUND</b></div>
+        </div>
+      </section>
+
+      <section class="screen-panel intro-screen" id="introScreen" hidden>
+        <div class="intro-stamp">CASE FILE <b>01</b></div>
+        <p class="panel-kicker">NEXUS CYBER SYSTEMS · INCIDENT BRIEF</p>
+        <h2>The Missing<br><em>Address</em></h2>
+        <p class="intro-text">PC-A has a message for <strong>192.168.1.20</strong>, but its outgoing Ethernet frame is missing a destination MAC address. Find the right device and restore the connection.</p>
+        <div class="nova-brief"><span class="nova-avatar">N</span><p><b>NOVA · FIELD ASSISTANT</b><br>“I’ll be here if you need a lead. Start by checking PC-A.”</p></div>
+        <button class="primary-button" id="enterOfficeButton">ENTER THE OFFICE <span aria-hidden="true">→</span></button>
+        <p class="keys-line"><kbd>A</kbd><kbd>D</kbd> MOVE <kbd>SPACE</kbd> JUMP <kbd>E</kbd> INTERACT</p>
+      </section>
+
+      <section class="game-dialog" id="devicePanel" hidden aria-labelledby="deviceTitle">
+        <div class="dialog-header"><div><p class="panel-kicker" id="deviceEyebrow">NEXUS ENDPOINT · DEVICE INSPECTION</p><h2 id="deviceTitle">PC-A</h2></div><button class="icon-button close-dialog" data-close aria-label="Close panel">×</button></div>
+        <div class="device-screen"><div class="screen-topline"><span class="screen-led"></span> NETWORK CONFIGURATION</div><dl class="device-data" id="deviceData"></dl></div>
+        <p class="dialog-note" id="deviceNote"></p>
+        <div class="dialog-footer"><span class="evidence-status" id="deviceEvidenceStatus">EVIDENCE RECORDED</span><button class="text-button" data-close>RETURN TO OFFICE <span>↗</span></button></div>
+      </section>
+
+      <section class="game-dialog case-panel" id="casePanel" hidden aria-labelledby="caseTitle">
+        <div class="dialog-header"><div><p class="panel-kicker">INVESTIGATION TABLE · EVIDENCE REVIEW</p><h2 id="caseTitle">Match the address</h2></div><button class="icon-button close-dialog" data-close aria-label="Close case board">×</button></div>
+        <p class="case-instruction">PC-A is sending to <strong>192.168.1.20</strong>. Compare that destination IP with the device records you collected. Pin a record to test your theory.</p>
+        <div class="case-board"><div class="target-evidence"><span class="evidence-tag">TARGET FROM PC-A</span><strong>192.168.1.20</strong><small>Destination IP · MAC unresolved</small></div><div class="comparison-mark" aria-hidden="true">⇄</div><div class="candidate-records" id="candidateRecords"></div></div>
+        <p class="case-feedback" id="caseFeedback" aria-live="polite">Each device record is evidence. Match its IP before trusting the MAC.</p>
+        <div class="dialog-footer"><span class="evidence-status" id="caseStatus">CASE BOARD READY</span><button class="text-button" data-close>BACK TO OFFICE <span>↗</span></button></div>
+      </section>
+
+      <section class="game-dialog inventory-panel" id="inventoryPanel" hidden aria-labelledby="inventoryTitle">
+        <div class="dialog-header"><div><p class="panel-kicker">FIELD NOTEBOOK · COLLECTED EVIDENCE</p><h2 id="inventoryTitle">Evidence ledger</h2></div><button class="icon-button close-dialog" data-close aria-label="Close evidence ledger">×</button></div>
+        <div class="evidence-list" id="evidenceList"></div>
+        <div class="dialog-footer"><span class="evidence-status" id="inventoryCount">NO EVIDENCE COLLECTED</span><button class="text-button" data-close>RETURN TO OFFICE <span>↗</span></button></div>
+      </section>
+
+      <section class="nova-panel" id="novaPanel" hidden aria-live="polite"><div class="nova-avatar">N</div><div><p class="nova-name">NOVA <span>FIELD ASSISTANT</span></p><p id="novaMessage"></p></div><button class="icon-button" data-close aria-label="Dismiss NOVA hint">×</button></section>
+
+      <section class="screen-panel pause-screen" id="pauseScreen" hidden>
+        <p class="panel-kicker">FIELD SESSION PAUSED</p><h2>Take a breath,<br><em>detective.</em></h2><button class="primary-button" id="resumeButton">RESUME CASE <span>→</span></button><button class="secondary-button" id="restartButton">RESTART CHAPTER</button><button class="secondary-button" id="pauseHomeButton">RETURN TO TITLE</button>
+      </section>
+
+      <section class="screen-panel success-screen" id="successScreen" hidden>
+        <div class="success-seal"><span>✓</span></div><p class="panel-kicker">CASE CLOSED · NEXUS CYBER SYSTEMS</p><h2>Connection<br><em>restored.</em></h2><p class="success-copy">PC-A now has what it needs to address the Ethernet frame.</p>
+        <div class="success-mapping"><div><small>PC-A DESTINATION IP</small><strong>192.168.1.20</strong></div><span>⇢</span><div><small>PC-B DESTINATION MAC</small><strong>BB:BB:BB:BB:BB:20</strong></div></div>
+        <div class="success-cache"><span class="cache-led"></span><span><b>PC-A ARP CACHE</b><small>192.168.1.20 → BB:BB:BB:BB:BB:20</small></span><span class="cache-state">RECORDED</span></div>
+        <p class="success-learning">ARP resolves an IPv4 address to a local MAC address. With that mapping, PC-A can build its Ethernet frame.</p>
+        <button class="primary-button" id="playAgainButton">PLAY CHAPTER AGAIN <span>↻</span></button>
+      </section>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </section>
+    <footer class="game-footer"><span>ARP DETECTIVE <i>·</i> CHAPTER 01</span><span class="footer-keys"><kbd>←</kbd><kbd>→</kbd> MOVE <kbd>SPACE</kbd> JUMP <kbd>E</kbd> INTERACT <kbd>I</kbd> EVIDENCE <kbd>H</kbd> HINT <kbd>ESC</kbd> PAUSE</span><span>SIMULATED NETWORK · NO PACKETS SENT</span></footer>
+  </main>
+</body>
+</html>
