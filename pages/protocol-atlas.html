@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore noiseless Data Link Layer protocols step by step in NETLAB Protocol Atlas.">
+  <title>Protocol Atlas — Noiseless Protocols | NETLAB</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/protocol-atlas.css">
+  <script src="../js/protocol-atlas.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="NETLAB home">
+      <span class="brand-mark">N</span>
+      <span>NET<span class="brand-accent">LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a class="active" href="unit-2.html">Unit 2</a>
+      <a href="unit-3.html">Unit 3</a>
+    </nav>
+  </header>
+
+  <main class="lab-main">
+    <div class="breadcrumb">
+      <a href="unit-2.html">UNIT 2</a> / DATA LINK LAYER / PROTOCOL ATLAS
+    </div>
+
+    <section class="lab-heading">
+      <div>
+        <p class="eyebrow">SIMULATION 04 · DATA LINK LAYER</p>
+        <h1>Protocol <span>Atlas</span></h1>
+        <p>Step through the exact workflow of noiseless Data Link Layer protocols. Pause, rewind, and inspect every event at your own pace.</p>
+      </div>
+      <span class="lab-tag">NOISELESS PROTOCOLS</span>
+    </section>
+
+    <!-- ── Protocol intro ── -->
+    <section class="pa-intro panel">
+      <p class="eyebrow">BACKGROUND</p>
+      <h2 class="pa-intro-title">What are noiseless protocols?</h2>
+      <p class="pa-intro-body">
+        Noiseless protocols are simplified Data Link Layer models that assume a <strong>perfect, error-free channel</strong>.
+        No frames are lost, corrupted, or duplicated. These models let us study the fundamental mechanics of
+        framing, flow control, and acknowledgements in isolation — before adding the complexity of error recovery.
+        Two classic noiseless protocols are studied here:
+      </p>
+      <div class="pa-intro-cards">
+        <div class="pa-intro-card">
+          <span class="pa-intro-num">01</span>
+          <div>
+            <strong>Unrestricted Simplex Protocol</strong>
+            <p>One-way transmission with no flow control. The receiver is always ready; the sender transmits continuously.</p>
+          </div>
+        </div>
+        <div class="pa-intro-card">
+          <span class="pa-intro-num">02</span>
+          <div>
+            <strong>Simplex Stop-and-Wait Protocol</strong>
+            <p>One-way transmission with flow control. The sender waits for an acknowledgement before sending the next frame.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Protocol selector ── -->
+    <section class="pa-selector-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">CHOOSE A PROTOCOL</p><h2>Select a protocol to visualise</h2></div>
+        <p class="section-note">Each protocol has its own independent playback.</p>
+      </div>
+      <div class="pa-selector-row" role="radiogroup" aria-label="Protocol selection">
+        <button class="pa-proto-btn active" id="btnProto0" data-proto="0" aria-pressed="true">
+          <span class="pa-proto-num">01</span>
+          <span class="pa-proto-label">Unrestricted Simplex Protocol</span>
+          <span class="pa-proto-tag">No flow control</span>
+        </button>
+        <button class="pa-proto-btn" id="btnProto1" data-proto="1" aria-pressed="false">
+          <span class="pa-proto-num">02</span>
+          <span class="pa-proto-label">Simplex Stop-and-Wait Protocol</span>
+          <span class="pa-proto-tag">With flow control</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Main interactive area ── -->
+    <div class="pa-lab-layout">
+
+      <!-- Left: visualisation + controls -->
+      <div class="pa-left">
+
+        <!-- Visualisation canvas -->
+        <section class="panel pa-vis-panel" aria-label="Protocol visualisation">
+          <div class="panel-heading">
+            <h2 id="visTitle">Unrestricted Simplex Protocol</h2>
+            <span class="step-label" id="visStepCounter">STEP 1 / 7</span>
+          </div>
+
+          <div class="pa-vis" id="paVis" aria-live="polite" aria-label="Animated protocol diagram">
+            <!-- Sender node -->
+            <div class="pa-node pa-sender" id="nodeSender">
+              <div class="pa-node-icon">S</div>
+              <div class="pa-node-label">SENDER</div>
+              <div class="pa-node-status" id="senderStatus">Idle</div>
+            </div>
+
+            <!-- Channel -->
+            <div class="pa-channel" id="paChannel">
+              <div class="pa-channel-label">COMMUNICATION CHANNEL</div>
+              <div class="pa-channel-track" id="channelTrack">
+                <div class="pa-frame" id="framePacket" aria-label="Data frame in transit">
+                  <span class="pa-frame-label" id="frameLabel">FRAME</span>
+                </div>
+                <div class="pa-ack" id="ackPacket" aria-label="Acknowledgement in transit">
+                  <span class="pa-ack-label">ACK</span>
+                </div>
+              </div>
+              <div class="pa-channel-arrows">
+                <span class="pa-arrow-label">Data →</span>
+                <span class="pa-arrow-label pa-arrow-ack" id="ackArrowLabel">← ACK</span>
+              </div>
+            </div>
+
+            <!-- Receiver node -->
+            <div class="pa-node pa-receiver" id="nodeReceiver">
+              <div class="pa-node-icon">R</div>
+              <div class="pa-node-label">RECEIVER</div>
+              <div class="pa-node-status" id="receiverStatus">Waiting</div>
+            </div>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="pa-progress-wrap">
+            <div class="pa-progress-bar" role="progressbar" aria-label="Playback progress" id="progressBar">
+              <div class="pa-progress-fill" id="progressFill"></div>
+              <div class="pa-progress-steps" id="progressSteps"></div>
+            </div>
+          </div>
+
+          <!-- Playback controls -->
+          <div class="pa-controls" role="group" aria-label="Playback controls">
+            <button class="pa-ctrl-btn" id="btnRestart" title="Restart" aria-label="Restart">↺</button>
+            <button class="pa-ctrl-btn" id="btnPrev" title="Previous step" aria-label="Previous step" disabled>‹</button>
+            <button class="pa-ctrl-btn pa-ctrl-play" id="btnPlay" title="Play" aria-label="Play">▶</button>
+            <button class="pa-ctrl-btn" id="btnNext" title="Next step" aria-label="Next step">›</button>
+            <div class="pa-speed-wrap">
+              <label class="pa-speed-label" for="speedSelect">Speed</label>
+              <select class="pa-speed-select" id="speedSelect" aria-label="Playback speed">
+                <option value="2000">0.5×</option>
+                <option value="1000" selected>1×</option>
+                <option value="667">1.5×</option>
+                <option value="500">2×</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step explanation panel -->
+        <section class="panel pa-explain-panel" aria-live="polite">
+          <div class="panel-heading">
+            <h2 id="stepTitle">Step 1 — Initialise</h2>
+            <span class="step-label" id="stepBadge">SENDER</span>
+          </div>
+          <p class="pa-explain-what" id="stepWhat"></p>
+          <div class="pa-explain-grid">
+            <div class="pa-explain-col">
+              <span class="pa-explain-role sender-role">SENDER</span>
+              <p id="stepSender"></p>
+            </div>
+            <div class="pa-explain-col">
+              <span class="pa-explain-role receiver-role">RECEIVER</span>
+              <p id="stepReceiver"></p>
+            </div>
+          </div>
+          <div class="pa-explain-why">
+            <span class="pa-explain-why-label">WHY THIS STEP</span>
+            <p id="stepWhy"></p>
+          </div>
+        </section>
+
+      </div><!-- /pa-left -->
+
+      <!-- Right: event log + theory -->
+      <aside class="pa-right">
+
+        <!-- Event log -->
+        <section class="panel pa-log-panel">
+          <div class="panel-heading">
+            <h2>Event Log</h2>
+            <button class="pa-log-clear" id="btnClearLog" title="Clear log">Clear</button>
+          </div>
+          <ol class="pa-log" id="eventLog" aria-live="polite" aria-label="Event log">
+            <li class="pa-log-empty">Playback has not started yet.</li>
+          </ol>
+        </section>
+
+        <!-- Theory sidebar -->
+        <section class="panel">
+          <div class="panel-heading"><h2>Protocol Notes</h2><span class="step-label">THEORY</span></div>
+          <div id="theoryContent">
+            <!-- filled by JS -->
+          </div>
+        </section>
+
+      </aside>
+    </div><!-- /pa-lab-layout -->
+
+    <!-- ── Comparison table ── -->
+    <section class="panel pa-compare-section">
+      <div class="panel-heading">
+        <h2>Key Differences</h2>
+        <span class="step-label">COMPARISON</span>
+      </div>
+      <p class="field-help" style="margin-bottom:16px">
+        Both protocols assume a noiseless channel. The key difference is whether the sender must wait for the receiver to signal readiness.
+      </p>
+      <div class="pa-compare-table-wrap">
+        <table class="pa-compare-table">
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th>Unrestricted Simplex</th>
+              <th>Stop-and-Wait</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Direction</td>
+              <td>One-way (simplex)</td>
+              <td>One-way data, one-way ACK</td>
+            </tr>
+            <tr>
+              <td>Flow control</td>
+              <td class="pa-cell-no">None</td>
+              <td class="pa-cell-yes">Yes — ACK-based</td>
+            </tr>
+            <tr>
+              <td>Acknowledgement</td>
+              <td class="pa-cell-no">Not used</td>
+              <td class="pa-cell-yes">Receiver sends ACK</td>
+            </tr>
+            <tr>
+              <td>Sender behaviour</td>
+              <td>Transmits continuously</td>
+              <td>Sends one frame, then waits</td>
+            </tr>
+            <tr>
+              <td>Receiver assumption</td>
+              <td>Always ready; infinite buffer</td>
+              <td>May need processing time</td>
+            </tr>
+            <tr>
+              <td>Risk of overflow</td>
+              <td class="pa-cell-no">Ignored (ideal assumption)</td>
+              <td class="pa-cell-yes">Prevented by ACK gate</td>
+            </tr>
+            <tr>
+              <td>Error handling</td>
+              <td colspan="2" style="text-align:center;color:var(--muted)">Neither protocol handles errors — channel is assumed noiseless</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Knowledge check ── -->
+    <section class="panel pa-quiz-section" id="quizSection">
+      <div class="panel-heading">
+        <h2>Knowledge Check</h2>
+        <span class="step-label" id="quizProgress">0 / 5 ANSWERED</span>
+      </div>
+      <p class="field-help" style="margin-bottom:20px">Test your understanding of noiseless protocols. Select an answer and see instant feedback.</p>
+      <div class="pa-quiz" id="quizContainer">
+        <!-- filled by JS -->
+      </div>
+      <div class="pa-quiz-summary" id="quizSummary" hidden>
+        <div class="pa-quiz-score" id="quizScore"></div>
+        <button class="button button-quiet" id="btnQuizReset">Try Again</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="../index.html">NETLAB</a>
+    <span>Protocol Atlas · Noiseless Protocols</span>
+    <span><a href="unit-2.html">← Back to Unit 2</a></span>
+  </footer>
+</body>
+</html>
