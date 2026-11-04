@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive simulations of Stop-and-Wait ARQ, Go-Back-N ARQ and Selective Repeat ARQ.">
+  <title>ARQ Control Room — Noisy Protocols | NETLAB</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/noisy-protocols.css">
+  <script src="../js/noisy-protocols.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="NETLAB home">
+    <span class="brand-mark">N</span>
+    <span>NET<span class="brand-accent">LAB</span>
+      <small>COMPUTER NETWORKS INTERACTIVE LAB</small>
+    </span>
+  </a>
+
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="../index.html">Home</a>
+    <a class="active" href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+  </nav>
+</header>
+
+<main class="lab-main">
+
+  <div class="breadcrumb">
+    <a href="unit-2.html">UNIT 2</a> / DATA LINK LAYER / NOISY PROTOCOLS
+  </div>
+
+  <section class="lab-heading">
+    <div>
+      <p class="eyebrow">SIMULATION 05 · DATA LINK LAYER</p>
+      <h1>ARQ <span>Control Room</span></h1>
+      <p>Introduce errors into the channel, observe acknowledgements and watch how reliable data transfer recovers from loss.</p>
+    </div>
+    <span class="lab-tag">NOISY PROTOCOLS</span>
+  </section>
+
+  <section class="np-intro panel">
+    <p class="eyebrow">THE CHALLENGE</p>
+    <h2>What happens when the channel is not perfect?</h2>
+    <p>
+      A noisy channel can lose or corrupt data frames and acknowledgements.
+      Automatic Repeat reQuest (ARQ) protocols use acknowledgements, timers
+      and retransmissions to deliver data reliably.
+    </p>
+
+    <div class="np-concepts">
+      <div>
+        <b>DATA FRAME</b>
+        <span>Sender → Receiver</span>
+      </div>
+      <div>
+        <b>ACKNOWLEDGEMENT</b>
+        <span>Receiver → Sender</span>
+      </div>
+      <div>
+        <b>TIMEOUT</b>
+        <span>Retransmit when ACK is not received</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="np-selector">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">SELECT A PROTOCOL</p>
+        <h2>Choose your ARQ mechanism</h2>
+      </div>
+      <p class="section-note">Each protocol runs an independent guided scenario.</p>
+    </div>
+
+    <div class="np-tabs" role="group" aria-label="ARQ protocol">
+      <button class="np-tab active" data-protocol="stop" aria-pressed="true">
+        <small>01</small>
+        <b>Stop-and-Wait ARQ</b>
+        <span>One outstanding frame</span>
+      </button>
+
+      <button class="np-tab" data-protocol="gbn" aria-pressed="false">
+        <small>02</small>
+        <b>Go-Back-N ARQ</b>
+        <span>Cumulative ACK · sliding window</span>
+      </button>
+
+      <button class="np-tab" data-protocol="sr" aria-pressed="false">
+        <small>03</small>
+        <b>Selective Repeat ARQ</b>
+        <span>Individual ACK · buffering</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="np-workspace">
+
+    <div class="np-maincol">
+
+      <section class="panel np-sim-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LIVE TRANSMISSION</p>
+            <h2 id="protocolTitle">Stop-and-Wait ARQ</h2>
+          </div>
+          <span class="step-label" id="stepCounter">STEP 1 / 1</span>
+        </div>
+
+        <div class="np-meta">
+          <span id="scenarioLabel">Scenario: Frame loss and timeout</span>
+          <span id="windowLabel">Window size: 1</span>
+        </div>
+
+        <div class="np-diagram" id="diagram">
+
+          <div class="np-node sender">
+            <div class="np-node-icon">S</div>
+            <b>SENDER</b>
+            <span id="senderState">Ready</span>
+            <small>Sequence / send window</small>
+            <div class="np-window" id="sendWindow"></div>
+          </div>
+
+          <div class="np-channel">
+            <div class="np-channel-title">UNRELIABLE CHANNEL</div>
+
+            <div class="np-lane">
+              <span class="np-lane-label">DATA ↓</span>
+              <div class="np-track">
+                <div class="np-packet data-packet" id="dataPacket">FRAME 0</div>
+              </div>
+            </div>
+
+            <div class="np-lane ack-lane">
+              <span class="np-lane-label">ACK ↑</span>
+              <div class="np-track">
+                <div class="np-packet ack-packet" id="ackPacket">ACK 0</div>
+              </div>
+            </div>
+
+            <div class="np-channel-note" id="channelNote">
+              Frames or ACKs may be lost in transit.
+            </div>
+          </div>
+
+          <div class="np-node receiver">
+            <div class="np-node-icon">R</div>
+            <b>RECEIVER</b>
+            <span id="receiverState">Ready</span>
+            <small>Expected sequence / buffer</small>
+            <div class="np-window" id="receiveWindow"></div>
+          </div>
+
+        </div>
+
+        <div class="np-progress">
+          <div id="progressFill"></div>
+        </div>
+
+        <div class="np-controls">
+          <button class="np-icon-btn" id="restart" title="Restart" aria-label="Restart">↺</button>
+          <button class="np-icon-btn" id="previous" title="Previous step" aria-label="Previous step">‹</button>
+          <button class="np-play" id="play">▶ Play</button>
+          <button class="np-icon-btn" id="next" title="Next step" aria-label="Next step">›</button>
+
+          <label class="np-speed">
+            Speed
+            <select id="speed">
+              <option value="1800">0.5×</option>
+              <option value="1000" selected>1×</option>
+              <option value="650">1.5×</option>
+              <option value="400">2×</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel np-explanation" aria-live="polite">
+        <div class="panel-heading">
+          <h2 id="stepTitle">Ready to transmit</h2>
+          <span class="step-label" id="stepRole">SENDER</span>
+        </div>
+
+        <p id="stepDescription">
+          Press Play or Next to begin the guided scenario.
+        </p>
+
+        <div class="np-detail-grid">
+          <div>
+            <b>SENDER</b>
+            <p id="senderExplanation">The sender is ready.</p>
+          </div>
+
+          <div>
+            <b>RECEIVER</b>
+            <p id="receiverExplanation">The receiver is ready.</p>
+          </div>
+        </div>
+
+        <div class="np-why">
+          <b>WHY IT MATTERS</b>
+          <p id="whyExplanation">
+            Observe how the protocol responds to an unreliable channel.
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="np-side">
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Transmission state</h2>
+          <span class="step-label">LIVE</span>
+        </div>
+
+        <div class="np-state-row">
+          <span>Sender base</span>
+          <b id="baseValue">0</b>
+        </div>
+
+        <div class="np-state-row">
+          <span>Next sequence</span>
+          <b id="nextValue">0</b>
+        </div>
+
+        <div class="np-state-row">
+          <span>Receiver buffer</span>
+          <b id="bufferValue">Empty</b>
+        </div>
+
+        <div class="np-state-row">
+          <span>Retransmissions</span>
+          <b id="retryValue">0</b>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Event log</h2>
+          <button class="np-clear" id="clearLog">Clear</button>
+        </div>
+        <ol class="np-log" id="eventLog">
+          <li>Simulation is ready.</li>
+        </ol>
+      </section>
+
+      <section class="panel np-note">
+        <p class="eyebrow">REMEMBER</p>
+        <h3>ARQ = feedback + recovery</h3>
+        <p>
+          ACKs confirm successful reception. Timers detect missing
+          acknowledgements. Retransmission repairs losses.
+        </p>
+      </section>
+
+    </aside>
+  </section>
+
+  <section class="panel np-comparison">
+    <p class="eyebrow">COMPARE THE DESIGNS</p>
+    <h2>How are the three protocols different?</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Stop-and-Wait ARQ</th>
+            <th>Go-Back-N ARQ</th>
+            <th>Selective Repeat ARQ</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th>Frames in transit</th>
+            <td>One</td>
+            <td>Multiple (window)</td>
+            <td>Multiple (window)</td>
+          </tr>
+          <tr>
+            <th>ACK method</th>
+            <td>Individual</td>
+            <td>Cumulative</td>
+            <td>Individual / selective</td>
+          </tr>
+          <tr>
+            <th>Out-of-order frames</th>
+            <td>Not applicable</td>
+            <td>Discarded</td>
+            <td>Buffered</td>
+          </tr>
+          <tr>
+            <th>On loss</th>
+            <td>Retransmit that frame</td>
+            <td>Retransmit from lost frame onward</td>
+            <td>Retransmit only missing frame</td>
+          </tr>
+          <tr>
+            <th>Complexity</th>
+            <td>Low</td>
+            <td>Moderate</td>
+            <td>Higher</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel np-quiz">
+    <p class="eyebrow">CHECK YOUR UNDERSTANDING</p>
+    <h2>Quick protocol challenge</h2>
+
+    <div id="quizArea"></div>
+
+    <div class="np-quiz-footer">
+      <span id="quizFeedback" aria-live="polite">
+        Choose an answer to check your understanding.
+      </span>
+      <button class="button button-secondary" id="nextQuestion">
+        Next question →
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <a class="footer-brand" href="../index.html">NETLAB</a>
+  <span>Unit 2 · Data Link Layer</span>
+  <span><a href="unit-2.html">Back to Unit 2 →</a></span>
+</footer>
+
+</body>
+</html>
