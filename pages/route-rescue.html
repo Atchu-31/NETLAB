@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PATHFINDER — Interactive Dijkstra Shortest Path visualiser. Learn and challenge modes. NETLAB Unit 3.">
+  <title>PATHFINDER — Shortest Path | NETLAB</title>
+  <link rel="stylesheet" href="../css/route-rescue.css">
+  <script src="../js/route-rescue.js" defer></script>
+</head>
+<body class="pf-page">
+<div class="pf-shell">
+
+  <!-- TOP BAR -->
+  <header class="pf-topbar">
+    <a class="pf-back" href="unit-3.html">← UNIT 3</a>
+    <div class="pf-brand"><span class="pf-brand-mark">N</span><span>NEXUS <b>PATHFINDER</b></span></div>
+    <div class="pf-status" id="pfStatus"><span class="pf-dot"></span> READY</div>
+  </header>
+
+  <!-- MAIN AREA -->
+  <div class="pf-body">
+
+    <!-- LEFT PANEL: graph canvas -->
+    <div class="pf-graph-wrap">
+      <canvas id="pfCanvas" aria-label="Interactive network graph"></canvas>
+      <!-- floating stage label -->
+      <div class="pf-stage-badge" id="stageBadge">STAGE 1 · UNDERSTAND THE NETWORK</div>
+    </div>
+
+    <!-- RIGHT PANEL: info + controls -->
+    <aside class="pf-sidebar">
+
+      <!-- distance table -->
+      <div class="pf-panel" id="distPanel">
+        <div class="pf-panel-head">
+          <span class="pf-label">DISTANCE TABLE</span>
+          <span class="pf-label" id="iterLabel">STEP 0</span>
+        </div>
+        <table class="pf-dist-table" id="distTable">
+          <thead><tr><th>NODE</th><th>DIST</th><th>VIA</th><th></th></tr></thead>
+          <tbody id="distBody"></tbody>
+        </table>
+      </div>
+
+      <!-- step explanation -->
+      <div class="pf-panel pf-step-panel" id="stepPanel">
+        <div class="pf-panel-head"><span class="pf-label" id="stepLabel">INITIALISE</span></div>
+        <p class="pf-step-text" id="stepText">Select a source node to begin.</p>
+      </div>
+
+      <!-- controls -->
+      <div class="pf-panel pf-controls" id="controlPanel">
+        <div class="pf-ctrl-row" id="learnControls">
+          <button class="pf-btn pf-btn-sec" id="btnPrev" disabled>&#8592; PREV</button>
+          <button class="pf-btn pf-btn-sec" id="btnNext">NEXT &#8594;</button>
+          <button class="pf-btn pf-btn-sec" id="btnAuto">&#9654; AUTO</button>
+          <button class="pf-btn pf-btn-ghost" id="btnReset">RESET</button>
+        </div>
+        <div class="pf-ctrl-row" id="challengeControls" hidden>
+          <button class="pf-btn pf-btn-pri" id="btnConfirm" disabled>CONFIRM SELECTION</button>
+          <button class="pf-btn pf-btn-ghost" id="btnChalReset">NEW GRAPH</button>
+        </div>
+      </div>
+
+      <!-- mode toggle -->
+      <div class="pf-mode-row">
+        <button class="pf-mode-btn active" id="btnLearnMode">LEARN MODE</button>
+        <button class="pf-mode-btn" id="btnChalMode">CHALLENGE MODE</button>
+        <button class="pf-mode-btn pf-mode-ref" id="btnRef">REFERENCE</button>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="pf-footer">
+    <span>PATHFINDER <i>·</i> DIJKSTRA SHORTEST PATH</span>
+    <span id="pfFooterMode">LEARN MODE · STAGE 1</span>
+    <span>SIMULATED NETWORK · NO PACKETS SENT</span>
+  </footer>
+
+</div>
+
+<!-- ── OVERLAYS ─────────────────────────────────────────────────────────────── -->
+
+<!-- TITLE SCREEN -->
+<div class="pf-overlay" id="overlayTitle">
+  <div class="pf-overlay-card pf-title-card">
+    <p class="pf-eyebrow"><span class="pf-dot"></span> NEXUS CYBER SYSTEMS · UNIT 3</p>
+    <h1>PATH<span>FINDER</span></h1>
+    <p class="pf-tagline">An interactive visualiser for Dijkstra's Shortest Path Algorithm.</p>
+    <div class="pf-title-art" aria-hidden="true">
+      <svg viewBox="0 0 320 160" class="pf-title-svg">
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#57e0b066"/>
+          </marker>
+        </defs>
+        <!-- edges -->
+        <line x1="50" y1="80" x2="120" y2="40" stroke="#57e0b044" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <line x1="50" y1="80" x2="120" y2="120" stroke="#6db8ff44" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <line x1="120" y1="40" x2="200" y2="80" stroke="#57e0b088" stroke-width="2"/>
+        <line x1="120" y1="120" x2="200" y2="80" stroke="#6db8ff44" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <line x1="200" y1="80" x2="270" y2="80" stroke="#b3a0ff88" stroke-width="2"/>
+        <!-- cost labels -->
+        <text x="78" y="52" fill="#57e0b0" font-size="10" font-family="monospace">4</text>
+        <text x="78" y="112" fill="#6db8ff" font-size="10" font-family="monospace">7</text>
+        <text x="155" y="52" fill="#57e0b0" font-size="10" font-family="monospace">3</text>
+        <text x="155" y="112" fill="#6db8ff" font-size="10" font-family="monospace">2</text>
+        <text x="228" y="74" fill="#b3a0ff" font-size="10" font-family="monospace">1</text>
+        <!-- nodes -->
+        <circle cx="50" cy="80" r="18" fill="#0d2e28" stroke="#57e0b0" stroke-width="2"/>
+        <text x="50" y="84" text-anchor="middle" fill="#57e0b0" font-size="9" font-family="monospace" font-weight="bold">SRC</text>
+        <circle cx="120" cy="40" r="16" fill="#0d1f38" stroke="#6db8ff" stroke-width="1.5"/>
+        <text x="120" y="44" text-anchor="middle" fill="#6db8ff" font-size="9" font-family="monospace">A</text>
+        <circle cx="120" cy="120" r="16" fill="#0d1f38" stroke="#6db8ff" stroke-width="1.5"/>
+        <text x="120" y="124" text-anchor="middle" fill="#6db8ff" font-size="9" font-family="monospace">B</text>
+        <circle cx="200" cy="80" r="16" fill="#0d1f38" stroke="#6db8ff" stroke-width="1.5"/>
+        <text x="200" y="84" text-anchor="middle" fill="#6db8ff" font-size="9" font-family="monospace">C</text>
+        <circle cx="270" cy="80" r="18" fill="#1a0d38" stroke="#b3a0ff" stroke-width="2"/>
+        <text x="270" y="84" text-anchor="middle" fill="#b3a0ff" font-size="9" font-family="monospace" font-weight="bold">DST</text>
+        <!-- animated packet -->
+        <circle class="pf-title-packet" cx="50" cy="80" r="5" fill="#57e0b0"/>
+      </svg>
+    </div>
+    <div class="pf-title-modes">
+      <button class="pf-btn pf-btn-pri pf-btn-lg" id="btnStartLearn">LEARN MODE <span>→</span></button>
+      <button class="pf-btn pf-btn-sec pf-btn-lg" id="btnStartChallenge">CHALLENGE MODE <span>→</span></button>
+    </div>
+    <p class="pf-footnote">DIJKSTRA'S ALGORITHM · INTERACTIVE VISUALISER · LOCAL SIMULATION</p>
+  </div>
+</div>
+
+<!-- STAGE INTRO OVERLAY -->
+<div class="pf-overlay pf-overlay-dim" id="overlayStage" hidden>
+  <div class="pf-overlay-card pf-stage-card">
+    <p class="pf-eyebrow" id="stageEyebrow">STAGE 1 OF 3</p>
+    <h2 id="stageTitle">Understand the Network</h2>
+    <p class="pf-stage-desc" id="stageDesc"></p>
+    <div class="pf-stage-objectives" id="stageObjectives"></div>
+    <button class="pf-btn pf-btn-pri" id="btnStageBegin">BEGIN <span>→</span></button>
+  </div>
+</div>
+
+<!-- STAGE COMPLETE OVERLAY -->
+<div class="pf-overlay pf-overlay-dim" id="overlayStageComplete" hidden>
+  <div class="pf-overlay-card pf-complete-card">
+    <div class="pf-seal">✓</div>
+    <p class="pf-eyebrow" id="completeEyebrow">STAGE COMPLETE</p>
+    <h2 id="completeTitle">Network Understood</h2>
+    <p class="pf-complete-desc" id="completeDesc"></p>
+    <button class="pf-btn pf-btn-pri" id="btnNextStage">NEXT STAGE <span>→</span></button>
+    <button class="pf-btn pf-btn-ghost" id="btnCompleteMenu">MAIN MENU</button>
+  </div>
+</div>
+
+<!-- FINAL RESULT OVERLAY -->
+<div class="pf-overlay pf-overlay-dim" id="overlayResult" hidden>
+  <div class="pf-overlay-card pf-result-card">
+    <div class="pf-seal" id="resultSeal">✓</div>
+    <p class="pf-eyebrow" id="resultEyebrow">SHORTEST PATH FOUND</p>
+    <h2 id="resultTitle">Packet Delivered</h2>
+    <div class="pf-result-path" id="resultPath"></div>
+    <div class="pf-result-stats" id="resultStats"></div>
+    <p class="pf-result-explain" id="resultExplain"></p>
+    <button class="pf-btn pf-btn-pri" id="btnResultReplay">PLAY AGAIN <span>↻</span></button>
+    <button class="pf-btn pf-btn-ghost" id="btnResultMenu">MAIN MENU</button>
+  </div>
+</div>
+
+<!-- REFERENCE OVERLAY -->
+<div class="pf-overlay pf-overlay-dim" id="overlayRef" hidden>
+  <div class="pf-overlay-card pf-ref-card">
+    <div class="pf-ref-head">
+      <h2>Algorithm <span>Reference</span></h2>
+      <button class="pf-icon-btn" id="btnRefClose">×</button>
+    </div>
+    <div class="pf-ref-body">
+      <div class="pf-ref-col">
+        <h3>Key Terms</h3>
+        <dl class="pf-ref-terms">
+          <div><dt>Node / Vertex</dt><dd>A router or device in the network graph.</dd></div>
+          <div><dt>Edge / Link</dt><dd>A connection between two nodes with a numerical weight (cost).</dd></div>
+          <div><dt>Edge Weight</dt><dd>The cost of traversing a link — e.g. latency, distance or bandwidth.</dd></div>
+          <div><dt>Tentative Distance</dt><dd>The best known total cost to reach a node so far. Starts at ∞ for all nodes except the source (0).</dd></div>
+          <div><dt>Visited Node</dt><dd>A node whose shortest distance has been finalised and will not change.</dd></div>
+          <div><dt>Relaxation</dt><dd>Updating a neighbour's tentative distance if a shorter route is found via the current node.</dd></div>
+          <div><dt>Predecessor</dt><dd>The node that comes before a given node on the current shortest path.</dd></div>
+          <div><dt>Shortest Path</dt><dd>The route from source to destination with the minimum total edge cost.</dd></div>
+        </dl>
+      </div>
+      <div class="pf-ref-col">
+        <h3>Algorithm Steps</h3>
+        <ol class="pf-ref-steps">
+          <li>Set <code>dist[source] = 0</code>. Set all other distances to <code>∞</code>.</li>
+          <li>Pick the <strong>unvisited</strong> node <em>u</em> with the smallest tentative distance.</li>
+          <li>For each unvisited neighbour <em>v</em> of <em>u</em>:<br>
+            <code>alt = dist[u] + weight(u, v)</code><br>
+            If <code>alt &lt; dist[v]</code>, update <code>dist[v] = alt</code> and <code>prev[v] = u</code>.
+          </li>
+          <li>Mark <em>u</em> as visited.</li>
+          <li>Repeat from step 2 until the destination is visited or no reachable unvisited nodes remain.</li>
+          <li>Reconstruct the path by following predecessors from destination back to source.</li>
+        </ol>
+        <h3>Viva Questions</h3>
+        <ul class="pf-ref-viva">
+          <li>Why must edge weights be non-negative?</li>
+          <li>Why does fewer hops not guarantee the shortest path?</li>
+          <li>How do you reconstruct the path from the predecessor table?</li>
+          <li>What happens if the destination is unreachable?</li>
+          <li>How does Dijkstra differ from Bellman-Ford?</li>
+        </ul>
+      </div>
+    </div>
+    <button class="pf-btn pf-btn-pri" id="btnRefClose2">CLOSE <span>→</span></button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="pf-toast" id="pfToast" hidden></div>
+
+</body>
+</html>
