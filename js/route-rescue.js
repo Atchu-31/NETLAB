@@ -616,7 +616,7 @@ function draw() {
 }
 
 function drawGrid() {
-  ctx.strokeStyle = '#0d1f30';
+  ctx.strokeStyle = '#dde6f8';
   ctx.lineWidth = 1;
   const step = 40;
   for (let x = 0; x < S.W; x += step) {
@@ -658,14 +658,14 @@ function getNodeState(name) {
 }
 
 function nodeColor(ns) {
-  if (ns.isPath)  return { fill: '#0d2e28', stroke: '#57e0b0', sw: 2.5 };
-  if (ns.isCur)   return { fill: '#1a2e10', stroke: '#57e0b0', sw: 2.5 };
-  if (ns.isSel)   return { fill: '#0d1f38', stroke: '#ffbf78', sw: 2.5 };
-  if (ns.isUpd)   return { fill: '#0d1f38', stroke: '#6db8ff', sw: 2 };
-  if (ns.isVis)   return { fill: '#0a1520', stroke: '#2a4a5a', sw: 1 };
-  if (ns.isSrc)   return { fill: '#0d2e28', stroke: '#57e0b088', sw: 1.5 };
-  if (ns.isDst)   return { fill: '#1a0d38', stroke: '#b3a0ff88', sw: 1.5 };
-  return { fill: '#0d1f38', stroke: '#2a5a7a', sw: 1 };
+  if (ns.isPath)  return { fill: '#dcfce7', stroke: '#16a34a', sw: 3 };
+  if (ns.isCur)   return { fill: '#fef9c3', stroke: '#ca8a04', sw: 3 };
+  if (ns.isSel)   return { fill: '#fff7ed', stroke: '#ea580c', sw: 3 };
+  if (ns.isUpd)   return { fill: '#eff6ff', stroke: '#2563eb', sw: 2.5 };
+  if (ns.isVis)   return { fill: '#f1f5f9', stroke: '#94a3b8', sw: 1.5 };
+  if (ns.isSrc)   return { fill: '#f0fdf4', stroke: '#16a34a', sw: 2 };
+  if (ns.isDst)   return { fill: '#f5f3ff', stroke: '#7c3aed', sw: 2 };
+  return { fill: '#eff6ff', stroke: '#93c5fd', sw: 1.5 };
 }
 
 function drawNodes() {
@@ -684,9 +684,9 @@ function drawNodes() {
     ctx.scale(scale, scale);
     // Glow
     if (glow > 0 || ns.isPath || ns.isCur || ns.isSel) {
-      const glowColor = ns.isSel ? '#ffbf78' : '#57e0b0';
+      const glowColor = ns.isSel ? '#ea580c' : ns.isPath ? '#16a34a' : '#2563eb';
       ctx.shadowColor = glowColor;
-      ctx.shadowBlur  = 20 * (glow > 0 ? glow : ns.isPath ? 0.6 : 0.4);
+      ctx.shadowBlur  = 14 * (glow > 0 ? glow : ns.isPath ? 0.7 : 0.5);
     }
     // Circle
     ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2);
@@ -695,21 +695,21 @@ function drawNodes() {
     ctx.shadowBlur = 0;
     // Label
     const isHover = S.hoverNode === name;
-    ctx.fillStyle = ns.isVis ? '#3a5a6a' : ns.isPath || ns.isCur ? '#57e0b0' : ns.isSel ? '#ffbf78' : '#edf4fc';
+    ctx.fillStyle = ns.isVis ? '#94a3b8' : ns.isPath ? '#15803d' : ns.isCur ? '#92400e' : ns.isSel ? '#c2410c' : '#0f1e3d';
     ctx.font = 'bold ' + Math.round(R * 0.52) + 'px "DM Mono", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(name, 0, 0);
     // Sub-label
     if (ns.isSrc || ns.isDst) {
-      ctx.fillStyle = ns.isSrc ? '#57e0b066' : '#b3a0ff66';
-      ctx.font = '7px "DM Mono", monospace';
-      ctx.fillText(ns.isSrc ? 'SOURCE' : 'DEST', 0, R + 11);
+      ctx.fillStyle = ns.isSrc ? '#16a34a' : '#7c3aed';
+      ctx.font = '8px "DM Mono", monospace';
+      ctx.fillText(ns.isSrc ? 'SOURCE' : 'DEST', 0, R + 12);
     }
     // Hover ring
     if (isHover && !ns.isVis && S.mode === 'challenge') {
-      ctx.strokeStyle = '#ffbf7888';
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#ea580c88';
+      ctx.lineWidth = 2;
       ctx.setLineDash([4, 3]);
       ctx.beginPath(); ctx.arc(0, 0, R + 5, 0, Math.PI * 2); ctx.stroke();
       ctx.setLineDash([]);
@@ -743,18 +743,18 @@ function drawEdges() {
     // Line
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
     if (isPath) {
-      ctx.strokeStyle = '#57e0b0';
-      ctx.lineWidth = 3;
-      ctx.shadowColor = '#57e0b0'; ctx.shadowBlur = 12;
+      ctx.strokeStyle = '#16a34a';
+      ctx.lineWidth = 3.5;
+      ctx.shadowColor = '#16a34a'; ctx.shadowBlur = 10;
       ctx.setLineDash([]);
     } else if (hl > 0) {
-      ctx.strokeStyle = 'rgba(109,184,255,' + hl + ')';
+      ctx.strokeStyle = 'rgba(37,99,235,' + hl + ')';
       ctx.lineWidth = 2.5;
-      ctx.shadowColor = '#6db8ff'; ctx.shadowBlur = 10 * hl;
+      ctx.shadowColor = '#2563eb'; ctx.shadowBlur = 8 * hl;
       ctx.setLineDash([]);
     } else {
-      ctx.strokeStyle = '#1e3a4a';
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#b0c0e8';
+      ctx.lineWidth = 2;
       ctx.shadowBlur = 0;
       ctx.setLineDash([6, 4]);
     }
@@ -764,11 +764,13 @@ function drawEdges() {
 
     // Cost label
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    const pad = 9;
-    ctx.fillStyle = '#08111c';
-    ctx.fillRect(mx - pad, my - pad + 1, pad * 2, pad * 2 - 2);
-    ctx.fillStyle = isPath ? '#57e0b0' : hl > 0 ? '#6db8ff' : '#4a7a8a';
-    ctx.font = 'bold 11px "DM Mono", monospace';
+    const pad = 10;
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = '#c8d4f0';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(mx - pad, my - pad + 1, pad * 2, pad * 2 - 2, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = isPath ? '#15803d' : hl > 0 ? '#1d4ed8' : '#4a5a7a';
+    ctx.font = 'bold 12px "DM Mono", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(e.cost, mx, my);
@@ -784,16 +786,16 @@ function drawPacket() {
   const px = p1.x + (p2.x - p1.x) * a.t;
   const py = p1.y + (p2.y - p1.y) * a.t;
   // Trail
-  ctx.fillStyle = '#57e0b022';
-  ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(37,99,235,.12)';
+  ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fill();
   // Packet
-  ctx.shadowColor = '#57e0b0'; ctx.shadowBlur = 20;
-  ctx.fillStyle = '#57e0b0';
-  ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowColor = '#2563eb'; ctx.shadowBlur = 18;
+  ctx.fillStyle = '#2563eb';
+  ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
   ctx.shadowBlur = 0;
   // Inner dot
-  ctx.fillStyle = '#07141b';
-  ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill();
 }
 
 // ── Stage management ──────────────────────────────────────────────────────────

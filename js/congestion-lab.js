@@ -413,20 +413,20 @@ function draw() {
         ...S.b.h
     );
 
-    ctx.font = "11px Arial";
+    ctx.font = "13px 'Manrope', Arial";
 
     for (let i = 0; i <= 4; i++) {
 
         let y = p.t + ph * i / 4;
 
-        ctx.strokeStyle = "#2a3a50";
+        ctx.strokeStyle = "#e8eeff";
 
         ctx.beginPath();
         ctx.moveTo(p.l, y);
         ctx.lineTo(w - p.r, y);
         ctx.stroke();
 
-        ctx.fillStyle = "#91a6bf";
+        ctx.fillStyle = "#4a5a7a";
 
         ctx.fillText(
             String(Math.round(m * (4 - i) / 4)),
@@ -436,9 +436,9 @@ function draw() {
     }
 
     let sets = [
-        { v: S.a, c: "#f5b65e" },
-        { v: S.l.h, c: "#65d6c5" },
-        { v: S.b.h, c: "#b99aff" }
+        { v: S.a, c: "#ea580c" },
+        { v: S.l.h, c: "#0891b2" },
+        { v: S.b.h, c: "#7c3aed" }
     ];
 
     sets.forEach(o => {
@@ -447,7 +447,7 @@ function draw() {
 
         ctx.beginPath();
         ctx.strokeStyle = o.c;
-        ctx.lineWidth = 2.4;
+        ctx.lineWidth = 2.5;
 
         o.v.forEach((v, i) => {
 
@@ -464,7 +464,7 @@ function draw() {
         ctx.stroke();
     });
 
-    ctx.fillStyle = "#91a6bf";
+    ctx.fillStyle = "#4a5a7a";
     ctx.textAlign = "center";
     [1, 6, 12, 18, 24].forEach(tick => {
         const x = p.l + (tick - 1) / (S.n - 1) * pw;
