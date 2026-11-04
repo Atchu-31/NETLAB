@@ -1,0 +1,122 @@
+
+.video-lesson-main {
+  padding-bottom: 48px;
+}
+
+.video-heading {
+  margin-bottom: 30px;
+}
+
+.video-lesson-section {
+  display: grid;
+  gap: 24px;
+}
+
+.video-player-panel {
+  overflow: hidden;
+  border: 1px solid var(--border-color, #dce3ed);
+  border-radius: 16px;
+  background: var(--card-bg, #ffffff);
+  box-shadow: 0 12px 32px rgba(25, 45, 75, 0.08);
+}
+
+.video-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color, #dce3ed);
+}
+
+.video-panel-label,
+.video-status {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.video-panel-label {
+  color: var(--text-color, #243247);
+}
+
+.video-status {
+  color: #16845d;
+}
+
+.lesson-video {
+  display: block;
+  width: 100%;
+  max-height: 650px;
+  aspect-ratio: 16 / 9;
+  background: #101827;
+  object-fit: contain;
+}
+
+.video-error {
+  padding: 55px 24px;
+  text-align: center;
+}
+
+.video-error h2 {
+  margin-bottom: 10px;
+}
+
+.video-error p {
+  color: var(--muted-text, #667085);
+}
+
+.video-information {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--border-color, #dce3ed);
+  border-radius: 14px;
+  background: var(--card-bg, #ffffff);
+}
+
+.video-information h2 {
+  margin: 6px 0 10px;
+}
+
+.video-information p:not(.eyebrow) {
+  margin: 0;
+  color: var(--muted-text, #667085);
+  line-height: 1.7;
+}
+
+.video-back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  border: 1px solid var(--border-color, #dce3ed);
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.video-back-link:hover {
+  background: var(--surface-bg, #f3f6fa);
+  border-color: var(--accent-color, #4778e6);
+}
+
+@media (max-width: 600px) {
+  .video-panel-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .video-information {
+    padding: 18px;
+  }
+
+  .video-back-link {
+    width: 100%;
+  }
+}

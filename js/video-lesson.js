@@ -1,0 +1,92 @@
+
+const videoLessons = {
+  "flow-and-error-control": {
+    title: "Flow and Error Control",
+    unit: "Unit 2",
+    unitPage: "unit-2.html",
+    description:
+      "Understand how flow control regulates the rate of data transmission and how error control detects and handles transmission errors.",
+    video: "../assets/videos/unit-2/flow-and-error-control.mp4"
+  },
+
+  "mac-sublayer": {
+    title: "MAC Sublayer",
+    unit: "Unit 2",
+    unitPage: "unit-2.html",
+    description:
+      "Learn about the Medium Access Control sublayer and how devices share access to a communication medium.",
+    video: "../assets/videos/unit-2/mac-sublayer.mp4"
+  },
+
+  "switching-techniques": {
+    title: "Switching Techniques",
+    unit: "Unit 2",
+    unitPage: "unit-2.html",
+    description:
+      "Explore switching techniques used in computer networks to transfer data between devices.",
+    video: "../assets/videos/unit-2/switching-techniques.mp4"
+  },
+
+  "tunneling": {
+    title: "Tunneling",
+    unit: "Unit 3",
+    unitPage: "unit-3.html",
+    description:
+      "Understand tunneling and how encapsulation allows packets to travel through another network.",
+    video: "../assets/videos/unit-3/tunneling.mp4"
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const videoKey = params.get("video");
+const lesson = videoLessons[videoKey];
+
+const videoElement = document.getElementById("lesson-video");
+const errorElement = document.getElementById("video-error");
+const errorMessage = document.getElementById("video-error-message");
+
+function showVideoError(message) {
+  videoElement.hidden = true;
+  errorElement.hidden = false;
+  errorMessage.textContent = message;
+}
+
+if (!lesson) {
+  document.title = "Video Not Found | NETLAB";
+  document.getElementById("video-title").textContent = "Video Not Found";
+  document.getElementById("video-description").textContent =
+    "The requested video lesson does not exist.";
+  document.getElementById("video-info-title").textContent = "Video unavailable";
+  document.getElementById("video-info-description").textContent =
+    "Please return to a unit page and select an available video lesson.";
+
+  showVideoError("Please select a valid video topic from Unit 2 or Unit 3.");
+} else {
+  document.title = `${lesson.title} | NETLAB`;
+
+  document.getElementById("video-title").textContent = lesson.title;
+  document.getElementById("video-breadcrumb-title").textContent =
+    lesson.title.toUpperCase();
+  document.getElementById("video-unit-label").textContent =
+    lesson.unit.toUpperCase();
+  document.getElementById("video-unit-eyebrow").textContent =
+    `COMPUTER NETWORKS · ${lesson.unit.toUpperCase()}`;
+
+  document.getElementById("video-description").textContent =
+    lesson.description;
+  document.getElementById("video-info-title").textContent = lesson.title;
+  document.getElementById("video-info-description").textContent =
+    lesson.description;
+
+  const backLink = document.getElementById("back-to-unit");
+  backLink.href = lesson.unitPage;
+  backLink.textContent = `← Back to ${lesson.unit}`;
+
+  videoElement.src = lesson.video;
+
+  videoElement.addEventListener("error", () => {
+    showVideoError(
+      "The video file could not be loaded. Check whether the MP4 file exists at the expected location."
+    );
+  });
+}
