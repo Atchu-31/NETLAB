@@ -1,60 +1,282 @@
+/* =========================================================
+   NETLAB COMIC READER
+   ========================================================= */
 
-const comicViewer = document.getElementById("comic-viewer");
-const comicFrame = document.getElementById("comic-pdf");
-const loadingScreen = document.getElementById("comic-loading");
+document.addEventListener("DOMContentLoaded", function () {
 
-const zoomInButton = document.getElementById("zoom-in");
-const zoomOutButton = document.getElementById("zoom-out");
-const zoomLevel = document.getElementById("zoom-level");
-const fullscreenButton = document.getElementById("fullscreen-btn");
+  const comicFrame = document.getElementById("comic-pdf");
+  const comicViewer = document.getElementById("comic-viewer");
 
-let zoom = 100;
+  const zoomInButton = document.getElementById("zoom-in");
+  const zoomOutButton = document.getElementById("zoom-out");
+  const zoomLevel = document.getElementById("zoom-level");
 
-function hideLoadingScreen() {
-  loadingScreen.hidden = true;
-}
+  const fullscreenButton =
+    document.getElementById("fullscreen-btn");
 
-// Hide the loading screen when the iframe loads.
-// The delay gives Firefox time to begin rendering its PDF viewer.
-comicFrame.addEventListener("load", () => {
-  setTimeout(hideLoadingScreen, 800);
-});
+  const comicTitle =
+    document.getElementById("comic-title");
 
-function updateZoom() {
-  zoomLevel.textContent = `${zoom}%`;
+  const comicSubtitle =
+    document.getElementById("comic-subtitle");
 
-  const baseURL = comicFrame.src.split("#")[0];
-  comicFrame.src = `${baseURL}#toolbar=1&navpanes=1&zoom=${zoom}`;
-}
+  const comicDescription =
+    document.getElementById("comic-description");
 
-zoomInButton.addEventListener("click", () => {
-  if (zoom < 200) {
-    zoom += 10;
-    updateZoom();
-  }
-});
+  const downloadPdf =
+    document.getElementById("download-pdf");
 
-zoomOutButton.addEventListener("click", () => {
-  if (zoom > 50) {
-    zoom -= 10;
-    updateZoom();
-  }
-});
+  const breadcrumbUnit =
+    document.getElementById("breadcrumb-unit");
 
-fullscreenButton.addEventListener("click", async () => {
-  try {
-    if (!document.fullscreenElement) {
-      await comicViewer.requestFullscreen();
-    } else {
-      await document.exitFullscreen();
+  const backToUnit =
+    document.getElementById("back-to-unit");
+
+  const footerUnit =
+    document.getElementById("site-footer-unit");
+
+  const footerUnitLink =
+    document.getElementById("site-footer-link");
+
+
+  /* =======================================================
+     COMIC FILES
+     ======================================================= */
+
+  const comics = {
+
+    "ipv4-ipv6": {
+      title: "IPv4 and IPv6",
+      subtitle: "IPv4 and IPv6 Addressing",
+      description:
+        "Learn IPv4 and IPv6 addressing through an illustrated comic lesson.",
+      unit: "UNIT 3",
+      pdf: "../assets/comics/unit-3/IPv4-and-IPv6-address.pdf",
+      unitPage: "unit-3.html"
+    },
+
+    "framing-ddl": {
+      title: "Framing",
+      subtitle: "Framing in Data Link Layer",
+      description:
+        "Learn how data is divided into frames through an illustrated Data Link Layer comic.",
+      unit: "UNIT 2",
+      pdf: "../assets/comics/unit-2/framing-in-ddl.pdf",
+      unitPage: "unit-2.html"
     }
-  } catch (error) {
-    console.error("Fullscreen error:", error);
-  }
-});
 
-document.addEventListener("fullscreenchange", () => {
-  fullscreenButton.textContent = document.fullscreenElement
-    ? "Exit Fullscreen"
-    : "Fullscreen";
+  };
+
+
+  /* =======================================================
+     READ ?comic=
+     ======================================================= */
+
+  const params =
+    new URLSearchParams(window.location.search);
+
+  const comicKey =
+    params.get("comic") || "ipv4-ipv6";
+
+  const comic =
+    comics[comicKey] || comics["ipv4-ipv6"];
+
+
+  console.log("Comic selected:", comicKey);
+  console.log("PDF path:", comic.pdf);
+
+
+  /* =======================================================
+     UPDATE PAGE TEXT
+     ======================================================= */
+
+  document.title =
+    `${comic.title} Comic | NETLAB`;
+
+  if (comicTitle) {
+    comicTitle.innerHTML =
+      `${comic.title} <span>Comic</span>`;
+  }
+
+  if (comicSubtitle) {
+    comicSubtitle.textContent =
+      comic.subtitle;
+  }
+
+  if (comicDescription) {
+    comicDescription.textContent =
+      comic.description;
+  }
+
+  if (breadcrumbUnit) {
+    breadcrumbUnit.textContent =
+      comic.unit;
+  }
+
+  if (backToUnit) {
+    backToUnit.href =
+      comic.unitPage;
+
+    backToUnit.textContent =
+      `← Back to ${comic.unit}`;
+  }
+
+  if (footerUnit) {
+    footerUnit.textContent =
+      `${comic.unit} · ${comic.title}`;
+  }
+
+  if (footerUnitLink) {
+    footerUnitLink.href =
+      comic.unitPage;
+
+    footerUnitLink.textContent =
+      `Explore ${comic.unit} →`;
+  }
+
+
+  /* =======================================================
+     LOAD PDF
+     ======================================================= */
+
+  if (comicFrame) {
+
+    const pdfURL =
+      `${comic.pdf}#toolbar=1&navpanes=1&view=FitH`;
+
+    console.log("Loading PDF:", pdfURL);
+
+    comicFrame.src = pdfURL;
+
+  } else {
+
+    console.error("ERROR: #comic-pdf iframe was not found.");
+
+  }
+
+
+  /* =======================================================
+     DOWNLOAD PDF
+     ======================================================= */
+
+  if (downloadPdf) {
+    downloadPdf.href = comic.pdf;
+  }
+
+
+  /* =======================================================
+     ZOOM
+     ======================================================= */
+
+  let zoom = 100;
+
+
+  function updateZoom() {
+
+    if (!comicFrame) {
+      return;
+    }
+
+    if (zoomLevel) {
+      zoomLevel.textContent =
+        `${zoom}%`;
+    }
+
+    comicFrame.src =
+      `${comic.pdf}#toolbar=1&navpanes=1&zoom=${zoom}`;
+
+  }
+
+
+  if (zoomInButton) {
+
+    zoomInButton.addEventListener(
+      "click",
+      function () {
+
+        if (zoom < 200) {
+          zoom += 10;
+          updateZoom();
+        }
+
+      }
+    );
+
+  }
+
+
+  if (zoomOutButton) {
+
+    zoomOutButton.addEventListener(
+      "click",
+      function () {
+
+        if (zoom > 50) {
+          zoom -= 10;
+          updateZoom();
+        }
+
+      }
+    );
+
+  }
+
+
+  /* =======================================================
+     FULLSCREEN
+     ======================================================= */
+
+  if (fullscreenButton && comicViewer) {
+
+    fullscreenButton.addEventListener(
+      "click",
+      async function () {
+
+        try {
+
+          if (!document.fullscreenElement) {
+
+            await comicViewer.requestFullscreen();
+
+          } else {
+
+            await document.exitFullscreen();
+
+          }
+
+        } catch (error) {
+
+          console.error(
+            "Fullscreen error:",
+            error
+          );
+
+        }
+
+      }
+    );
+
+  }
+
+
+  /* =======================================================
+     FULLSCREEN BUTTON TEXT
+     ======================================================= */
+
+  document.addEventListener(
+    "fullscreenchange",
+    function () {
+
+      if (!fullscreenButton) {
+        return;
+      }
+
+      fullscreenButton.textContent =
+        document.fullscreenElement
+          ? "Exit Fullscreen"
+          : "Fullscreen";
+
+    }
+  );
+
 });

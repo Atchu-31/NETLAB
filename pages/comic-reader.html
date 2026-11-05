@@ -1,23 +1,33 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NETLAB interactive Computer Networks comic lesson.">
+
+  <meta
+    name="description"
+    content="NETLAB interactive Computer Networks comic lesson."
+  >
+
   <title>Comic Lesson | NETLAB</title>
 
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/comic-reader.css">
+
   <script src="../js/main.js" defer></script>
   <script src="../js/comic-reader.js" defer></script>
 </head>
 
 <body>
+
+  <!-- HEADER -->
   <header class="site-header">
+
     <a class="brand" href="../index.html" aria-label="NETLAB home">
       <span class="brand-mark">N</span>
-      <span>NET<span class="brand-accent">LAB</span>
+
+      <span>
+        NET<span class="brand-accent">LAB</span>
         <small>COMPUTER NETWORKS INTERACTIVE LAB</small>
       </span>
     </a>
@@ -25,87 +35,189 @@
     <nav class="top-nav" aria-label="Main navigation">
       <a href="../index.html">Home</a>
       <a href="unit-2.html">Unit 2</a>
-      <a class="active" href="unit-3.html">Unit 3</a>
+      <a href="unit-3.html">Unit 3</a>
     </nav>
+
   </header>
 
+
+  <!-- MAIN -->
   <main class="lab-main comic-main">
 
+    <!-- BREADCRUMB -->
     <div class="breadcrumb">
-      <a href="../index.html">NETLAB</a> /
-      <a href="unit-3.html">UNIT 3</a> /
+      <a href="../index.html">NETLAB</a>
+      /
+      <span id="breadcrumb-unit">COMIC LESSON</span>
+      /
       COMIC LESSON
     </div>
 
+
+    <!-- PAGE HEADING -->
     <section class="lab-heading">
+
       <div>
-        <p class="eyebrow">COMPUTER NETWORKS · UNIT 3</p>
-        <h1>IPv4 and IPv6 <span>Addresses</span></h1>
-        <p>Learn IP addressing through an illustrated comic lesson.</p>
+
+        <p class="eyebrow" id="comic-unit-label">
+          COMPUTER NETWORKS · COMIC LESSON
+        </p>
+
+        <h1 id="comic-title">
+          Comic <span>Lesson</span>
+        </h1>
+
+        <p id="comic-description">
+          Learn Computer Networks through an illustrated comic lesson.
+        </p>
+
       </div>
 
-      <span class="lab-tag">COMIC LESSON</span>
+      <span class="lab-tag">
+        COMIC LESSON
+      </span>
+
     </section>
 
+
+    <!-- COMIC -->
     <section class="comic-section">
 
+      <!-- TOOLBAR -->
       <div class="comic-toolbar">
+
         <div>
-          <p class="eyebrow">NETLAB COMIC READER</p>
-          <h2>IPv4 and IPv6 Addressing</h2>
+
+          <p class="eyebrow">
+            NETLAB COMIC READER
+          </p>
+
+          <h2 id="comic-subtitle">
+            Computer Networks Comic
+          </h2>
+
         </div>
 
-        <div class="comic-actions">
-          <button id="zoom-out" class="comic-button" type="button" aria-label="Zoom out">−</button>
-          <span id="zoom-level">100%</span>
-          <button id="zoom-in" class="comic-button" type="button" aria-label="Zoom in">+</button>
 
-          <button id="fullscreen-btn" class="comic-button" type="button">
+        <div class="comic-actions">
+
+          <button
+            id="zoom-out"
+            class="comic-button"
+            type="button"
+            aria-label="Zoom out"
+          >
+            −
+          </button>
+
+          <span id="zoom-level">
+            100%
+          </span>
+
+          <button
+            id="zoom-in"
+            class="comic-button"
+            type="button"
+            aria-label="Zoom in"
+          >
+            +
+          </button>
+
+          <button
+            id="fullscreen-btn"
+            class="comic-button"
+            type="button"
+          >
             Fullscreen
           </button>
 
           <a
+            id="download-pdf"
             class="comic-button download-button"
-            href="../assets/comics/unit-3/IPv4-and-IPv6-address.pdf"
+            href="#"
             download
           >
             Download PDF
           </a>
+
         </div>
+
       </div>
 
-      <div class="comic-viewer" id="comic-viewer">
-        <div class="comic-loading" id="comic-loading">
+
+      <!-- PDF VIEWER -->
+      <div
+        class="comic-viewer"
+        id="comic-viewer"
+      >
+
+        <!--
+          Hidden intentionally.
+          The PDF iframe itself loads the document.
+        -->
+        <div
+          class="comic-loading"
+          id="comic-loading"
+        >
           <div class="comic-loader"></div>
           <p>Loading your comic lesson...</p>
         </div>
 
+
         <iframe
           id="comic-pdf"
-          src="../assets/comics/unit-3/IPv4-and-IPv6-address.pdf#toolbar=1&navpanes=1&view=FitH"
-          title="IPv4 and IPv6 Addresses Comic"
+          src=""
+          title="Computer Networks Comic"
           loading="eager"
         ></iframe>
+
       </div>
 
+
+      <!-- FOOTER -->
       <div class="comic-footer">
-        <p>
+
+        <p id="comic-footer-text">
           Use the PDF viewer controls to navigate pages. You can also zoom,
           download, or view the comic in fullscreen.
         </p>
 
-        <a href="unit-3.html" class="back-to-unit">
-          ← Back to Unit 3
+        <a
+          id="back-to-unit"
+          href="unit-3.html"
+          class="back-to-unit"
+        >
+          ← Back to Unit
         </a>
+
       </div>
 
     </section>
+
   </main>
 
+
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <a class="footer-brand" href="../index.html">NETLAB</a>
-    <span>Unit 3 · IPv4 and IPv6 Addresses</span>
-    <span><a href="unit-3.html">Explore Unit 3 →</a></span>
+
+    <a
+      class="footer-brand"
+      href="../index.html"
+    >
+      NETLAB
+    </a>
+
+    <span id="site-footer-unit">
+      Comic Lesson
+    </span>
+
+    <span>
+      <a id="site-footer-link" href="unit-3.html">
+        Explore Unit →
+      </a>
+    </span>
+
   </footer>
+
 </body>
 </html>
