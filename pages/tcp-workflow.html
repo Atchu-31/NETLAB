@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TCP Workflow Explorer | NETLAB</title>
+
+    <link rel="stylesheet" href="../css/tcp-workflow.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="brand-logo">TCP</div>
+
+        <div>
+            <h1>TCP Workflow Explorer</h1>
+            <p>Connection Establishment & Release</p>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-btn">
+        ← Back to NETLAB
+    </a>
+
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <span class="eyebrow">
+                TRANSPORT LAYER
+            </span>
+
+            <h2>
+                Explore TCP
+                <span>Connection Workflows</span>
+            </h2>
+
+            <p>
+                Understand how TCP establishes connections,
+                transfers data, handles failures, and gracefully
+                closes communication.
+            </p>
+
+        </div>
+
+        <div class="hero-network">
+
+            <div class="node client-node">
+                <span>💻</span>
+                <small>CLIENT</small>
+            </div>
+
+            <div class="hero-line">
+                <div class="hero-packet">TCP</div>
+            </div>
+
+            <div class="node server-node">
+                <span>🖥️</span>
+                <small>SERVER</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CASE SELECTOR -->
+
+    <section class="cases">
+
+        <div class="section-title">
+
+            <div>
+                <span class="label">WORKFLOW CASES</span>
+
+                <h3>
+                    Choose a TCP situation
+                </h3>
+            </div>
+
+            <span id="caseCounter">
+                CASE 01 / 05
+            </span>
+
+        </div>
+
+
+        <div class="case-grid">
+
+            <button class="case-card active" data-case="0">
+
+                <div class="case-top">
+                    <span class="number">01</span>
+                    <span class="case-symbol">⇄</span>
+                </div>
+
+                <h4>Normal Connection</h4>
+
+                <p>
+                    Three-way handshake
+                </p>
+
+                <div class="chips">
+                    <span class="syn-chip">SYN</span>
+                    <span class="ack-chip">ACK</span>
+                </div>
+
+            </button>
+
+
+            <button class="case-card" data-case="1">
+
+                <div class="case-top">
+                    <span class="number">02</span>
+                    <span class="case-symbol">⏻</span>
+                </div>
+
+                <h4>Graceful Release</h4>
+
+                <p>
+                    Four-way termination
+                </p>
+
+                <div class="chips">
+                    <span class="fin-chip">FIN</span>
+                    <span class="ack-chip">ACK</span>
+                </div>
+
+            </button>
+
+
+            <button class="case-card" data-case="2">
+
+                <div class="case-top">
+                    <span class="number">03</span>
+                    <span class="case-symbol">!</span>
+                </div>
+
+                <h4>Connection Refused</h4>
+
+                <p>
+                    Immediate reset
+                </p>
+
+                <div class="chips">
+                    <span class="rst-chip">RST</span>
+                </div>
+
+            </button>
+
+
+            <button class="case-card" data-case="3">
+
+                <div class="case-top">
+                    <span class="number">04</span>
+                    <span class="case-symbol">↻</span>
+                </div>
+
+                <h4>SYN Lost</h4>
+
+                <p>
+                    Timeout & retransmission
+                </p>
+
+                <div class="chips">
+                    <span class="syn-chip">SYN</span>
+                    <span class="ack-chip">ACK</span>
+                </div>
+
+            </button>
+
+
+            <button class="case-card" data-case="4">
+
+                <div class="case-top">
+                    <span class="number">05</span>
+                    <span class="case-symbol">»</span>
+                </div>
+
+                <h4>Data Transfer</h4>
+
+                <p>
+                    PSH & acknowledgement
+                </p>
+
+                <div class="chips">
+                    <span class="psh-chip">PSH</span>
+                    <span class="ack-chip">ACK</span>
+                </div>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN WORKFLOW -->
+
+    <section class="workflow-card">
+
+        <div class="workflow-heading">
+
+            <div>
+
+                <span class="label" id="category">
+                    CONNECTION ESTABLISHMENT
+                </span>
+
+                <h2 id="workflowTitle">
+                    Three-Way Handshake
+                </h2>
+
+                <p id="workflowDescription">
+                    TCP establishes a reliable connection by
+                    synchronizing sequence numbers between
+                    the client and server.
+                </p>
+
+            </div>
+
+            <div class="tcp-badge">
+                TCP
+            </div>
+
+        </div>
+
+
+        <!-- NETWORK -->
+
+        <div class="network-area">
+
+            <div class="endpoint">
+
+                <div class="device client">
+                    💻
+                </div>
+
+                <h4>CLIENT</h4>
+
+                <span id="clientState">
+                    Requesting
+                </span>
+
+            </div>
+
+
+            <div class="packet-area">
+
+                <div class="line"></div>
+
+                <div id="packet"></div>
+
+                <div class="center-status" id="centerStatus">
+                    READY
+                </div>
+
+            </div>
+
+
+            <div class="endpoint">
+
+                <div class="device server">
+                    🖥️
+                </div>
+
+                <h4>SERVER</h4>
+
+                <span id="serverState">
+                    Listening
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- PACKET DETAILS -->
+
+        <div class="packet-section">
+
+            <div class="packet-heading">
+
+                <div>
+
+                    <span class="label">
+                        ACTIVE SEGMENT
+                    </span>
+
+                    <h3 id="packetTitle">
+                        SYN
+                    </h3>
+
+                </div>
+
+                <span id="flagBadge"
+                      class="flag-badge syn">
+                    SYN
+                </span>
+
+            </div>
+
+
+            <div class="packet-grid">
+
+                <div class="info-card">
+
+                    <span>FLAGS</span>
+
+                    <strong id="packetFlags">
+                        SYN
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>SEQUENCE NUMBER</span>
+
+                    <strong id="packetSeq">
+                        1000
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>ACK NUMBER</span>
+
+                    <strong id="packetAck">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>PURPOSE</span>
+
+                    <strong id="packetPurpose">
+                        Start the connection
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="why-box">
+
+                <div class="why-icon">
+                    ?
+                </div>
+
+                <div>
+
+                    <span>WHY DOES THIS HAPPEN?</span>
+
+                    <p id="packetExplanation">
+                        The client sends SYN to request a TCP
+                        connection and synchronize its initial
+                        sequence number.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTROLS -->
+
+        <div class="controls">
+
+            <button id="prevBtn"
+                    class="control secondary">
+                ← Previous
+            </button>
+
+            <button id="playBtn"
+                    class="control primary">
+                ▶ Play Workflow
+            </button>
+
+            <button id="nextBtn"
+                    class="control secondary">
+                Next →
+            </button>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress">
+
+            <div class="progress-track">
+
+                <div id="progressFill"
+                     class="progress-fill">
+                </div>
+
+            </div>
+
+            <div class="progress-info">
+
+                <span id="stepText">
+                    Step 1 of 3
+                </span>
+
+                <span id="stepPurpose">
+                    Client initiates connection
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FLAG REFERENCE -->
+
+    <section class="flags-section">
+
+        <div class="section-title">
+
+            <div>
+
+                <span class="label">
+                    TCP CONTROL FLAGS
+                </span>
+
+                <h3>
+                    Know the difference
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="flag-grid">
+
+            <div class="flag-card syn-card">
+
+                <div class="flag-title">
+                    <span class="flag-symbol">SYN</span>
+                    <span>Synchronize</span>
+                </div>
+
+                <p>
+                    Initiates a TCP connection and
+                    synchronizes sequence numbers.
+                </p>
+
+            </div>
+
+
+            <div class="flag-card ack-card">
+
+                <div class="flag-title">
+                    <span class="flag-symbol">ACK</span>
+                    <span>Acknowledgement</span>
+                </div>
+
+                <p>
+                    Confirms successful receipt of
+                    a TCP segment.
+                </p>
+
+            </div>
+
+
+            <div class="flag-card fin-card">
+
+                <div class="flag-title">
+                    <span class="flag-symbol">FIN</span>
+                    <span>Finish</span>
+                </div>
+
+                <p>
+                    Gracefully closes one direction
+                    of a TCP connection.
+                </p>
+
+            </div>
+
+
+            <div class="flag-card rst-card">
+
+                <div class="flag-title">
+                    <span class="flag-symbol">RST</span>
+                    <span>Reset</span>
+                </div>
+
+                <p>
+                    Immediately aborts or resets
+                    a connection.
+                </p>
+
+            </div>
+
+
+            <div class="flag-card psh-card">
+
+                <div class="flag-title">
+                    <span class="flag-symbol">PSH</span>
+                    <span>Push</span>
+                </div>
+
+                <p>
+                    Requests prompt delivery of
+                    received data to the application.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VIVA -->
+
+    <section class="viva">
+
+        <div class="viva-mark">
+            ?
+        </div>
+
+        <div>
+
+            <span class="label">
+                VIVA QUICK CHECK
+            </span>
+
+            <h3 id="vivaQuestion">
+                Why does TCP need three steps to establish
+                a connection?
+            </h3>
+
+            <p id="vivaAnswer">
+                Both sides need to confirm that they can
+                communicate while synchronizing their
+                initial sequence numbers.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <span>
+        NETLAB • TCP Workflow Explorer
+    </span>
+
+    <span>
+        Transport Layer
+    </span>
+
+</footer>
+
+
+<script src="../js/tcp-workflow.js"></script>
+
+</body>
+</html>
