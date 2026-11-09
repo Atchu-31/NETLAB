@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TCP Sliding Window | NETLAB</title>
+
+  <link rel="stylesheet" href="../css/tcp-sliding-window.css">
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">NET</span>
+      <span>TCP CONTROL CENTER</span>
+    </div>
+
+    <a href="unit-4.html" class="back-btn">
+      ← Unit 4
+    </a>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-badge">
+      TRANSPORT LAYER · TCP
+    </div>
+
+    <h1>TCP Sliding Window</h1>
+
+    <p>
+      Control the flow of TCP segments, acknowledgements, and window movement
+      through an interactive sender–receiver dashboard.
+    </p>
+
+  </section>
+
+
+  <!-- MAIN CONTROL CENTER -->
+  <main class="control-center">
+
+
+    <!-- ==========================================
+         CONTROL PANEL
+         ========================================== -->
+
+    <section class="control-panel">
+
+      <div class="panel-title">
+        <div>
+          <span class="section-label">TRANSMISSION CONTROL</span>
+          <h2>TCP Window Controller</h2>
+        </div>
+
+        <div class="connection-status">
+          <span class="status-dot"></span>
+          TCP CONNECTION ACTIVE
+        </div>
+      </div>
+
+
+      <div class="controls">
+
+        <div class="control-group">
+          <label for="windowSize">
+            Sending Window Size
+          </label>
+
+          <select id="windowSize">
+            <option value="3">3 Segments</option>
+            <option value="4" selected>4 Segments</option>
+            <option value="5">5 Segments</option>
+            <option value="6">6 Segments</option>
+          </select>
+        </div>
+
+
+        <button id="sendBtn" class="control-btn send">
+          SEND NEXT
+        </button>
+
+        <button id="ackBtn" class="control-btn ack">
+          RECEIVE ACK
+        </button>
+
+        <button id="lossBtn" class="control-btn loss">
+          PACKET LOST
+        </button>
+
+        <button id="resetBtn" class="control-btn reset">
+          RESET
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         NETWORK VISUALIZATION
+         ========================================== -->
+
+    <section class="network-board">
+
+
+      <!-- SENDER -->
+      <div class="endpoint sender-endpoint">
+
+        <div class="endpoint-icon">
+          S
+        </div>
+
+        <div>
+          <span class="endpoint-type">
+            SENDER
+          </span>
+
+          <h2>TCP Sender</h2>
+
+          <p>
+            Transmitting application
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- CENTRAL NETWORK -->
+      <div class="network-path">
+
+        <div class="path-line"></div>
+
+        <div class="direction-label">
+          DATA SEGMENTS →
+        </div>
+
+        <div id="packetLayer" class="packet-layer">
+        </div>
+
+        <div class="network-cloud">
+          NETWORK
+        </div>
+
+        <div class="ack-direction">
+          ← ACKNOWLEDGEMENTS
+        </div>
+
+      </div>
+
+
+      <!-- RECEIVER -->
+      <div class="endpoint receiver-endpoint">
+
+        <div class="endpoint-icon receiver">
+          R
+        </div>
+
+        <div>
+          <span class="endpoint-type">
+            RECEIVER
+          </span>
+
+          <h2>TCP Receiver</h2>
+
+          <p>
+            Receiving application
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         WINDOW + RECEIVER
+         ========================================== -->
+
+    <section class="dashboard-grid">
+
+
+      <!-- SENDING WINDOW -->
+      <div class="dashboard-card">
+
+        <div class="card-heading">
+
+          <div>
+            <span class="section-label">
+              SENDER WINDOW
+            </span>
+
+            <h3>
+              Transmission Buffer
+            </h3>
+          </div>
+
+          <span id="windowBadge" class="window-badge">
+            WINDOW = 4
+          </span>
+
+        </div>
+
+
+        <div id="windowContainer" class="segment-row">
+        </div>
+
+
+        <div class="window-legend">
+
+          <span>
+            <i class="legend-dot ready"></i>
+            Available
+          </span>
+
+          <span>
+            <i class="legend-dot sent"></i>
+            Sent
+          </span>
+
+          <span>
+            <i class="legend-dot acked"></i>
+            Acknowledged
+          </span>
+
+          <span>
+            <i class="legend-dot lost"></i>
+            Lost
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- RECEIVER BUFFER -->
+      <div class="dashboard-card">
+
+        <div class="card-heading">
+
+          <div>
+            <span class="section-label">
+              RECEIVER
+            </span>
+
+            <h3>
+              Receive Buffer
+            </h3>
+          </div>
+
+          <span class="receiver-status">
+            READY
+          </span>
+
+        </div>
+
+
+        <div id="receiverBuffer" class="receiver-buffer">
+        </div>
+
+
+        <div class="receiver-message" id="receiverMessage">
+          Waiting for incoming segment...
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         TCP STATE
+         ========================================== -->
+
+    <section class="state-panel">
+
+      <div class="state-item">
+        <span>BASE</span>
+        <strong id="baseValue">1</strong>
+      </div>
+
+      <div class="state-item">
+        <span>NEXT SEQUENCE</span>
+        <strong id="nextSeqValue">1</strong>
+      </div>
+
+      <div class="state-item">
+        <span>WINDOW SIZE</span>
+        <strong id="windowValue">4</strong>
+      </div>
+
+      <div class="state-item">
+        <span>LAST ACK</span>
+        <strong id="lastAckValue">—</strong>
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         EVENT LOG + EXPLANATION
+         ========================================== -->
+
+    <section class="bottom-grid">
+
+
+      <div class="event-card">
+
+        <div class="card-heading">
+          <div>
+            <span class="section-label">
+              NETWORK EVENT
+            </span>
+
+            <h3>
+              What just happened?
+            </h3>
+          </div>
+        </div>
+
+        <div id="eventMessage" class="event-message">
+          TCP is ready. Send a segment to begin.
+        </div>
+
+      </div>
+
+
+      <div class="concept-card">
+
+        <span class="section-label">
+          TCP CONCEPT
+        </span>
+
+        <h3>
+          Why does the window slide?
+        </h3>
+
+        <p>
+          When the receiver acknowledges data, the sender can move the
+          window forward and transmit new segments without waiting for
+          the entire connection to become empty.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         FORMULA
+         ========================================== -->
+
+    <section class="formula-card">
+
+      <div>
+        <span class="section-label">
+          KEY IDEA
+        </span>
+
+        <h2>
+          Sendable Data
+        </h2>
+      </div>
+
+      <div class="formula">
+        <span>Usable Sending Window</span>
+
+        <strong>
+          min(cwnd, rwnd)
+        </strong>
+      </div>
+
+      <p>
+        TCP's effective sending window is limited by both congestion control
+        and the receiver's advertised window.
+      </p>
+
+    </section>
+
+
+    <!-- ==========================================
+         VIVA QUICK CHECK
+         ========================================== -->
+
+    <section class="viva-card">
+
+      <span class="section-label">
+        VIVA QUICK CHECK
+      </span>
+
+      <h2>
+        What happens when ACKs arrive?
+      </h2>
+
+      <p>
+        The acknowledged data leaves the usable window and the window
+        advances forward, allowing new segments to be transmitted.
+      </p>
+
+    </section>
+
+
+  </main>
+
+
+  <footer>
+    NETLAB · TCP Sliding Window Interactive Control Center
+  </footer>
+
+
+  <script src="../js/tcp-sliding-window.js"></script>
+
+</body>
+</html>
