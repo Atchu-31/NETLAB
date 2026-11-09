@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <a href="index.html" class="back-btn">
+    <a href="../index.html" class="back-btn">
         ← Back to NETLAB
     </a>
 
@@ -241,7 +241,7 @@
 
         <div class="network-area">
 
-            <div class="endpoint">
+            <div class="endpoint client-endpoint" id="clientEndpoint">
 
                 <div class="device client">
                     💻
@@ -258,9 +258,14 @@
 
             <div class="packet-area">
 
-                <div class="line"></div>
+                <div class="direction-label" id="directionLabel">
+                    CLIENT → SERVER
+                </div>
 
-                <div id="packet"></div>
+                <div class="packet-lane">
+                    <div class="line"></div>
+                    <div id="packet"></div>
+                </div>
 
                 <div class="center-status" id="centerStatus">
                     READY
@@ -269,7 +274,7 @@
             </div>
 
 
-            <div class="endpoint">
+            <div class="endpoint server-endpoint" id="serverEndpoint">
 
                 <div class="device server">
                     🖥️
@@ -284,6 +289,8 @@
             </div>
 
         </div>
+
+        <div class="step-track" id="stepTrack" aria-label="Workflow steps"></div>
 
 
         <!-- PACKET DETAILS -->
@@ -313,6 +320,26 @@
 
 
             <div class="packet-grid">
+
+                <div class="info-card">
+
+                    <span>SENDER</span>
+
+                    <strong id="packetSender">
+                        Client
+                    </strong>
+
+                </div>
+
+                <div class="info-card">
+
+                    <span>RECEIVER</span>
+
+                    <strong id="packetReceiver">
+                        Server
+                    </strong>
+
+                </div>
 
                 <div class="info-card">
 
@@ -393,14 +420,30 @@
             </button>
 
             <button id="playBtn"
-                    class="control primary">
+                    class="control primary"
+                    aria-label="Play workflow">
                 ▶ Play Workflow
+            </button>
+
+            <button id="stopBtn"
+                    class="control secondary">
+                ■ Stop
             </button>
 
             <button id="nextBtn"
                     class="control secondary">
                 Next →
             </button>
+
+            <label class="speed-control" for="speedSelect">
+                Speed
+                <select id="speedSelect">
+                    <option value="slow">Slow</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="fast">Fast</option>
+                    <option value="very-fast">Very Fast</option>
+                </select>
+            </label>
 
         </div>
 
