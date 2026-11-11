@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn how intrusion detection works through six simulated security case demonstrations.">
+  <title>Intrusion Detection System | NETLAB</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/ids.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/ids.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="NETLAB home">
+      <span class="brand-mark">N</span>
+      <span>
+        NET<span class="brand-accent">LAB</span>
+        <small>COMPUTER NETWORKS INTERACTIVE LAB</small>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="unit-2.html">Unit 2</a>
+      <a href="unit-3.html">Unit 3</a>
+      <a href="unit-4.html">Unit 4</a>
+      <a class="active" href="unit-5.html">Unit 5</a>
+    </nav>
+  </header>
+
+  <main class="lab-main ids-main">
+    <div class="breadcrumb">
+      <a href="../index.html">NETLAB</a> /
+      <a href="unit-5.html">UNIT 5</a> / INTRUSION DETECTION
+    </div>
+
+    <section class="lab-heading">
+      <div>
+        <p class="eyebrow">COMPUTER NETWORKS · UNIT 5</p>
+        <h1>Intrusion <span>Detection</span></h1>
+        <p>Learn how IDS tools observe activity and raise alerts through guided, simulated security cases.</p>
+      </div>
+      <span class="lab-tag">LEARN + CASE DEMONSTRATIONS</span>
+    </section>
+
+    <section class="ids-intro" aria-labelledby="ids-intro-title">
+      <div class="ids-intro-copy">
+        <p class="eyebrow">THE CORE IDEA</p>
+        <h2 id="ids-intro-title">What is an IDS?</h2>
+        <p>An Intrusion Detection System monitors network traffic or system events, analyzes activity for suspicious patterns, and generates an alert when something may need investigation. An alert does not automatically block activity or prove an attack occurred.</p>
+      </div>
+      <div class="ids-decision-flow" aria-label="IDS monitors and analyzes activity, then decides whether it is suspicious">
+        <div class="ids-flow-node">Network / System Activity</div>
+        <div class="ids-flow-arrow" aria-hidden="true">↓</div>
+        <div class="ids-flow-node">IDS Monitoring</div>
+        <div class="ids-flow-arrow" aria-hidden="true">↓</div>
+        <div class="ids-flow-node">Activity Analysis</div>
+        <div class="ids-flow-arrow" aria-hidden="true">↓</div>
+        <div class="ids-decision">Suspicious behaviour?</div>
+        <div class="ids-branches">
+          <div class="ids-branch ids-branch-clear">
+            <span class="ids-branch-label">NO</span>
+            <span aria-hidden="true">↓</span>
+            <strong>No Alert</strong>
+          </div>
+          <div class="ids-branch ids-branch-alert">
+            <span class="ids-branch-label">YES</span>
+            <span aria-hidden="true">↓</span>
+            <strong>IDS Alert</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ids-reference-grid" aria-label="IDS types and detection concepts">
+      <article class="ids-reference-card">
+        <p class="eyebrow">WHERE IT MONITORS</p>
+        <h2>IDS Types</h2>
+        <div class="ids-definition">
+          <span class="ids-definition-mark">N</span>
+          <p><strong>NIDS</strong><span>Monitors network traffic moving across network links.</span></p>
+        </div>
+        <div class="ids-definition">
+          <span class="ids-definition-mark">H</span>
+          <p><strong>HIDS</strong><span>Monitors activity on an individual host or system.</span></p>
+        </div>
+      </article>
+
+      <article class="ids-reference-card">
+        <p class="eyebrow">HOW IT IDENTIFIES ACTIVITY</p>
+        <h2>Detection Methods</h2>
+        <div class="ids-method">
+          <strong>Signature-based</strong>
+          <p>Compares events with known attack patterns or signatures.</p>
+        </div>
+        <div class="ids-method">
+          <strong>Anomaly-based</strong>
+          <p>Flags behaviour that differs from an expected baseline.</p>
+        </div>
+      </article>
+
+      <article class="ids-reference-card ids-terms-card">
+        <p class="eyebrow">READING THE RESULT</p>
+        <h2>Alert or error?</h2>
+        <dl class="ids-terms">
+          <div><dt>Alert</dt><dd>A signal that activity may need investigation.</dd></div>
+          <div><dt>False Positive</dt><dd>Legitimate activity incorrectly flagged.</dd></div>
+          <div><dt>False Negative</dt><dd>Malicious activity the IDS fails to detect.</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="ids-cases" aria-labelledby="case-section-title">
+      <div class="ids-section-heading">
+        <div>
+          <p class="eyebrow">ANALYST WALKTHROUGH</p>
+          <h2 id="case-section-title">Case Demonstrations</h2>
+        </div>
+        <p>Choose a case, then start or replay its simulated event stream.</p>
+      </div>
+
+      <div class="ids-case-layout">
+        <nav class="ids-case-selector" aria-label="Choose an IDS case">
+          <button class="ids-case-button is-selected" type="button" data-case="normal" aria-pressed="true">
+            <span class="ids-case-index">01</span><span>Normal Traffic</span>
+          </button>
+          <button class="ids-case-button" type="button" data-case="port-scan" aria-pressed="false">
+            <span class="ids-case-index">02</span><span>Port Scan</span>
+          </button>
+          <button class="ids-case-button" type="button" data-case="brute-force" aria-pressed="false">
+            <span class="ids-case-index">03</span><span>Brute Force</span>
+          </button>
+          <button class="ids-case-button" type="button" data-case="high-traffic" aria-pressed="false">
+            <span class="ids-case-index">04</span><span>High Traffic</span>
+          </button>
+          <button class="ids-case-button" type="button" data-case="signature" aria-pressed="false">
+            <span class="ids-case-index">05</span><span>Signature Detection</span>
+          </button>
+          <button class="ids-case-button" type="button" data-case="false-positive" aria-pressed="false">
+            <span class="ids-case-index">06</span><span>False Positive</span>
+          </button>
+        </nav>
+
+        <section class="ids-demo-panel" aria-labelledby="case-title">
+          <div class="ids-demo-heading">
+            <div>
+              <p class="eyebrow" id="case-kicker">CASE 01 · TRAFFIC BASELINE</p>
+              <h3 id="case-title">Normal Traffic</h3>
+            </div>
+            <div class="ids-demo-controls">
+              <button id="start-case" class="button button-primary" type="button">Start Demonstration <span aria-hidden="true">▶</span></button>
+              <button id="reset-case" class="button button-secondary" type="button">Reset</button>
+            </div>
+          </div>
+          <p id="case-scenario" class="ids-scenario">A client makes a small set of ordinary requests to a web server.</p>
+
+          <div class="ids-processing" aria-label="Case processing stages">
+            <div class="ids-processing-step is-current" data-processing="events"><span>01</span>Incoming Events</div>
+            <span aria-hidden="true">→</span>
+            <div class="ids-processing-step" data-processing="monitor"><span>02</span>IDS Monitoring</div>
+            <span aria-hidden="true">→</span>
+            <div class="ids-processing-step" data-processing="analysis"><span>03</span>Pattern Analysis</div>
+            <span aria-hidden="true">→</span>
+            <div class="ids-processing-step" data-processing="decision"><span>04</span>Decision</div>
+          </div>
+
+          <div class="ids-demo-columns">
+            <section class="ids-event-card" aria-labelledby="event-stream-title">
+              <div class="ids-card-heading">
+                <h4 id="event-stream-title">Event Stream</h4>
+                <span id="event-count" class="ids-counter">0 EVENTS</span>
+              </div>
+              <ol id="event-stream" class="ids-event-stream" aria-live="polite">
+                <li class="ids-stream-empty">Start the demonstration to observe events.</li>
+              </ol>
+            </section>
+
+            <section class="ids-analysis-card" aria-labelledby="analysis-title">
+              <div class="ids-card-heading">
+                <h4 id="analysis-title">IDS Analysis</h4>
+                <span id="analysis-state" class="ids-analysis-state">STANDBY</span>
+              </div>
+              <dl id="analysis-metrics" class="ids-metrics">
+                <div><dt>Events observed</dt><dd id="metric-events">0</dd></div>
+                <div><dt>Pattern check</dt><dd id="metric-pattern">Waiting</dd></div>
+                <div><dt>Threshold</dt><dd id="metric-threshold">—</dd></div>
+              </dl>
+              <div class="ids-result" id="case-result" aria-live="polite">
+                <span class="ids-result-symbol" aria-hidden="true">…</span>
+                <div><strong>Ready to observe</strong><p>The IDS result will appear when analysis is complete.</p></div>
+              </div>
+              <p id="case-explanation" class="ids-explanation">This is a simulated case. IDS alerts indicate suspicious activity for review; they do not automatically block traffic.</p>
+            </section>
+          </div>
+          <p class="ids-safety-note">Educational simulation only · No real traffic is generated or analyzed.</p>
+        </section>
+      </div>
+    </section>
+
+    <footer class="ids-page-footer">
+      <a href="unit-5.html">← Back to Unit 5</a>
+      <span>All case data is simulated for learning.</span>
+    </footer>
+  </main>
+
+</body>
+</html>
