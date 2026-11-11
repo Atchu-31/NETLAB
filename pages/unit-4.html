@@ -1,493 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Unit 4 | NETLAB</title>
-
-  <!-- Main NETLAB stylesheet -->
+  <meta name="description" content="Explore NETLAB Unit 4 Transport Layer topics and interactive activities.">
+  <title>Unit 4 — Transport Layer | NETLAB</title>
   <link rel="stylesheet" href="../css/style.css">
-
-  <style>
-    /* =========================================================
-       UNIT 4 PAGE
-       ========================================================= */
-
-    .unit-page {
-      min-height: 100vh;
-      padding: 40px 6%;
-    }
-
-    .unit-header {
-      text-align: center;
-      max-width: 900px;
-      margin: 0 auto 45px;
-    }
-
-    .unit-badge {
-      display: inline-block;
-      padding: 8px 18px;
-      border-radius: 30px;
-      background: rgba(37, 99, 235, 0.1);
-      color: #2563eb;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 15px;
-    }
-
-    .unit-header h1 {
-      font-size: 2.5rem;
-      margin: 0 0 12px;
-    }
-
-    .unit-header p {
-      max-width: 700px;
-      margin: auto;
-      line-height: 1.7;
-      opacity: 0.75;
-    }
-
-    /* Topic grid */
-
-    .topics-grid {
-      max-width: 1200px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .topic-card {
-      position: relative;
-      min-height: 230px;
-      padding: 28px;
-      border-radius: 18px;
-      border: 1px solid rgba(100, 116, 139, 0.2);
-      background: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
-      transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
-      overflow: hidden;
-    }
-
-    .topic-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(37, 99, 235, 0.45);
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
-    }
-
-    .topic-number {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      font-size: 2.5rem;
-      font-weight: 800;
-      opacity: 0.08;
-    }
-
-    .topic-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(37, 99, 235, 0.1);
-      color: #2563eb;
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
-
-    .topic-card h2 {
-      font-size: 1.25rem;
-      margin: 0 0 10px;
-      padding-right: 40px;
-    }
-
-    .topic-card p {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      opacity: 0.72;
-      margin-bottom: 22px;
-    }
-
-    .topic-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 17px;
-      border-radius: 9px;
-      text-decoration: none;
-      background: #2563eb;
-      color: white;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: background 0.2s ease;
-    }
-
-    .topic-btn:hover {
-      background: #1d4ed8;
-    }
-
-    .topic-btn.disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    /* Full-width card */
-
-    .topic-card.full-width {
-      grid-column: 1 / -1;
-    }
-
-    /* Status */
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-left: 10px;
-      vertical-align: middle;
-    }
-
-    .status.available {
-      color: #15803d;
-    }
-
-    .status.coming {
-      color: #64748b;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    /* Bottom navigation */
-
-    .unit-navigation {
-      max-width: 1200px;
-      margin: 45px auto 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      text-decoration: none;
-      border: 1px solid rgba(100, 116, 139, 0.25);
-      color: inherit;
-      background: rgba(255, 255, 255, 0.7);
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      border-color: #2563eb;
-      color: #2563eb;
-      transform: translateY(-2px);
-    }
-
-    /* Responsive */
-
-    @media (max-width: 800px) {
-      .topics-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .topic-card.full-width {
-        grid-column: auto;
-      }
-
-      .unit-header h1 {
-        font-size: 2rem;
-      }
-
-      .unit-navigation {
-        flex-direction: column;
-      }
-    }
-  </style>
+  <script src="../js/main.js" defer></script>
 </head>
-
 <body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="NETLAB home">
+      <span class="brand-mark">N</span>
+      <span>
+        NET<span class="brand-accent">LAB</span>
+        <small>COMPUTER NETWORKS INTERACTIVE LAB</small>
+      </span>
+    </a>
 
-  <!-- =========================================================
-       MAIN NETLAB HEADER
-       ========================================================= -->
-
-  <header class="navbar">
-    <div class="logo">
-      NETLAB
-    </div>
-
-    <nav>
-      <a href="index.html">Home</a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
       <a href="unit-2.html">Unit 2</a>
       <a href="unit-3.html">Unit 3</a>
-      <a href="unit-4.html" class="active">Unit 4</a>
+      <a class="active" href="unit-4.html">Unit 4</a>
+      <a href="unit-5.html">Unit 5</a>
     </nav>
   </header>
 
-
-  <!-- =========================================================
-       UNIT 4 CONTENT
-       ========================================================= -->
-
-  <main class="unit-page">
-
-    <section class="unit-header">
-
-      <span class="unit-badge">
-        COMPUTER NETWORKS · UNIT 4
-      </span>
-
-      <h1>
-        Transport Layer
-      </h1>
-
-      <p>
-        Explore TCP concepts through interactive learning activities,
-        visual protocol workflows, and practical network examples.
-      </p>
-
-    </section>
-
-
-    <!-- =======================================================
-         TOPIC CARDS
-         ======================================================= -->
-
-    <section class="topics-grid">
-
-
-      <!-- =====================================================
-           TOPIC 1
-           ===================================================== -->
-
-      <article class="topic-card">
-
-        <div class="topic-number">01</div>
-
-        <div class="topic-icon">
-          ↔
-        </div>
-
-        <h2>
-          Berkeley Sockets
-
-          <span class="status available">
-            <span class="status-dot"></span>
-            Available
-          </span>
-        </h2>
-
-        <p>
-          Understand how socket programming provides communication
-          between applications using network connections.
-        </p>
-
-        <a href="video-lesson.html?video=berkeley-sockets" class="topic-btn">
-          Explore Topic →
-        </a>
-
-      </article>
-
-
-      <!-- =====================================================
-           TOPIC 2 — TCP CONNECTION
-           ===================================================== -->
-
-      <article class="topic-card">
-
-        <div class="topic-number">02</div>
-
-        <div class="topic-icon">
-          ⇄
-        </div>
-
-        <h2>
-          TCP Connection Establishment &amp; Release
-
-          <span class="status available">
-            <span class="status-dot"></span>
-            Available
-          </span>
-        </h2>
-
-        <p>
-          Explore TCP's three-way handshake, graceful connection
-          termination, connection reset, SYN retransmission, and
-          data transfer workflows.
-        </p>
-
-        <!--
-          THIS IS THE IMPORTANT CONNECTION.
-
-          unit-4.html
-                 ↓
-          tcp-workflow.html
-        -->
-
-        <a
-          href="tcp-workflow.html"
-          class="topic-btn">
-          Open Workflow Explorer →
-        </a>
-
-      </article>
-
-
-      <!-- =====================================================
-           TOPIC 3
-           ===================================================== -->
-
-      <article class="topic-card">
-
-        <div class="topic-number">03</div>
-
-        <div class="topic-icon">
-          ⇆
-        </div>
-
-        <h2>
-          TCP Sliding Window
-
-          <span class="status coming">
-            <span class="status-dot"></span>
-            Available
-          </span>
-        </h2>
-
-        <p>
-          Learn how TCP uses a sliding window to control the amount
-          of data that can be sent before acknowledgements are received.
-        </p>
-
-        <a href="tcp-sliding-window.html" class="topic-btn">
-          Open Control Center →
-        </a>
-      </article>
-
-
-      <!-- =====================================================
-           TOPIC 4
-           ===================================================== -->
-
-      <article class="topic-card">
-
-        <div class="topic-number">04</div>
-
-        <div class="topic-icon">
-          ⏱
-        </div>
-
-        <h2>
-          Timer Management
-
-          <span class="status coming">
-            <span class="status-dot"></span>
-            Coming Soon
-          </span>
-        </h2>
-
-        <p>
-          Understand TCP timers, retransmission timeouts, and how
-          timers help TCP detect packet loss and maintain reliability.
-        </p>
-
-        <a href="#" class="topic-btn disabled">
-          Explore Topic →
-        </a>
-
-      </article>
-
-
-      <!-- =====================================================
-           TOPIC 5
-           ===================================================== -->
-
-      <article class="topic-card full-width">
-
-        <div class="topic-number">05</div>
-
-        <div class="topic-icon">
-          ↗
-        </div>
-
-        <h2>
-          TCP Congestion Control
-
-          <span class="status coming">
-            <span class="status-dot"></span>
-            Avaiable
-          </span>
-        </h2>
-
-        <p>
-          Learn how TCP controls the amount of traffic entering the
-          network using mechanisms such as Slow Start, Congestion
-          Avoidance, Fast Retransmit, and Fast Recovery.
-        </p>
-
-        <a href="tcp-congestion-control.html" class="topic-btn">
-          Open Decision Center →
-        </a>
-
-      </article>
-
-
-    </section>
-
-
-    <!-- =======================================================
-         UNIT NAVIGATION
-         ======================================================= -->
-
-    <div class="unit-navigation">
-
-      <a href="unit-3.html" class="nav-btn">
-        ← Previous Unit
-      </a>
-
-      <a href="index.html" class="nav-btn">
-        Back to Home
-      </a>
-
-      <a href="#" class="nav-btn">
-        Next Unit →
-      </a>
-
+  <main class="lab-main">
+    <div class="breadcrumb">
+      <a href="../index.html">NETLAB</a> / UNIT 4 / TRANSPORT LAYER
     </div>
 
+    <section class="lab-heading">
+      <div>
+        <p class="eyebrow">COMPUTER NETWORKS · UNIT 4</p>
+        <h1>Transport <span>Layer</span></h1>
+        <p>
+          Explore TCP concepts through interactive learning activities,
+          visual protocol workflows, and practical network examples.
+        </p>
+      </div>
+      <span class="lab-tag">5 TOPICS</span>
+    </section>
+
+    <section class="projects-section" id="topics">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">UNIT 4 TOPICS</p>
+          <h2>Choose a topic</h2>
+        </div>
+        <p class="section-note">
+          Explore interactive activities and video lessons.
+        </p>
+      </div>
+
+      <div class="project-grid">
+        <a class="project-card crc-card video-topic-card"
+           href="video-lesson.html?video=berkeley-sockets">
+          <div class="card-top">
+            <span class="project-number">01 / VIDEO LESSON</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card-visual switch-visual" aria-hidden="true">
+            <div class="switch-box">SOCKET API</div>
+            <div class="switch-links"><i></i><i></i><i></i><i></i></div>
+            <div class="computer-row">
+              <span>CLIENT</span><span>SOCKET</span><span>SERVER</span>
+            </div>
+          </div>
+          <h3>Berkeley Sockets</h3>
+          <p>
+            Understand how socket programming provides communication
+            between applications using network connections.
+          </p>
+          <span class="card-cta">Watch video <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="project-card crc-card"
+           href="tcp-workflow.html">
+          <div class="card-top">
+            <span class="project-number">02 / INTERACTIVE WORKFLOW</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card-visual crc-visual" aria-hidden="true">
+            <div class="bit-row">
+              <span>SYN</span><span>→</span><span>ACK</span>
+            </div>
+            <div class="xor-symbol">↔</div>
+            <div class="crc-output">
+              <span>TCP</span><strong>CONNECT</strong>
+            </div>
+            <div class="visual-caption">CONNECTION WORKFLOW</div>
+          </div>
+          <h3>TCP Connection Establishment &amp; Release</h3>
+          <p>
+            Explore TCP's three-way handshake, graceful connection
+            termination, connection reset, SYN retransmission, and
+            data transfer workflows.
+          </p>
+          <span class="card-cta">Open Workflow Explorer <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="project-card crc-card"
+           href="tcp-sliding-window.html">
+          <div class="card-top">
+            <span class="project-number">03 / INTERACTIVE SIMULATION</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card-visual packet-visual" aria-hidden="true">
+            <div class="packet-track">
+              <span class="packet-box">F0</span>
+              <span class="track-dash"></span>
+              <span class="packet-box">F1</span>
+              <span class="track-dash"></span>
+              <span class="packet-box">F2</span>
+            </div>
+            <div class="visual-caption">SLIDING WINDOW</div>
+          </div>
+          <h3>TCP Sliding Window</h3>
+          <p>
+            Learn how TCP uses a sliding window to control the amount
+            of data that can be sent before acknowledgements are received.
+          </p>
+          <span class="card-cta">Open Control Center <span aria-hidden="true">→</span></span>
+        </a>
+
+        <article class="project-card">
+          <div class="card-top">
+            <span class="project-number">04</span>
+          </div>
+          <div class="card-visual switch-visual" aria-hidden="true">
+            <div class="switch-box">TCP TIMER</div>
+            <div class="switch-links"><i></i><i></i><i></i><i></i></div>
+            <div class="computer-row">
+              <span>TIMEOUT</span><span>RETRY</span><span>ACK</span>
+            </div>
+          </div>
+          <h3>Timer Management</h3>
+          <p>
+            Understand TCP timers, retransmission timeouts, and how
+            timers help TCP detect packet loss and maintain reliability.
+          </p>
+          <button class="card-cta" type="button" disabled>Coming Soon</button>
+        </article>
+
+        <a class="project-card crc-card"
+           href="tcp-congestion-control.html">
+          <div class="card-top">
+            <span class="project-number">05 / INTERACTIVE DECISION CENTER</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card-visual crc-visual" aria-hidden="true">
+            <div class="bit-row">
+              <span>TCP</span><span>→</span><span class="bit-muted">NET</span>
+            </div>
+            <div class="xor-symbol">↗</div>
+            <div class="crc-output">
+              <span>CONGESTION</span><strong>CONTROL</strong>
+            </div>
+            <div class="visual-caption">CONGESTION CONTROL</div>
+          </div>
+          <h3>TCP Congestion Control</h3>
+          <p>
+            Learn how TCP controls the amount of traffic entering the
+            network using mechanisms such as Slow Start, Congestion
+            Avoidance, Fast Retransmit, and Fast Recovery.
+          </p>
+          <span class="card-cta">Open Decision Center <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
   </main>
 
-
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
-
-  <footer>
-    <p>
-      © 2026 NETLAB · Computer Networks Learning Platform
-    </p>
+  <footer class="site-footer">
+    <a class="footer-brand" href="../index.html">NETLAB</a>
+    <span>Unit 4 · Transport Layer</span>
+    <span><a href="unit-5.html">Explore Unit 5 →</a></span>
   </footer>
-
-
 </body>
 </html>

@@ -105,7 +105,8 @@ main{max-width:1250px;margin:auto;padding:0 34px}
 .crc-visual .visual-caption{position:absolute;bottom:10px;left:0;right:0;text-align:center}
 .project-card h3{font-size:22px;letter-spacing:-.02em;margin:0 0 8px;color:var(--text)}
 .project-card>p{color:var(--muted);font-size:16px;line-height:1.75;margin:0 0 16px;min-height:44px}
-.card-cta{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-size:15px;font-weight:700;margin-top:auto;padding-top:12px;border-top:2px solid var(--line)}
+.card-cta{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-size:15px;font-weight:700;margin-top:auto;padding:12px 0 0;border:0;border-top:2px solid var(--line);background:transparent;font-family:inherit;text-align:left;width:100%}
+.card-cta:disabled{color:var(--muted);cursor:not-allowed}
 .muted-cta{color:var(--muted)}
 .switch-visual{flex-direction:column;gap:0}
 .switch-box{padding:8px 18px;border:2px solid var(--accent);border-radius:7px;background:#eff6ff;color:var(--accent);font:700 11px var(--mono);z-index:1}
@@ -213,14 +214,16 @@ main{max-width:1250px;margin:auto;padding:0 34px}
   .lab-layout{grid-template-columns:1fr}
   .lab-heading{align-items:flex-start;flex-direction:column;gap:12px}
   .lab-tag{margin:0}
+  .site-header{height:auto;min-height:72px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;gap:4px 12px}
+  .brand{width:100%}
+  .top-nav{width:100%;justify-content:space-between;gap:12px;font-size:15px}
   .about-strip{align-items:flex-start}
   .site-footer{flex-wrap:wrap}
   .site-footer span:last-child{width:100%}
 }
 @media(max-width:560px){
-  .site-header{height:64px;padding:0 16px}
-  .top-nav{gap:14px;font-size:15px}
-  .top-nav a:last-child{display:none}
+  .site-header{padding:10px 16px}
+  .top-nav{gap:8px;font-size:13px}
   main{padding:0 16px}
   .brand{font-size:17px}
   .brand-mark{width:36px;height:36px}
