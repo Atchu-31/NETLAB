@@ -29,6 +29,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const breadcrumbUnit =
     document.getElementById("breadcrumb-unit");
 
+  const comicUnitLabel =
+    document.getElementById("comic-unit-label");
+
   const backToUnit =
     document.getElementById("back-to-unit");
 
@@ -63,6 +66,26 @@ document.addEventListener("DOMContentLoaded", function () {
       unit: "UNIT 2",
       pdf: "../assets/comics/unit-2/framing-in-ddl.pdf",
       unitPage: "unit-2.html"
+    },
+
+    "rsa": {
+      title: "RSA",
+      subtitle: "RSA Public-Key Cryptography",
+      description:
+        "Explore RSA public-key cryptography through an illustrated comic lesson.",
+      unit: "UNIT 5",
+      pdf: "../assets/comics/unit-5/rsa.pdf",
+      unitPage: "unit-5.html"
+    },
+
+    "udp": {
+      title: "UDP",
+      subtitle: "User Datagram Protocol",
+      description:
+        "Learn about UDP and datagram delivery through an illustrated comic lesson.",
+      unit: "UNIT 5",
+      pdf: "../assets/comics/unit-5/udp.pdf",
+      unitPage: "unit-5.html"
     }
 
   };
@@ -111,6 +134,11 @@ document.addEventListener("DOMContentLoaded", function () {
   if (breadcrumbUnit) {
     breadcrumbUnit.textContent =
       comic.unit;
+  }
+
+  if (comicUnitLabel) {
+    comicUnitLabel.textContent =
+      `COMPUTER NETWORKS · ${comic.unit}`;
   }
 
   if (backToUnit) {

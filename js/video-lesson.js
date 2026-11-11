@@ -69,6 +69,15 @@ const videoLessons = {
     description:
       "Understand how the Domain Name System translates human-readable domain names into IP addresses.",
     video: "../assets/videos/unit-5/dns.mp4"
+  },
+
+  "email": {
+    title: "Email",
+    unit: "Unit 5",
+    unitPage: "unit-5.html",
+    description:
+      "Learn how email services and network protocols support sending and receiving messages.",
+    video: "../assets/videos/unit-5/email.mp4"
   }
 };
 
@@ -79,6 +88,7 @@ const lesson = videoLessons[videoKey];
 
 
 const videoElement = document.getElementById("lesson-video");
+const videoSource = document.getElementById("lesson-video-source");
 const errorElement = document.getElementById("video-error");
 const errorMessage = document.getElementById("video-error-message");
 
@@ -137,12 +147,17 @@ if (!lesson) {
 
 
   const backLink = document.getElementById("back-to-unit");
+  const footerUnitLink = document.getElementById("video-unit-link");
 
   backLink.href = lesson.unitPage;
   backLink.textContent = `← Back to ${lesson.unit}`;
 
+  footerUnitLink.href = lesson.unitPage;
+  footerUnitLink.textContent = `Explore ${lesson.unit} →`;
 
-  videoElement.src = lesson.video;
+
+  videoSource.src = lesson.video;
+  videoElement.load();
 
 
   videoElement.addEventListener("error", () => {
