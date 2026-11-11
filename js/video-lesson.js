@@ -51,6 +51,24 @@ const videoLessons = {
     description:
       "Learn how different networks are interconnected and how routing determines the path taken by packets.",
     video: "../assets/videos/unit-3/internetworking-and-routing.mp4"
+  },
+
+  "berkeley-sockets": {
+    title: "Berkeley Sockets",
+    unit: "Unit 4",
+    unitPage: "unit-4.html",
+    description:
+      "Understand how socket programming provides communication between applications using network connections.",
+    video: "../assets/videos/unit-4/berkeley-socket.mp4"
+  },
+
+  "dns": {
+    title: "DNS",
+    unit: "Unit 5",
+    unitPage: "unit-5.html",
+    description:
+      "Understand how the Domain Name System translates human-readable domain names into IP addresses.",
+    video: "../assets/videos/unit-5/dns.mp4"
   }
 };
 
@@ -89,7 +107,7 @@ if (!lesson) {
     "Please return to a unit page and select an available video lesson.";
 
   showVideoError(
-    "Please select a valid video topic from Unit 2 or Unit 3."
+    "Please select a valid video topic from a unit page."
   );
 
 } else {

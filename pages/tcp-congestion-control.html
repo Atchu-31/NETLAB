@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TCP Congestion Graph Analyzer | NETLAB</title>
+
+    <link rel="stylesheet" href="../css/tcp-congestion-control.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        <span class="eyebrow">NETLAB · UNIT 4</span>
+        <h1>TCP Congestion Graph Analyzer</h1>
+    </div>
+
+    <a href="unit-4.html" class="back-btn">
+        ← Back to Unit 4
+    </a>
+
+</header>
+
+
+<main class="page">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div>
+            <span class="tag">CONGESTION CONTROL</span>
+
+            <h2>
+                Read the graph.<br>
+                Understand TCP's behaviour.
+            </h2>
+
+            <p>
+                Analyze how TCP's congestion window changes over time.
+                Select a network event and observe its effect on
+                <strong>cwnd</strong>, <strong>ssthresh</strong>,
+                and TCP's congestion-control phase.
+            </p>
+        </div>
+
+        <div class="tcp-info">
+
+            <div>
+                <span>Current Phase</span>
+                <strong id="phaseValue">Slow Start</strong>
+            </div>
+
+            <div>
+                <span>Current cwnd</span>
+                <strong id="cwndValue">16 MSS</strong>
+            </div>
+
+            <div>
+                <span>ssthresh</span>
+                <strong id="ssthreshValue">16 MSS</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENT SELECTOR -->
+
+    <section class="event-section">
+
+        <div class="section-title">
+
+            <div>
+                <span class="section-label">ANALYZE AN EVENT</span>
+                <h2>What happened to the network?</h2>
+            </div>
+
+            <button id="resetBtn" class="reset-btn">
+                ↻ Reset Graph
+            </button>
+
+        </div>
+
+
+        <div class="event-grid">
+
+            <button class="event-card active" data-event="normal">
+
+                <div class="event-symbol normal">
+                    ✓
+                </div>
+
+                <div>
+                    <strong>Normal ACKs</strong>
+
+                    <span>
+                        Successful transmission
+                    </span>
+                </div>
+
+            </button>
+
+
+            <button class="event-card" data-event="threshold">
+
+                <div class="event-symbol threshold">
+                    S
+                </div>
+
+                <div>
+                    <strong>ssthresh Reached</strong>
+
+                    <span>
+                        Slow Start → Congestion Avoidance
+                    </span>
+                </div>
+
+            </button>
+
+
+            <button class="event-card" data-event="duplicate">
+
+                <div class="event-symbol duplicate">
+                    3
+                </div>
+
+                <div>
+                    <strong>3 Duplicate ACKs</strong>
+
+                    <span>
+                        Packet loss suspected
+                    </span>
+                </div>
+
+            </button>
+
+
+            <button class="event-card" data-event="timeout">
+
+                <div class="event-symbol timeout">
+                    T
+                </div>
+
+                <div>
+                    <strong>Timeout</strong>
+
+                    <span>
+                        Severe congestion suspected
+                    </span>
+                </div>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN ANALYZER -->
+
+    <section class="analyzer">
+
+        <div class="analyzer-header">
+
+            <div>
+                <span class="section-label">TCP WINDOW ANALYSIS</span>
+
+                <h2>
+                    Congestion Window vs RTT
+                </h2>
+
+                <p>
+                    The graph shows how <strong>cwnd</strong> changes
+                    as TCP observes the network.
+                </p>
+            </div>
+
+            <div class="legend">
+
+                <span>
+                    <i class="legend-cwnd"></i>
+                    cwnd
+                </span>
+
+                <span>
+                    <i class="legend-threshold"></i>
+                    ssthresh
+                </span>
+
+                <span>
+                    <i class="legend-loss"></i>
+                    loss event
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="graph-wrapper">
+
+            <div class="y-axis">
+
+                <span>32</span>
+                <span>28</span>
+                <span>24</span>
+                <span>20</span>
+                <span>16</span>
+                <span>12</span>
+                <span>8</span>
+                <span>4</span>
+                <span>0</span>
+
+            </div>
+
+
+            <div class="graph-area">
+
+                <div class="horizontal-grid grid-32"></div>
+                <div class="horizontal-grid grid-28"></div>
+                <div class="horizontal-grid grid-24"></div>
+                <div class="horizontal-grid grid-20"></div>
+                <div class="horizontal-grid grid-16"></div>
+                <div class="horizontal-grid grid-12"></div>
+                <div class="horizontal-grid grid-8"></div>
+                <div class="horizontal-grid grid-4"></div>
+
+
+                <div id="thresholdLine" class="threshold-line">
+
+                    <span>
+                        ssthresh
+                    </span>
+
+                </div>
+
+
+                <svg
+                    id="cwndGraph"
+                    viewBox="0 0 800 420"
+                    preserveAspectRatio="none">
+
+                    <polyline
+                        id="cwndLine"
+                        points=""
+                    />
+
+                    <g id="graphPoints"></g>
+
+                </svg>
+
+
+                <div id="eventMarker" class="event-marker">
+
+                    <div class="marker-line"></div>
+
+                    <div class="marker-label">
+                        <strong id="markerTitle">
+                            Event
+                        </strong>
+
+                        <span id="markerText">
+                            Network event
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="x-axis">
+
+                    <span>1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>4</span>
+                    <span>5</span>
+                    <span>6</span>
+                    <span>7</span>
+                    <span>8</span>
+                    <span>9</span>
+                    <span>10</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="graph-reading">
+
+            <div>
+                <span>Selected RTT</span>
+                <strong id="rttValue">RTT 8</strong>
+            </div>
+
+            <div>
+                <span>cwnd change</span>
+                <strong id="changeValue">Increasing</strong>
+            </div>
+
+            <div>
+                <span>Loss signal</span>
+                <strong id="lossValue">None</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANALYSIS -->
+
+    <section class="analysis">
+
+        <div class="analysis-card main-analysis">
+
+            <span class="section-label">
+                GRAPH INTERPRETATION
+            </span>
+
+            <h2 id="analysisTitle">
+                TCP is increasing its sending rate
+            </h2>
+
+            <p id="analysisText">
+                During Slow Start, TCP increases cwnd rapidly.
+                As acknowledgements arrive successfully, TCP can
+                continue using more network capacity.
+            </p>
+
+            <div class="key-point" id="keyPoint">
+                <strong>Key observation:</strong>
+
+                <span>
+                    cwnd increases rapidly during Slow Start.
+                </span>
+            </div>
+
+        </div>
+
+
+        <div class="analysis-card">
+
+            <span class="section-label">
+                TCP RESPONSE
+            </span>
+
+            <div class="response">
+
+                <div class="response-row">
+                    <span>Detection</span>
+                    <strong id="responseDetection">
+                        Normal ACKs
+                    </strong>
+                </div>
+
+                <div class="response-row">
+                    <span>Mechanism</span>
+                    <strong id="responseMechanism">
+                        Slow Start
+                    </strong>
+                </div>
+
+                <div class="response-row">
+                    <span>cwnd</span>
+                    <strong id="responseCwnd">
+                        Increase
+                    </strong>
+                </div>
+
+                <div class="response-row">
+                    <span>Next phase</span>
+                    <strong id="responsePhase">
+                        Slow Start
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONCEPT CARDS -->
+
+    <section class="concept-section">
+
+        <div class="section-title">
+
+            <div>
+                <span class="section-label">
+                    READ THE GRAPH
+                </span>
+
+                <h2>What should you notice?</h2>
+            </div>
+
+        </div>
+
+
+        <div class="concept-grid">
+
+            <article class="concept-card">
+
+                <div class="concept-icon">
+                    ↗
+                </div>
+
+                <h3>Slow Start</h3>
+
+                <p>
+                    cwnd grows rapidly, approximately doubling
+                    every RTT while TCP is in Slow Start.
+                </p>
+
+                <code>
+                    1 → 2 → 4 → 8 → 16
+                </code>
+
+            </article>
+
+
+            <article class="concept-card">
+
+                <div class="concept-icon">
+                    →
+                </div>
+
+                <h3>Congestion Avoidance</h3>
+
+                <p>
+                    After reaching ssthresh, TCP increases
+                    cwnd more gradually.
+                </p>
+
+                <code>
+                    Additive Increase
+                </code>
+
+            </article>
+
+
+            <article class="concept-card">
+
+                <div class="concept-icon loss">
+                    ↓
+                </div>
+
+                <h3>Packet Loss</h3>
+
+                <p>
+                    TCP interprets packet loss as a possible
+                    sign of congestion and reduces its sending rate.
+                </p>
+
+                <code>
+                    Multiplicative Decrease
+                </code>
+
+            </article>
+
+
+            <article class="concept-card">
+
+                <div class="concept-icon timeout">
+                    !
+                </div>
+
+                <h3>Timeout</h3>
+
+                <p>
+                    A timeout is treated as a serious congestion
+                    signal and causes a strong reduction in cwnd.
+                </p>
+
+                <code>
+                    Timeout → Slow Start
+                </code>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- TAHOE RENO -->
+
+    <section class="comparison">
+
+        <div class="section-title">
+
+            <div>
+                <span class="section-label">
+                    TCP VARIANTS
+                </span>
+
+                <h2>Tahoe vs Reno</h2>
+            </div>
+
+        </div>
+
+
+        <div class="table">
+
+            <div class="table-row header">
+                <span>Event</span>
+                <span>TCP Tahoe</span>
+                <span>TCP Reno</span>
+            </div>
+
+
+            <div class="table-row">
+                <span>3 Duplicate ACKs</span>
+                <span>
+                    Retransmit and return to Slow Start
+                </span>
+                <span>
+                    Fast Retransmit + Fast Recovery
+                </span>
+            </div>
+
+
+            <div class="table-row">
+                <span>Timeout</span>
+                <span>
+                    Strong cwnd reduction
+                </span>
+                <span>
+                    Strong cwnd reduction
+                </span>
+            </div>
+
+
+            <div class="table-row">
+                <span>Fast Recovery</span>
+                <span>
+                    Not used
+                </span>
+                <span>
+                    Used after 3 duplicate ACKs
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VIVA -->
+
+    <section class="viva">
+
+        <span class="section-label">
+            VIVA INSIGHT
+        </span>
+
+        <h2>
+            Why does TCP reduce cwnd after packet loss?
+        </h2>
+
+        <p>
+            TCP does not directly know that the router is congested.
+            It infers congestion from network feedback such as packet
+            loss or timeout. Therefore, it reduces its sending rate
+            to decrease the load on the network.
+        </p>
+
+        <div class="viva-bottom">
+
+            <div>
+                <strong>Remember</strong>
+                <span>
+                    AIMD = Additive Increase + Multiplicative Decrease
+                </span>
+            </div>
+
+            <div>
+                <strong>Key variable</strong>
+                <span>
+                    cwnd = Congestion Window
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    NETLAB · TCP Congestion Graph Analyzer
+</footer>
+
+
+<script src="../js/tcp-congestion-control.js"></script>
+
+</body>
+</html>
