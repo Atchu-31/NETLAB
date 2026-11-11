@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build an HTTP request and follow how a web server returns a response.">
+  <title>HTTP and WWW | NETLAB</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/http-www.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/http-www.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="NETLAB home">
+      <span class="brand-mark">N</span>
+      <span>
+        NET<span class="brand-accent">LAB</span>
+        <small>COMPUTER NETWORKS INTERACTIVE LAB</small>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="unit-2.html">Unit 2</a>
+      <a href="unit-3.html">Unit 3</a>
+      <a href="unit-4.html">Unit 4</a>
+      <a class="active" href="unit-5.html">Unit 5</a>
+    </nav>
+  </header>
+
+  <main class="lab-main http-main">
+    <div class="breadcrumb">
+      <a href="../index.html">NETLAB</a> /
+      <a href="unit-5.html">UNIT 5</a> / HTTP AND WWW
+    </div>
+
+    <section class="lab-heading">
+      <div>
+        <p class="eyebrow">COMPUTER NETWORKS · UNIT 5</p>
+        <h1>HTTP <span>&amp; WWW</span></h1>
+        <p>Build a browser request and trace how a web server turns it into a response.</p>
+      </div>
+      <span class="lab-tag">WEB REQUEST BUILDER</span>
+    </section>
+
+    <section class="http-builder" aria-labelledby="builder-title">
+      <div class="http-builder-heading">
+        <div>
+          <p class="eyebrow">COMPOSE A REQUEST</p>
+          <h2 id="builder-title">Web Request Builder</h2>
+        </div>
+        <span class="http-tool-mark" aria-hidden="true">&lt;/&gt;</span>
+      </div>
+
+      <form id="request-form" class="http-form">
+        <div class="http-fields">
+          <label class="http-field">
+            <span>HTTP Method</span>
+            <select id="request-method" name="method">
+              <option>GET</option>
+              <option>POST</option>
+              <option>PUT</option>
+              <option>DELETE</option>
+            </select>
+          </label>
+
+          <label class="http-field">
+            <span>Domain / Host</span>
+            <input id="request-host" name="host" type="text" value="www.example.com"
+                   autocomplete="url" required>
+          </label>
+
+          <label class="http-field http-field-path">
+            <span>Resource / Path</span>
+            <input id="request-path" name="path" type="text" list="path-options"
+                   value="/index.html" required>
+            <datalist id="path-options">
+              <option value="/index.html"></option>
+              <option value="/about.html"></option>
+              <option value="/login"></option>
+              <option value="/missing.html"></option>
+            </datalist>
+          </label>
+
+          <label class="http-field">
+            <span>Accept</span>
+            <select id="request-accept" name="accept">
+              <option value="text/html">text/html</option>
+              <option value="*/*">*/*</option>
+              <option value="application/json">application/json</option>
+            </select>
+          </label>
+        </div>
+
+        <label id="body-field" class="http-field http-body-field" for="request-body">
+          <span>Request Body <small id="body-hint">Only sent with POST or PUT</small></span>
+          <textarea id="request-body" name="body" rows="3"
+                    placeholder="username=student&amp;password=1234">username=student&amp;password=1234</textarea>
+        </label>
+
+        <div class="http-form-footer">
+          <p id="form-error" class="http-form-error" role="alert" hidden></p>
+          <button id="build-request" class="button button-primary" type="submit">
+            Build HTTP Request <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="http-flow-panel" aria-label="HTTP request processing flow">
+        <div class="http-flow-heading">
+          <div>
+            <p class="eyebrow">REQUEST JOURNEY</p>
+            <h2>From browser to web page</h2>
+          </div>
+          <span id="flow-status" class="http-flow-status" aria-live="polite">Ready for a request</span>
+        </div>
+        <ol class="http-flow" aria-label="Browser sends request, server responds, browser renders page">
+          <li class="http-flow-step" data-stage="0">
+            <span class="http-flow-icon" aria-hidden="true">B</span>
+            <span>Browser</span>
+          </li>
+          <li class="http-flow-step" data-stage="1">
+            <span class="http-flow-icon" aria-hidden="true">→</span>
+            <span>HTTP Request</span>
+          </li>
+          <li class="http-flow-step" data-stage="2">
+            <span class="http-flow-icon" aria-hidden="true">W</span>
+            <span>Web Server</span>
+          </li>
+          <li class="http-flow-step" data-stage="3">
+            <span class="http-flow-icon" aria-hidden="true">←</span>
+            <span>HTTP Response</span>
+          </li>
+          <li class="http-flow-step" data-stage="4">
+            <span class="http-flow-icon" aria-hidden="true">B</span>
+            <span>Browser</span>
+          </li>
+          <li class="http-flow-step" data-stage="5">
+            <span class="http-flow-icon" aria-hidden="true">▤</span>
+            <span>Web Page</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="http-output-grid">
+        <section class="http-output-card" aria-labelledby="request-output-title">
+          <div class="http-output-heading">
+            <h2 id="request-output-title">Generated Request</h2>
+            <span class="http-output-tag">BROWSER → SERVER</span>
+          </div>
+          <pre id="request-output" class="http-code" aria-live="polite"><code>Configure a request above, then build it.</code></pre>
+        </section>
+        <section class="http-output-card" aria-labelledby="response-output-title">
+          <div class="http-output-heading">
+            <h2 id="response-output-title">Server Response</h2>
+            <span id="response-status" class="http-output-tag">WAITING</span>
+          </div>
+          <pre id="response-output" class="http-code" aria-live="polite"><code>The server response will appear here.</code></pre>
+        </section>
+      </div>
+    </section>
+
+    <section class="www-explainer" aria-labelledby="www-title">
+      <div class="www-explainer-copy">
+        <p class="eyebrow">THE WEB IN ONE FLOW</p>
+        <h2 id="www-title">WWW is the service. HTTP is the protocol.</h2>
+        <p>The World Wide Web is the linked pages and resources you use. HTTP is the set of rules a browser and web server use to request and return those resources.</p>
+      </div>
+      <ol class="www-flow" aria-label="User, browser, URL, DNS, HTTP request, server, HTTP response, rendered page">
+        <li>User</li><li>Browser</li><li>Enter URL</li><li>DNS resolves domain</li>
+        <li>HTTP Request</li><li>Web Server</li><li>HTTP Response</li><li>Browser renders page</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="../index.html">NETLAB</a>
+    <span>Unit 5 · Application Layer</span>
+    <span><a href="unit-5.html">Back to Unit 5 →</a></span>
+  </footer>
+</body>
+</html>
