@@ -83,9 +83,9 @@ document.addEventListener("DOMContentLoaded", function () {
       subtitle: "User Datagram Protocol",
       description:
         "Learn about UDP and datagram delivery through an illustrated comic lesson.",
-      unit: "UNIT 5",
+      unit: "UNIT 4",
       pdf: "../assets/comics/unit-5/udp.pdf",
-      unitPage: "unit-5.html"
+      unitPage: "unit-4.html"
     }
 
   };
