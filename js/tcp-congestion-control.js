@@ -51,9 +51,9 @@ const EVENTS = {
 
     normal: {
 
-        phase: "Slow Start",
+        phase: "Congestion Avoidance",
 
-        cwnd: "16 MSS",
+        cwnd: "22 MSS",
 
         ssthresh: "16 MSS",
 
