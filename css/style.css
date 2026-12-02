@@ -136,6 +136,11 @@ main{max-width:1250px;margin:auto;padding:0 34px}
 .site-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px clamp(18px,6vw,96px);border-top:2px solid var(--line);font-size:14px;color:var(--muted);background:#fff}
 .footer-brand{font-weight:800;letter-spacing:.06em;color:var(--accent);font-size:16px}
 .site-footer a{color:var(--accent)}
+.footer-community{display:flex;align-items:center;gap:24px}
+.footer-team{display:grid;gap:3px;font-size:12px;line-height:1.45}
+.footer-team strong{font:700 11px var(--mono);letter-spacing:.06em;color:var(--text);text-transform:uppercase}
+.footer-team a{white-space:nowrap}
+.footer-repository{font-weight:700;white-space:nowrap}
 
 /* ── Lab pages ── */
 .lab-main{padding-bottom:64px}
@@ -219,7 +224,8 @@ main{max-width:1250px;margin:auto;padding:0 34px}
   .top-nav{width:100%;justify-content:space-between;gap:12px;font-size:15px}
   .about-strip{align-items:flex-start}
   .site-footer{flex-wrap:wrap}
-  .site-footer span:last-child{width:100%}
+  .site-footer span:last-of-type{width:100%}
+  .footer-community{align-items:flex-start;flex-direction:column;gap:10px}
 }
 @media(max-width:560px){
   .site-header{padding:10px 16px}
@@ -239,6 +245,7 @@ main{max-width:1250px;margin:auto;padding:0 34px}
   .about-icon{flex-basis:44px;height:44px}
   .about-strip h2{font-size:17px}
   .site-footer{padding:20px 16px}
+  .footer-team a,.footer-repository{white-space:normal}
   .lab-main{padding-bottom:40px}
   .lab-heading h1{font-size:30px}
   .panel{padding:16px}

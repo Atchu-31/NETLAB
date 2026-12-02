@@ -1,6 +1,15 @@
 # NETLAB
 
+## Computer Networks Assignment
+
+### Team Members
+
+- ATCHAYA DEVI PV
+- PERARASU M
+
 **NETLAB** is an interactive, browser-based Computer Networks learning lab. It combines simulations, games, comics, and video lessons across the Data Link, Network, Transport, and Application layers.
+
+[Live Demo](https://atchu-31.github.io/NETLAB/) · [GitHub Repository](https://github.com/Atchu-31/NETLAB)
 
 ## Learning Units
 
@@ -51,11 +60,9 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## Technology
+## Technologies
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
+- HTML, CSS, and JavaScript
 - Canvas-based network visualizations
 - Google Fonts: Manrope and DM Mono
 
