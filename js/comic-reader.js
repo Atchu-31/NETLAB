@@ -54,6 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
       description:
         "Learn IPv4 and IPv6 addressing through an illustrated comic lesson.",
       unit: "UNIT 3",
+      explanationKey: "ipv4-ipv6",
       pdf: "../assets/comics/unit-3/IPv4-and-IPv6-address.pdf",
       unitPage: "unit-3.html"
     },

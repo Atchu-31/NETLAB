@@ -179,6 +179,99 @@ const topicExplanations = {
       "Extended Hamming codes can detect, but not correct, two-bit errors (SECDED).",
       "Hamming Code adds correction capability; CRC is generally used for detection."
     ]
+  },
+  "congestion-control": {
+    title: "Congestion Control Approaches",
+    what: "Leaky Bucket and Token Bucket are traffic-shaping algorithms. Leaky Bucket releases queued packets at a configured steady rate; Token Bucket uses accumulated tokens to decide when packets may be sent.",
+    why: "Traffic can arrive in bursts and overwhelm a link or build long queues. Shaping controls the outgoing rate while deciding whether bursts are smoothed, delayed, or allowed.",
+    how: [
+      "Leaky Bucket places arriving packets in a finite queue and drains it at a fixed rate, subject to the link capacity. Packets arriving when the queue is full are dropped.",
+      "Token Bucket generates tokens over time and stores them up to a set capacity; extra tokens generated while full are discarded.",
+      "A packet can leave the Token Bucket only when a token is available, and each transmitted packet consumes one token. Stored tokens allow a short burst; with no token, packets wait in the queue, or are dropped if that queue fills."
+    ],
+    example: "In the lab's burst scenario, both mechanisms receive the same traffic. Leaky Bucket keeps its configured output rate, while Token Bucket can use stored tokens to send more packets during the burst, up to the link capacity.",
+    keyPoints: [
+      "Leaky Bucket smooths output to a fixed rate; a full queue causes packet loss.",
+      "Token Bucket limits the long-term rate but permits bursts when tokens have accumulated.",
+      "Token storage is capped; tokens generated beyond the capacity are lost.",
+      "No available token delays a packet in this lab; a full packet queue can still cause drops.",
+      "These are traffic-shaping mechanisms, not a complete description of every congestion-control method."
+    ]
+  },
+  "internetworking-routing": {
+    title: "Internetworking Routing",
+    what: "Internetworking connects separate networks so hosts can exchange IP packets across different links and technologies. Routers connect networks and use destination IP addresses to move packets toward other networks.",
+    why: "A local link cannot usually reach every destination network. Internetworking lets packets cross multiple networks while routers choose an appropriate next hop.",
+    how: [
+      "A host checks whether the destination is local; for a remote network, it sends the packet to a router, often its default gateway.",
+      "Routing protocols or configured routes determine paths and populate a router's routing table, using destination prefixes and route metrics.",
+      "At each router, forwarding looks up the packet's destination address, selects a next hop and outgoing interface, then sends the packet onward.",
+      "This repeats across routers until the packet reaches the destination network; routing chooses paths, while forwarding moves each packet at a router."
+    ],
+    example: "A laptop on a campus network sends a packet to a server on another network. Its gateway forwards the packet to the next router, and each router consults its table until the packet reaches the server's network.",
+    keyPoints: [
+      "An internetwork is made of connected networks; routers link those networks.",
+      "Routing selects or learns paths and installs routes; forwarding applies a route to each packet.",
+      "Routers make forwarding decisions using the destination IP address and routing table.",
+      "A packet may cross several routers and different link technologies before delivery."
+    ]
+  },
+  "ipv4-ipv6": {
+    title: "IPv4 and IPv6 Addressing",
+    what: "IPv4 and IPv6 are Internet Protocol versions that use logical addresses to identify interfaces and deliver packets across networks. IPv4 addresses are 32 bits; IPv6 addresses are 128 bits.",
+    why: "Routers need network-layer addresses to identify destination networks and forward packets between them. IPv6 provides a much larger address space as IPv4 addresses became scarce.",
+    how: [
+      "An IPv4 address is written as four decimal octets, such as 192.0.2.10. An IPv6 address is written as eight hexadecimal groups separated by colons, such as 2001:db8:1::10; consecutive zero groups can be compressed with ::.",
+      "A prefix length, such as /24 or /64, identifies the network portion used for subnetting and route lookup; addresses are assigned to network interfaces.",
+      "Routers examine the destination address and forward the packet toward a matching network prefix. IPv4 supports broadcast, while IPv6 uses multicast rather than broadcast.",
+      "IPv4 and IPv6 coexist: networks may use dual stack, translation, or tunnels. IPv6 adoption is gradual and does not instantly replace every IPv4 network."
+    ],
+    example: "A host might use 192.0.2.10/24 in an IPv4 subnet or 2001:db8:1::10/64 in an IPv6 subnet. The prefix tells routers which network the destination belongs to.",
+    keyPoints: [
+      "IPv4 uses 32-bit addresses, usually shown in dotted-decimal notation.",
+      "IPv6 uses 128-bit addresses, shown in colon-separated hexadecimal notation.",
+      "Prefixes identify network portions and support subnetting and route selection.",
+      "IPv6 has a vastly larger address space and no broadcast; it uses multicast.",
+      "IPv4 and IPv6 coexist during a gradual transition."
+    ]
+  },
+  "dijkstra-shortest-path": {
+    title: "Route Rescue: Dijkstra's Shortest Path Algorithm",
+    what: "Dijkstra's algorithm finds a minimum-total-cost path from a source node to other reachable nodes in a weighted graph, provided link costs are non-negative. In Route Rescue, nodes represent routers and edges represent links with costs.",
+    why: "A route with fewer links is not always cheaper or faster. Comparing accumulated link costs helps identify the best path according to the network's chosen metric.",
+    how: [
+      "Set the source distance to 0 and every other node's tentative distance to infinity.",
+      "Choose the unvisited node with the smallest tentative distance and examine each unvisited neighbour.",
+      "Relax each link: add its cost to the current node's distance, and update the neighbour's distance and predecessor if the new total is smaller.",
+      "Mark the current node visited and repeat. Reconstruct the route by following predecessor links back from the destination."
+    ],
+    example: "In Route Rescue's learning graph, SRC→A→C→DST costs 4+3+1=8, while SRC→B→C→DST costs 7+2+1=10. The simulation's distance table shows the updates that lead to the lower-cost route.",
+    keyPoints: [
+      "Nodes are routers or vertices; edges are links with numerical costs.",
+      "The algorithm repeatedly finalizes the reachable unvisited node with the lowest tentative distance.",
+      "Relaxation updates a neighbour when a cheaper route is found; predecessors record the route.",
+      "Dijkstra requires non-negative edge weights.",
+      "Route Rescue visualizes the graph, distance-table updates, and resulting shortest path."
+    ]
+  },
+  tunneling: {
+    title: "Tunneling",
+    what: "Tunneling carries one packet inside another packet by encapsulation. The outer packet travels across an intermediate network between tunnel endpoints; the receiving endpoint removes the outer header to recover the original packet.",
+    why: "A tunnel can connect distant private networks or carry traffic that the intermediate network does not route natively, creating a logical link across that network.",
+    how: [
+      "At the tunnel entrance, the endpoint keeps the original packet and adds an outer header addressed to the tunnel exit.",
+      "Routers in the intermediate network forward the outer packet normally, using its destination address.",
+      "At the exit, the tunnel endpoint decapsulates the packet by removing the outer header.",
+      "The recovered original packet is then forwarded toward its destination. Encryption is provided only if the tunnel protocol also applies it."
+    ],
+    example: "A branch office can send a private-network packet through an IPsec VPN tunnel over the public Internet. Internet routers forward the outer packets to the VPN endpoint, which decrypts if configured and decapsulates them for the branch network.",
+    keyPoints: [
+      "Encapsulation adds an outer packet header; decapsulation removes it at the tunnel endpoint.",
+      "Intermediate routers route the outer packet, not the original inner packet.",
+      "Tunneling creates a logical path through another network; it is not the same as ordinary routing.",
+      "A tunnel does not automatically provide encryption; that depends on the protocol and configuration.",
+      "VPNs commonly use tunneling to connect remote users or networks."
+    ]
   }
 };
 

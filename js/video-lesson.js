@@ -45,6 +45,7 @@ const videoLessons = {
     unitPage: "unit-3.html",
     description:
       "Understand tunneling and how encapsulation allows packets to travel through another network.",
+    explanationKey: "tunneling",
     video: "../assets/videos/unit-3/tunneling.mp4"
   },
 
@@ -54,6 +55,7 @@ const videoLessons = {
     unitPage: "unit-3.html",
     description:
       "Learn how different networks are interconnected and how routing determines the path taken by packets.",
+    explanationKey: "internetworking-routing",
     video: "../assets/videos/unit-3/internetworking-and-routing.mp4"
   },
 
