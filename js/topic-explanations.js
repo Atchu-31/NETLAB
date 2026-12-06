@@ -272,6 +272,101 @@ const topicExplanations = {
       "A tunnel does not automatically provide encryption; that depends on the protocol and configuration.",
       "VPNs commonly use tunneling to connect remote users or networks."
     ]
+  },
+  "berkeley-sockets": {
+    title: "Berkeley Sockets",
+    what: "The Berkeley sockets API is a programming interface that lets applications communicate over a network. A socket is an endpoint identified by an address and port; the API can be used with transport protocols such as TCP or UDP.",
+    why: "Applications need a standard way to ask the operating system to send and receive network data without implementing transport protocols themselves.",
+    how: [
+      "A process calls socket() to create a communication endpoint for a chosen address family and transport type.",
+      "A server typically binds the socket to a local address and port, then calls listen() to wait for TCP connections.",
+      "A client calls connect(); after the TCP connection is established, the server calls accept() to obtain a socket for that client.",
+      "Both sides exchange data with send()/recv() or related calls, then close the socket when finished. UDP applications use datagram send/receive calls without a TCP connection handshake."
+    ],
+    example: "A web server creates a TCP socket, binds it to port 80 or 443, listens, accepts a browser connection, and exchanges HTTP data through the accepted socket.",
+    keyPoints: [
+      "Berkeley sockets are an API, not a transport protocol.",
+      "An IP address identifies a host/interface; a port identifies an application endpoint on that host.",
+      "TCP servers commonly use socket(), bind(), listen(), and accept(); clients use socket() and connect().",
+      "TCP sockets provide a byte stream; UDP sockets send separate datagrams.",
+      "The operating system manages protocol details beneath the application interface."
+    ]
+  },
+  "tcp-connection-establishment-release": {
+    title: "TCP Connection Establishment & Release",
+    what: "TCP establishes a connection with a three-way handshake that synchronizes sequence numbers, then provides a reliable full-duplex byte stream. Each direction is closed independently during graceful release.",
+    why: "The handshake confirms that both endpoints can communicate and agree on initial sequence numbers. Release lets each side finish sending data before its direction is closed.",
+    how: [
+      "The client sends SYN with its initial sequence number; the server replies with SYN-ACK, acknowledging that number and supplying its own.",
+      "The client sends the final ACK. Both endpoints enter the established state and can transfer sequenced, acknowledged data.",
+      "For graceful release, one endpoint sends FIN when it has no more data to send. The peer ACKs it, but can continue sending in the still-open direction.",
+      "The peer later sends its own FIN and receives an ACK. FIN and ACK may sometimes be combined; RST instead resets a connection abruptly, and missing responses may lead to retransmission."
+    ],
+    example: "A browser opens a TCP connection to a web server using SYN, SYN-ACK, ACK. After the response is transferred, the browser and server exchange FIN/ACKs to close their sending directions.",
+    keyPoints: [
+      "Connection establishment normally uses SYN → SYN-ACK → ACK.",
+      "ACK numbers acknowledge sequence-space positions; a SYN and FIN each consume one sequence number.",
+      "TCP is full-duplex, so each sending direction can close separately.",
+      "Graceful release uses FIN/ACK; RST is an abrupt reset, not a graceful close.",
+      "A lost SYN or response can cause a timeout and retransmission."
+    ]
+  },
+  "tcp-sliding-window": {
+    title: "TCP Sliding Window",
+    what: "TCP's sliding window allows a sender to have multiple bytes in flight while limiting how much unacknowledged data it sends. As acknowledgements advance, the sendable range moves forward.",
+    why: "Waiting for an acknowledgement after every small piece of data wastes link capacity. A window allows transmission to continue while earlier data is in transit, while respecting receiver capacity and congestion limits.",
+    how: [
+      "The sender tracks the oldest unacknowledged sequence number (the base), the next sequence number to send, and the current window limit.",
+      "It may send data within the window without waiting for each individual ACK. In real TCP, sequence numbers count bytes and ACKs are usually cumulative, identifying the next byte expected.",
+      "As ACKs arrive, acknowledged data leaves the outstanding range and the window slides forward, allowing new data to be sent.",
+      "The effective TCP send window is constrained by both the receiver's advertised window (rwnd) and the congestion window (cwnd). Loss recovery uses duplicate ACKs and/or retransmission timers."
+    ],
+    example: "With a four-segment teaching window, the sender can send segments 1–4. When ACK 1 arrives, the base advances and segment 5 becomes eligible to send while segments 2–4 may still be outstanding.",
+    keyPoints: [
+      "A sliding window supports pipelining and limits unacknowledged data.",
+      "ACKs advance the sender's base and open room for new data.",
+      "TCP sequence numbers and cumulative ACKs refer to byte positions, even though this simulation labels segments.",
+      "The usable send window is limited by min(cwnd, rwnd).",
+      "The page's per-segment model is a simplified illustration of TCP byte-stream behavior."
+    ]
+  },
+  udp: {
+    title: "UDP",
+    what: "User Datagram Protocol (UDP) is a connectionless transport protocol that sends independent datagrams between application processes using port numbers.",
+    why: "Some applications prefer low overhead and timely delivery over built-in retransmission or in-order delivery, and can manage those needs themselves if required.",
+    how: [
+      "An application gives data and destination address/port to UDP.",
+      "UDP adds a small header containing source and destination ports, length, and checksum, then passes the datagram to IP.",
+      "IP routes each datagram independently; the receiver uses the destination port to deliver it to the correct application.",
+      "UDP does not establish a connection or guarantee delivery, ordering, or duplicate protection. The checksum helps detect corruption, but recovery is left to the application or another layer."
+    ],
+    example: "A DNS client sends a query datagram to a DNS server's UDP port. The response is a separate datagram; if the application needs reliability, it can retry or use another transport as appropriate.",
+    keyPoints: [
+      "UDP is connectionless and preserves datagram boundaries.",
+      "Ports provide process-to-process delivery; IP provides host/network delivery.",
+      "UDP has no built-in ACKs, retransmissions, ordering, or flow control.",
+      "The checksum provides error detection, not automatic correction or retransmission.",
+      "UDP's small header has 8 bytes."
+    ]
+  },
+  "tcp-congestion-control": {
+    title: "TCP Congestion Control",
+    what: "TCP congestion control adjusts the sender's congestion window (cwnd) to limit data in flight and respond to signs that the network may be overloaded. It is separate from receiver flow control, which uses the advertised window (rwnd).",
+    why: "Sending faster than the network can carry traffic can fill router queues and cause packet loss and delay. TCP probes for available capacity and reduces its sending rate when congestion is indicated.",
+    how: [
+      "In Slow Start, TCP grows cwnd quickly as ACKs arrive, then switches to the more gradual Congestion Avoidance phase around the slow-start threshold (ssthresh).",
+      "With normal ACKs, cwnd continues to grow; the teaching graph illustrates rapid growth before ssthresh and slower growth after it.",
+      "Three duplicate ACKs can indicate a missing segment while later data is arriving. TCP can fast-retransmit it and reduce its sending window; exact recovery behavior depends on the TCP variant.",
+      "A retransmission timeout is treated as a stronger congestion signal: TCP reduces cwnd substantially and restarts cautiously. The page uses simplified illustrative curves and values."
+    ],
+    example: "In the analyzer, choosing “ssthresh Reached” shows cwnd changing from rapid growth to gradual growth. Choosing “Timeout” shows cwnd dropping to 1 MSS and Slow Start beginning again in this model.",
+    keyPoints: [
+      "cwnd limits in-flight data to manage network congestion; rwnd protects receiver capacity.",
+      "Slow Start grows quickly; Congestion Avoidance grows more gradually.",
+      "ssthresh marks the model's transition between those phases.",
+      "Three duplicate ACKs and a timeout are different loss signals with different responses.",
+      "The analyzer is illustrative; real TCP behavior varies by algorithm and implementation."
+    ]
   }
 };
 

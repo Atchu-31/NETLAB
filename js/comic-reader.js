@@ -86,6 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
       description:
         "Learn about UDP and datagram delivery through an illustrated comic lesson.",
       unit: "UNIT 4",
+      explanationKey: "udp",
       pdf: "../assets/comics/unit-5/udp.pdf",
       unitPage: "unit-4.html"
     }

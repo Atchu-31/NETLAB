@@ -65,6 +65,7 @@ const videoLessons = {
     unitPage: "unit-4.html",
     description:
       "Understand how socket programming provides communication between applications using network connections.",
+    explanationKey: "berkeley-sockets",
     video: "../assets/videos/unit-4/berkeley-socket.mp4"
   },
 
