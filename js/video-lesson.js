@@ -5,6 +5,7 @@ const videoLessons = {
     unitPage: "unit-2.html",
     description:
       "Understand how flow control regulates the rate of data transmission and how error control detects and handles transmission errors.",
+    explanationKey: "flow-error-control",
     video: "../assets/videos/unit-2/flow-and-error-control.mp4"
   },
 
@@ -14,6 +15,7 @@ const videoLessons = {
     unitPage: "unit-2.html",
     description:
       "Learn about the Medium Access Control sublayer and how devices share access to a communication medium.",
+    explanationKey: "mac-sublayer",
     video: "../assets/videos/unit-2/mac-sublayer.mp4"
   },
 
@@ -23,6 +25,7 @@ const videoLessons = {
     unitPage: "unit-2.html",
     description:
       "Explore switching techniques used in computer networks to transfer data between devices.",
+    explanationKey: "switching-techniques",
     video: "../assets/videos/unit-2/switching-techniques.mp4"
   },
 
@@ -32,6 +35,7 @@ const videoLessons = {
     unitPage: "unit-2.html",
     description:
       "Learn how Hamming Code uses parity bits to detect and correct single-bit errors during data transmission.",
+    explanationKey: "hamming-code",
     video: "../assets/videos/unit-2/hamming-code.mp4"
   },
 
@@ -121,6 +125,13 @@ if (!lesson) {
   );
 
 } else {
+
+  if (lesson.explanationKey) {
+    window.renderNETLABTopicExplanation(
+      document.getElementById("topic-explanation"),
+      lesson.explanationKey
+    );
+  }
 
   document.title = `${lesson.title} | NETLAB`;
 

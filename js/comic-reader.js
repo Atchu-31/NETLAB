@@ -64,6 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
       description:
         "Learn how data is divided into frames through an illustrated Data Link Layer comic.",
       unit: "UNIT 2",
+      explanationKey: "framing",
       pdf: "../assets/comics/unit-2/framing-in-ddl.pdf",
       unitPage: "unit-2.html"
     },
@@ -103,6 +104,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const comic =
     comics[comicKey] || comics["ipv4-ipv6"];
+
+  if (comic.explanationKey) {
+    window.renderNETLABTopicExplanation(
+      document.getElementById("topic-explanation"),
+      comic.explanationKey
+    );
+  }
 
 
   console.log("Comic selected:", comicKey);
