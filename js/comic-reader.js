@@ -76,6 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
       description:
         "Explore RSA public-key cryptography through an illustrated comic lesson.",
       unit: "UNIT 5",
+      explanationKey: "rsa",
       pdf: "../assets/comics/unit-5/rsa.pdf",
       unitPage: "unit-5.html"
     },

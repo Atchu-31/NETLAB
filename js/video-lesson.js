@@ -75,6 +75,7 @@ const videoLessons = {
     unitPage: "unit-5.html",
     description:
       "Understand how the Domain Name System translates human-readable domain names into IP addresses.",
+    explanationKey: "dns",
     video: "../assets/videos/unit-5/dns.mp4"
   },
 
@@ -84,6 +85,7 @@ const videoLessons = {
     unitPage: "unit-5.html",
     description:
       "Learn how email services and network protocols support sending and receiving messages.",
+    explanationKey: "email",
     video: "../assets/videos/unit-5/email.mp4"
   }
 };

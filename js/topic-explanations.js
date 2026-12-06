@@ -367,6 +367,101 @@ const topicExplanations = {
       "Three duplicate ACKs and a timeout are different loss signals with different responses.",
       "The analyzer is illustrative; real TCP behavior varies by algorithm and implementation."
     ]
+  },
+  dns: {
+    title: "DNS",
+    what: "The Domain Name System (DNS) is a distributed, hierarchical naming system. It lets applications look up resource records, commonly mapping a domain name to an IP address such as an IPv4 A record or IPv6 AAAA record.",
+    why: "People can use memorable domain names instead of remembering IP addresses. DNS also lets a name continue to work when the service's address changes, provided its records are updated.",
+    how: [
+      "A browser or operating system first checks its DNS cache. If it has no usable answer, it asks a configured recursive resolver.",
+      "If the resolver also has no cached answer, it follows DNS referrals through the hierarchy: root servers point it to the relevant top-level domain servers, which point it to the domain's authoritative servers.",
+      "The authoritative server returns the requested record, possibly through a CNAME alias. The resolver returns the result to the client and caches it for its time to live (TTL).",
+      "The client uses the returned IP address to contact the server. DNS lookup and connecting to that server are separate steps."
+    ],
+    example: "When a student opens www.example.com, the resolver can return its A or AAAA record. The browser then connects to that IP address; a cached DNS answer may avoid repeating the lookup until its TTL expires.",
+    keyPoints: [
+      "DNS is a distributed hierarchy, not one central directory.",
+      "A records hold IPv4 addresses; AAAA records hold IPv6 addresses; CNAME records provide aliases.",
+      "Recursive resolvers perform lookups for clients and can cache answers.",
+      "TTL controls how long a DNS answer may be cached.",
+      "DNS resolves names to records; it does not itself carry the web page."
+    ]
+  },
+  email: {
+    title: "E-mail",
+    what: "E-mail is an asynchronous messaging service in which mail clients and mail servers store and transfer messages. SMTP is used to submit and relay outgoing mail; IMAP or POP3 is commonly used to retrieve mail.",
+    why: "Senders and recipients do not need to be online at the same time. Mail servers can accept, route, and store a message until the recipient accesses it.",
+    how: [
+      "The sender writes a message in a mail user agent (MUA), which submits it to an outgoing mail server using SMTP.",
+      "Mail servers use the recipient domain's DNS MX records to find where to deliver the message, then relay it to the destination mail server with SMTP.",
+      "The destination server stores the message in the recipient's mailbox.",
+      "The recipient's mail client accesses the mailbox using IMAP, which keeps mail synchronized with the server, or POP3, which retrieves messages. MIME formats support attachments and other non-plain-text content."
+    ],
+    example: "When a student emails a lecturer, the sender's mail service submits the message using SMTP, routes it to the lecturer's domain's mail server, and stores it. The lecturer later reads it with an IMAP-based mail app.",
+    keyPoints: [
+      "SMTP handles message submission and server-to-server relay.",
+      "DNS MX records identify mail servers for a recipient domain.",
+      "IMAP synchronizes mailbox messages; POP3 retrieves messages, often for local storage.",
+      "Mail servers store and forward messages, so delivery is asynchronous.",
+      "E-mail protocols alone do not guarantee end-to-end encryption."
+    ]
+  },
+  "http-www": {
+    title: "HTTP and WWW",
+    what: "HTTP is an application-layer request/response protocol used to transfer web resources. The World Wide Web (WWW) is the linked collection of pages and resources accessed with browsers; HTTP is one protocol used to access it.",
+    why: "Browsers and web servers need shared rules for requesting resources and reporting results, including whether a request succeeded, redirected, or failed.",
+    how: [
+      "The browser identifies a host and resource from a URL; DNS can resolve the host name to an IP address before the connection is made.",
+      "The browser sends an HTTP request with a method, target path, version, and headers, and sometimes a body. GET commonly retrieves a resource; POST commonly submits data.",
+      "The server returns an HTTP response containing a status code, headers, and often a body. Status codes are grouped as 2xx success, 3xx redirection, 4xx client-side errors, and 5xx server-side errors.",
+      "The browser processes the response and may request additional page resources. HTTPS is HTTP protected by TLS; ordinary HTTP does not itself encrypt the exchange."
+    ],
+    example: "A browser requests GET /index.html from www.example.com. The server might return 200 OK with the page, 301 Moved Permanently with a redirect, or 404 Not Found if that path is unavailable.",
+    keyPoints: [
+      "HTTP defines messages and request/response behavior; it is not the World Wide Web itself.",
+      "Methods express the requested operation; GET retrieves and POST commonly submits data.",
+      "A response has a status code, headers, and optionally a body.",
+      "2xx, 3xx, 4xx, and 5xx indicate success, redirection, client error, and server error classes.",
+      "HTTPS adds TLS protection; HTTP alone does not provide encryption."
+    ]
+  },
+  ids: {
+    title: "Intrusion Detection System (IDS)",
+    what: "An Intrusion Detection System monitors network traffic, host activity, or other events, analyzes them for suspicious behavior, and raises alerts for investigation. Unlike an intrusion prevention system, an IDS does not normally block the activity itself.",
+    why: "Logs and traffic contain too much activity for an analyst to inspect manually. Detection rules and analysis help highlight possible scans, unusual rates, known attack patterns, or other events that deserve attention.",
+    how: [
+      "A Network IDS (NIDS) observes traffic on network links; a Host IDS (HIDS) examines activity on an individual system.",
+      "Signature-based detection compares events with known patterns. Anomaly-based detection looks for behavior that differs from an expected baseline; rule- or threshold-based checks can flag defined patterns such as repeated failures.",
+      "When a rule or analysis indicates suspicious activity, the IDS records or raises an alert with relevant context for an analyst to review.",
+      "An analyst investigates the alert and its context. A false positive is legitimate activity flagged as suspicious; a false negative is malicious activity the IDS fails to detect."
+    ],
+    example: "In the project's port-scan case, one source contacts several service ports in quick succession. The sample detection rule raises an alert for review; it does not block the source or prove that an attack occurred.",
+    keyPoints: [
+      "IDS means monitor, analyze, and alert; prevention or blocking is not its default role.",
+      "NIDS monitors network traffic; HIDS monitors activity on a host.",
+      "Signature detection matches known patterns; anomaly detection compares activity with a baseline.",
+      "False positives and false negatives are possible, and alerts need context and investigation.",
+      "The project's cases are educational simulations, not real traffic analysis."
+    ]
+  },
+  rsa: {
+    title: "RSA Public-Key Cryptography",
+    what: "RSA is a public-key cryptographic algorithm that uses a mathematically related public and private key. Correctly implemented RSA can support encryption for confidentiality and digital signatures for authenticity and integrity.",
+    why: "Public-key cryptography lets people communicate securely without first sharing a secret key over the same channel, and lets a recipient verify that a message was signed by the holder of a private key.",
+    how: [
+      "Key generation chooses large primes p and q and forms n = p × q. It chooses a public exponent e and a private exponent d such that e × d ≡ 1 (mod φ(n)), where φ(n) = (p − 1)(q − 1). The public key contains n and e; the private key keeps d and other sensitive values secret.",
+      "For RSA encryption, a sender encrypts a suitably padded message or, more commonly in practice, a short symmetric key using the recipient's public key. The recipient uses the matching private key to decrypt it.",
+      "For a digital signature, the signer uses the private key with a secure signature scheme to sign a message digest. Anyone with the signer's public key can verify the signature; signing is not simply encrypting the whole message with the private key.",
+      "Secure RSA requires appropriate padding and key sizes. It is computationally expensive for bulk data, so real systems commonly use it for key-related operations or signatures alongside faster symmetric encryption."
+    ],
+    example: "To send a confidential session key to Bob, Alice can encrypt it for Bob using Bob's public key. Bob decrypts it with his private key; Alice can separately sign a message with her private key so Bob can verify it using Alice's public key.",
+    keyPoints: [
+      "The public key may be shared; the private key must remain secret.",
+      "Encryption uses the recipient's public key and decryption uses the matching private key.",
+      "A digital signature is created with the signer's private key and verified with the signer's public key.",
+      "Encryption and signatures provide different security properties; RSA signatures are not just private-key encryption.",
+      "RSA security depends on the difficulty of factoring a sufficiently large modulus; padding and secure key sizes matter, so raw textbook RSA should not be used directly."
+    ]
   }
 };
 
