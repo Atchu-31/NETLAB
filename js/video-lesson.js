@@ -131,11 +131,18 @@ if (!lesson) {
 
 } else {
 
+  const explanationElement = document.getElementById("topic-explanation");
+  const testingPad = document.querySelector("[data-testing-pad]");
+
   if (lesson.explanationKey) {
     window.renderNETLABTopicExplanation(
-      document.getElementById("topic-explanation"),
+      explanationElement,
       lesson.explanationKey
     );
+  }
+
+  if (lesson.unit === "Unit 3" && testingPad) {
+    explanationElement.after(testingPad);
   }
 
   document.title = `${lesson.title} | NETLAB`;

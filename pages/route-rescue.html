@@ -5,12 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="PATHFINDER — Interactive Dijkstra Shortest Path visualiser. Learn and challenge modes. NETLAB Unit 3.">
   <title>PATHFINDER — Shortest Path | NETLAB</title>
-  <link rel="stylesheet" href="../css/route-rescue.css">
+  <link rel="stylesheet" href="../css/route-rescue.css?v=2">
   <link rel="stylesheet" href="../css/topic-explanation.css">
+  <link rel="stylesheet" href="../css/testing-pad.css">
   <script src="../js/topic-explanations.js?v=3" defer></script>
+  <script src="../js/testing-pad.js?v=3" defer></script>
   <script src="../js/route-rescue.js" defer></script>
 </head>
 <body class="pf-page">
+<section class="pf-topic-intro">
+  <p class="pf-eyebrow">COMPUTER NETWORKS · UNIT 3</p>
+  <h1>Dijkstra's Shortest Path</h1>
+  <p>Understand shortest-path routing with the topic explanation and quiz before exploring the Pathfinder simulation.</p>
+  <section class="topic-explanation" data-topic-explanation="dijkstra-shortest-path" hidden></section>
+</section>
+<section class="testing-pad-host" data-testing-pad="dijkstra-shortest-path" hidden></section>
+
 <div class="pf-shell">
 
   <!-- TOP BAR -->
@@ -82,8 +92,6 @@
     <span>SIMULATED NETWORK · NO PACKETS SENT</span>
   </footer>
 
-</div>
-
 <!-- ── OVERLAYS ─────────────────────────────────────────────────────────────── -->
 
 <!-- TITLE SCREEN -->
@@ -92,7 +100,6 @@
     <p class="pf-eyebrow"><span class="pf-dot"></span> NEXUS CYBER SYSTEMS · UNIT 3</p>
     <h1>PATH<span>FINDER</span></h1>
     <p class="pf-tagline">An interactive visualiser for Dijkstra's Shortest Path Algorithm.</p>
-    <section class="topic-explanation" data-topic-explanation="dijkstra-shortest-path" hidden></section>
     <div class="pf-title-art" aria-hidden="true">
       <svg viewBox="0 0 320 160" class="pf-title-svg">
         <defs>
@@ -223,5 +230,6 @@
 <!-- TOAST -->
 <div class="pf-toast" id="pfToast" hidden></div>
 
+</div>
 </body>
 </html>

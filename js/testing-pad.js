@@ -1154,15 +1154,103 @@
     }
   };
 
+  const unit3QuestionBank = {
+    "congestion-control": {
+      title: "Congestion Control",
+      unit: "Unit 3",
+      questions: [
+        { prompt: "What is network congestion?", options: ["Demand for network resources exceeds the available capacity", "A router has no IP address", "Every link is unused", "Packets contain duplicate MAC addresses"], answer: 0, explanation: "Congestion occurs when offered load or traffic demand is greater than the network or a network node can handle." },
+        { prompt: "Which result is a common effect of congestion?", options: ["Automatic encryption of every packet", "A permanent increase in IP address space", "Queue buildup, delay, loss, and retransmission", "Immediate removal of routing tables"], answer: 2, explanation: "Queues grow, delay and loss increase, and lost data may cause retransmission." },
+        { prompt: "What does a Leaky Bucket do?", options: ["Stores all packets forever", "Adds unlimited tokens to a bucket", "Sends queued packets at a roughly fixed output rate", "Changes IP addresses before routing"], answer: 2, explanation: "The Leaky Bucket smooths bursty traffic by forwarding packets from a finite queue at a configured rate." },
+        { prompt: "What happens when a Leaky Bucket queue is full?", options: ["The queue becomes a routing table", "The sender receives a new IP address", "All queued packets become tokens", "New packets are dropped"], answer: 3, explanation: "A finite Leaky Bucket queue discards arriving packets that cannot be admitted." },
+        { prompt: "What allows burst transmission in a Token Bucket?", options: ["Accumulated stored tokens", "A fixed packet queue with no capacity", "The destination MAC address", "A DNS cache entry"], answer: 0, explanation: "A Token Bucket accumulates tokens up to its limit; packets can use stored tokens for short bursts." },
+        { prompt: "A packet needs four tokens to be sent. What does the Token Bucket do before allowing transmission?", options: ["Send it whenever the queue is empty", "Check that at least four tokens are available, then consume four tokens", "Consume one token regardless of packet size", "Increase the packet's IP address by four"], answer: 1, explanation: "A Token Bucket checks for enough tokens to cover the packet's size or cost; if available, it deducts that amount before transmission." },
+        { prompt: "Which statement distinguishes Leaky Bucket from Token Bucket?", options: ["Both always allow unlimited burst traffic", "Leaky Bucket is only used for IP addressing", "Leaky Bucket smooths to a fixed output; Token Bucket can permit short bursts", "Token Bucket cannot store packets"], answer: 2, explanation: "Leaky Bucket emphasizes a constant drain rate, while Token Bucket allows bursts when accumulated tokens are available." },
+        { prompt: "Sudden burst traffic exceeds a Leaky Bucket queue. What is likely?", options: ["Every packet is sent instantly", "The network gains extra physical capacity", "The queue automatically becomes a token bucket", "Some packets wait or are dropped, while output remains regulated"], answer: 3, explanation: "A queue or Leaky Bucket may absorb part of a burst, but overflow leads to packet drops and delayed service." },
+        { prompt: "What is traffic shaping?", options: ["Regulating packet transmission rate or timing", "Changing the contents of every application message", "Resolving MAC addresses with ARP", "Dividing the network into VLANs only"], answer: 0, explanation: "Traffic shaping controls when or at what rate packets enter the network to reduce burstiness." },
+        { prompt: "What is the main purpose of congestion control?", options: ["Eliminate all packet headers", "Guarantee unlimited bandwidth", "Prevent or reduce overload and preserve usable network performance", "Assign a MAC address to every application"], answer: 2, explanation: "Congestion control regulates offered load or network behavior to avoid overload and reduce loss and delay." }
+      ]
+    },
+    "internetworking-routing": {
+      title: "Internetworking and Routing",
+      unit: "Unit 3",
+      questions: [
+        { prompt: "What is internetworking?", options: ["Storing a domain name on a server", "Connecting only computers on one Ethernet segment", "Formatting an application-layer payload", "Connecting multiple networks so devices can communicate across them"], answer: 3, explanation: "Internetworking interconnects networks, such as LANs and WANs, using devices and common network protocols." },
+        { prompt: "What is the primary role of a router?", options: ["Forward packets between networks using logical addressing", "Encode all application data as MAC frames", "Connect only one pair of computers", "Issue ARP replies for every host"], answer: 0, explanation: "Routers make forwarding decisions between networks using addresses and routing information." },
+        { prompt: "What is a gateway in a host's network configuration?", options: ["The host's own Ethernet cable", "The local router used to reach other networks", "The application server's web port", "A DNS record with no network route"], answer: 1, explanation: "The default gateway is the local next-hop router through which a host sends traffic for other networks." },
+        { prompt: "Logical addressing is mainly used to identify what?", options: ["The exact wire used by a frame", "Only VLAN switch ports", "A socket without an IP address", "End devices or networks across an internetwork"], answer: 3, explanation: "Logical addresses such as IP addresses identify hosts or network prefixes beyond a single local link." },
+        { prompt: "Which action occurs during packet forwarding?", options: ["A switch encrypts the packet for storage", "A host converts the destination IP into a domain name", "A router examines the destination and uses a forwarding entry to send the packet", "A DNS server removes the IP header"], answer: 2, explanation: "Packet forwarding uses the destination address and routing or forwarding information to select an outgoing interface and next hop." },
+        { prompt: "What information is generally found in a routing table?", options: ["Only MAC addresses and VLAN names", "Only DNS zone records", "Destination prefixes, next hops or interfaces, and route information", "Application passwords"], answer: 2, explanation: "Routing tables describe how destination prefixes are reached, including next hop and interface data." },
+        { prompt: "How does static routing differ from dynamic routing?", options: ["Static routing uses no route entries", "Dynamic routing has no protocol", "Static routing works only for local MAC delivery", "Static routes are administrator-configured; dynamic routes are learned or updated automatically"], answer: 3, explanation: "Static routes are manually managed, while dynamic routing protocols exchange information and adapt to topology changes." },
+        { prompt: "What is the purpose of a routing protocol?", options: ["Share reachability and path information and adapt routes", "Translate every IP address into an Ethernet header", "Prevent all routers from forwarding packets", "Compress application data"], answer: 0, explanation: "Routing protocols discover, exchange, and maintain route information so routers can forward packets correctly." },
+        { prompt: "A directly connected route is normally available when?", options: ["The destination has not been configured", "The router has an active interface and address in that network", "A DNS reply includes a gateway", "The route has no prefix length"], answer: 1, explanation: "Directly connected prefixes are associated with router interfaces configured for those networks." },
+        { prompt: "Why can a router use a longest-prefix match?", options: ["To select the most specific route covering the destination", "To choose the route with the longest MAC address", "To ignore the destination address", "To forward every destination using the default route"], answer: 0, explanation: "Longest-prefix matching selects the routing entry with the longest matching prefix, making it more specific than a shorter route." }
+      ]
+    },
+    "ipv4-ipv6": {
+      title: "IPv4 and IPv6 Addressing",
+      unit: "Unit 3",
+      questions: [
+        { prompt: "How many bits are in an IPv4 address?", options: ["64 bits", "128 bits", "32 bits", "256 bits"], answer: 2, explanation: "An IPv4 address contains 32 bits, commonly shown in dotted-decimal notation." },
+        { prompt: "How many bits are in an IPv6 address?", options: ["32 bits", "48 bits", "64 bits", "128 bits"], answer: 3, explanation: "IPv6 addresses contain 128 bits, greatly increasing the available address space." },
+        { prompt: "Which notation is used for standard IPv6 addresses?", options: ["Eight hexadecimal hextets separated by colons", "Four decimal octets separated by dots", "Six hexadecimal octets separated by commas", "A MAC address followed by a port"], answer: 0, explanation: "IPv6 text notation uses eight 16-bit hexadecimal fields or compressed forms that follow standard rules." },
+        { prompt: "What does the prefix length in an IP address represent?", options: ["The number of physical routers", "The number of leading bits identifying the network portion", "The application port number", "The MAC address length"], answer: 1, explanation: "A prefix length, such as /24 or /64, specifies how many leading address bits identify the network." },
+        { prompt: "In 192.168.10.45/24, which portion is the network prefix?", options: ["192", "10.45", "192.168.10", "45"], answer: 2, explanation: "A /24 prefix keeps the first 24 bits, corresponding to the first three dotted-decimal octets." },
+        { prompt: "Which is a useful advantage of IPv6 over IPv4?", options: ["Only 32 address bits", "No hexadecimal notation", "Inability to support subnetting", "A much larger address space"], answer: 3, explanation: "IPv6's 128-bit address space is vastly larger than IPv4's 32-bit space." },
+        { prompt: "What is 127.0.0.1 in IPv4?", options: ["A loopback address", "A multicast address", "A public routable address", "A broadcast address for every host"], answer: 0, explanation: "127.0.0.1 is in the IPv4 loopback range and normally identifies the local host." },
+        { prompt: "What is the IPv6 loopback address?", options: ["127.0.0.1", "::1", "0.0.0.0", "FF02::1"], answer: 1, explanation: "::1 is the IPv6 loopback address for the local host." },
+        { prompt: "How can an IPv6 host obtain configuration automatically?", options: ["By replacing the address with a MAC address", "Only by setting an arbitrary 128-bit value", "Stateful DHCPv6 or Stateless Address Autoconfiguration", "By using only a 32-bit IPv4 subnet"], answer: 2, explanation: "IPv6 supports DHCPv6 and SLAAC-style automatic configuration, depending on network settings." },
+        { prompt: "Why was IPv6 introduced alongside continuing IPv4 deployment?", options: ["To remove all network-layer addressing", "To make every address 32 bits", "To eliminate routers", "To provide more addresses and a modernized addressing architecture"], answer: 3, explanation: "IPv6 expanded address capacity and introduced an updated IP architecture as IPv4 address space became constrained." }
+      ]
+    },
+    "dijkstra-shortest-path": {
+      title: "Dijkstra's Shortest Path",
+      unit: "Unit 3",
+      questions: [
+        { prompt: "What is Dijkstra's algorithm used to find?", options: ["Every DNS record", "A minimum-cost path in a graph with non-negative edge weights", "A MAC address for an application", "A TCP congestion window"], answer: 1, explanation: "Dijkstra's algorithm calculates shortest paths from a source node when edge weights are non-negative." },
+        { prompt: "What does a weighted graph associate with an edge?", options: ["A domain name", "A TCP port only", "A numerical cost or weight", "An encryption key"], answer: 2, explanation: "An edge weight represents a cost such as distance, latency, or link metric." },
+        { prompt: "What is a source node?", options: ["The node at every destination", "A node with no outgoing edges", "The graph's largest edge weight", "The node from which path calculations begin"], answer: 3, explanation: "The source is the starting node; its initial shortest distance is zero." },
+        { prompt: "What is a tentative distance?", options: ["The best currently known cost to reach a node", "The final cost of every graph edge", "An IP address assigned to the node", "The number of visited nodes"], answer: 0, explanation: "A tentative distance is the shortest cost found for a node so far and may be reduced by later relaxation." },
+        { prompt: "How does the algorithm initially set node distances?", options: ["Every node starts at zero", "Source is zero and other reachable nodes begin at infinity", "Every node starts at infinity including the source", "Every node gets the first edge weight"], answer: 1, explanation: "The source has distance zero; other nodes start at infinity to indicate that no path is known." },
+        { prompt: "What is relaxation?", options: ["Increasing every edge weight", "Removing all predecessor entries", "Replacing a distance with a shorter value found through a newly processed node", "Marking every node visited"], answer: 2, explanation: "Relaxation tests whether a route through the current node gives a better tentative distance." },
+        { prompt: "Which unvisited node does Dijkstra select next?", options: ["The node with the largest edge label", "The destination node regardless of distance", "The first node inserted in the graph", "The unvisited node with the smallest tentative distance"], answer: 3, explanation: "Dijkstra greedily selects the unvisited node with the minimum current tentative distance." },
+        { prompt: "What does predecessor information allow the algorithm to do?", options: ["Reconstruct the shortest path from destination back to source", "Compute the MAC header size", "Determine whether the graph is directed", "Encrypt the route"], answer: 0, explanation: "Each predecessor points to the node from which the shortest known route arrived, allowing path reconstruction." },
+        { prompt: "Why must Dijkstra use non-negative edge weights?", options: ["Negative weights cannot be stored in routers", "It has to assign IPv4 addresses", "The greedy finalized-distance property can fail if negative edges allow later improvements", "It must always find a spanning tree"], answer: 2, explanation: "Dijkstra finalizes nodes based on the smallest known cost; negative weights can invalidate that greedy property." },
+        { prompt: "How is Dijkstra used in routing?", options: ["It assigns application port numbers", "It computes minimum-cost paths for forwarding decisions", "It translates domain names", "It performs end-to-end flow control"], answer: 1, explanation: "Link-state routing applications use shortest-path computations to build forwarding routes." }
+      ]
+    },
+    "tunneling": {
+      title: "Tunneling",
+      unit: "Unit 3",
+      questions: [
+        { prompt: "What is network tunneling?", options: ["Encapsulating packets inside another protocol packet for delivery across a network", "Replacing every router with a switch", "Removing all network headers", "Connecting only computers on one link"], answer: 0, explanation: "Tunneling carries one protocol or packet as payload inside another protocol." },
+        { prompt: "What is encapsulation in tunneling?", options: ["Deleting the original IP address", "Adding an outer header and forwarding the original packet as payload", "Changing the frame after reception", "Compressing only application text"], answer: 1, explanation: "Encapsulation preserves the inner packet while adding an outer header for routing across the tunnel." },
+        { prompt: "What are tunnel endpoints?", options: ["The first and last application users", "The DNS resolver and MAC table", "The devices or gateways that encapsulate and decapsulate tunnel traffic", "Every switch between two networks"], answer: 2, explanation: "Tunnel endpoints create and remove the outer tunnel packet headers." },
+        { prompt: "How is the inner packet used at the receiving endpoint?", options: ["It is discarded and replaced with a new IP route", "It becomes the outer header", "It is converted into an Ethernet broadcast", "It is extracted and then handled using its original protocol headers"], answer: 3, explanation: "The receiving endpoint decapsulates the outer packet and processes or forwards the original inner packet." },
+        { prompt: "What is the relationship between inner and outer headers?", options: ["The outer header routes the encapsulated packet; the inner header belongs to the original payload", "The inner and outer headers are always identical", "The outer header disappears from the network", "The inner header replaces the outer routing header"], answer: 0, explanation: "An outer header enables transit across the intermediate network, while the inner header is preserved for the original communication." },
+        { prompt: "How do VPNs commonly protect traffic carried through a tunnel?", options: ["Tunneling alone automatically encrypts every packet", "They may combine tunneling with encryption and authentication, depending on the protocol and configuration", "They replace encryption with a longer IP address", "They guarantee zero delay and prevent every attack"], answer: 1, explanation: "VPNs commonly combine tunneling with encryption and authentication, depending on the protocol and configuration. Tunneling alone encapsulates traffic but does not guarantee encryption." },
+        { prompt: "What is one purpose of tunneling incompatible network protocols?", options: ["Remove the need for protocol versions", "Translate application data into DNS names", "Convert every IPv6 address to a MAC address", "Carry a packet through a network that does not natively support it"], answer: 3, explanation: "Tunneling can transport protocol packets across infrastructure that may not directly support the inner protocol." },
+        { prompt: "Why can tunneling add overhead?", options: ["Outer headers and encapsulation add bytes and processing", "It removes bytes from every packet", "It disables routing", "It eliminates checksums from the inner packet"], answer: 0, explanation: "The extra outer header and encapsulation/decapsulation processing increase packet size and latency." },
+        { prompt: "When can tunneling increase latency?", options: ["Only when no packet crosses the tunnel", "When extra encapsulation, encryption, or intermediate processing is added", "When the tunnel endpoints share no connection", "When the inner protocol is IPv4"], answer: 1, explanation: "Encryption and processing at tunnel endpoints, plus transit, can add delay." },
+        { prompt: "What is a limitation of tunneling across a public network?", options: ["Tunneling always removes all network errors", "Security and performance depend on the tunnel protocol and endpoint implementation", "It cannot carry IP packets", "It prevents every routing change"], answer: 1, explanation: "A tunnel's protection, overhead, availability, and throughput depend on its design and implementation." }
+      ]
+    }
+  };
+
+  Object.assign(questionBank, unit3QuestionBank);
+
   const queryTopicKeys = {
     video: {
       "flow-and-error-control": "flow-error-control",
       "mac-sublayer": "mac-sublayer",
       "switching-techniques": "switching-techniques",
-      "hamming-code": "hamming-code"
+      "hamming-code": "hamming-code",
+      "internetworking-routing": "internetworking-routing",
+      "tunneling": "tunneling"
     },
     comic: {
-      "framing-ddl": "framing"
+      "framing-ddl": "framing",
+      "ipv4-ipv6": "ipv4-ipv6"
     }
   };
 
@@ -1203,7 +1291,7 @@
     const headingGroup = document.createElement("div");
     const eyebrow = document.createElement("p");
     eyebrow.className = "testing-pad__eyebrow";
-    eyebrow.textContent = "UNIT 2 · TOPIC TEST";
+    eyebrow.textContent = `${String(topic.unit || "Unit 2").toUpperCase()} · TOPIC TEST`;
 
     const title = document.createElement("h2");
     title.className = "testing-pad__title";

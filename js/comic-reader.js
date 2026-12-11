@@ -108,11 +108,20 @@ document.addEventListener("DOMContentLoaded", function () {
   const comic =
     comics[comicKey] || comics["ipv4-ipv6"];
 
+  const explanationElement =
+    document.getElementById("topic-explanation");
+  const testingPad =
+    document.querySelector("[data-testing-pad]");
+
   if (comic.explanationKey) {
     window.renderNETLABTopicExplanation(
-      document.getElementById("topic-explanation"),
+      explanationElement,
       comic.explanationKey
     );
+  }
+
+  if (comic.unit === "UNIT 3" && testingPad) {
+    explanationElement.after(testingPad);
   }
 
 

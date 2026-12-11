@@ -11,7 +11,11 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 body.pf-page{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;font-size:16px}
-.pf-shell{display:flex;flex-direction:column;height:100vh;max-height:100vh;overflow:hidden}
+.pf-topic-intro{width:min(1120px,calc(100% - 40px));margin:24px auto 0}
+.pf-topic-intro h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.2}
+.pf-topic-intro>p:not(.pf-eyebrow){margin:0 0 20px;color:var(--muted);font-size:16px;line-height:1.7}
+body.pf-page>.testing-pad-host{width:min(1120px,calc(100% - 40px));margin:24px auto 40px}
+.pf-shell{position:relative;display:flex;flex:none;flex-direction:column;height:100vh;max-height:100vh;overflow:hidden}
 .pf-topbar{flex:none;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px;border-bottom:2px solid var(--line);background:#fff;box-shadow:0 1px 8px rgba(37,99,235,.08)}
 .pf-back{color:var(--muted);font:700 12px var(--mono);text-decoration:none;letter-spacing:.06em;transition:color .2s}
 .pf-back:hover{color:var(--accent)}
@@ -63,7 +67,7 @@ body.pf-page{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .pf-mode-ref:hover{color:var(--blue);background:#f0fdff}
 .pf-footer{flex:none;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-top:2px solid var(--line);background:#fff;font:700 11px var(--mono);color:var(--muted);letter-spacing:.04em}
 .pf-footer i{font-style:normal;color:var(--line);padding:0 4px}
-.pf-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.pf-overlay{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
 .pf-overlay[hidden]{display:none!important}
 .pf-overlay-dim{background:rgba(15,30,61,.5);backdrop-filter:blur(6px)}
 .pf-overlay-card{background:#fff;border:2px solid var(--line2);border-radius:12px;padding:clamp(22px,4vw,44px);box-shadow:0 24px 70px rgba(37,99,235,.18);animation:card-in .25s cubic-bezier(.2,.8,.2,1);max-height:calc(100vh - 40px);overflow:auto}
