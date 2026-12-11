@@ -6,10 +6,12 @@
   <meta name="description" content="Interactive simulations of Stop-and-Wait ARQ, Go-Back-N ARQ and Selective Repeat ARQ.">
   <title>ARQ Control Room — Noisy Protocols | NETLAB</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/noisy-protocols.css">
+  <link rel="stylesheet" href="../css/noisy-protocols.css?v=2">
   <link rel="stylesheet" href="../css/topic-explanation.css">
-  <script src="../js/noisy-protocols.js" defer></script>
+  <link rel="stylesheet" href="../css/testing-pad.css">
+  <script src="../js/noisy-protocols.js?v=2" defer></script>
   <script src="../js/topic-explanations.js" defer></script>
+  <script src="../js/testing-pad.js?v=2" defer></script>
 </head>
 <body>
 
@@ -316,21 +318,7 @@
     </div>
   </section>
 
-  <section class="panel np-quiz">
-    <p class="eyebrow">CHECK YOUR UNDERSTANDING</p>
-    <h2>Quick protocol challenge</h2>
-
-    <div id="quizArea"></div>
-
-    <div class="np-quiz-footer">
-      <span id="quizFeedback" aria-live="polite">
-        Choose an answer to check your understanding.
-      </span>
-      <button class="button button-secondary" id="nextQuestion">
-        Next question →
-      </button>
-    </div>
-  </section>
+  <section class="testing-pad-host" data-testing-pad="arq" hidden></section>
 
 </main>
 

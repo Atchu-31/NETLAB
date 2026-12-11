@@ -317,49 +317,10 @@
     }
   ];
 
-  const questions = [
-    {
-      q: "Which protocol sends frames continuously without waiting for ACKs?",
-      options: ["Stop-and-Wait", "Unrestricted Simplex", "Go-Back-N", "Selective Repeat"],
-      answer: 1,
-      explanation: "Unrestricted Simplex does not use flow control or acknowledgements."
-    },
-    {
-      q: "What is the main purpose of Stop-and-Wait?",
-      options: ["Encryption", "Routing", "Flow control", "Error detection"],
-      answer: 2,
-      explanation: "Stop-and-Wait prevents the sender from sending too many frames at once."
-    },
-    {
-      q: "When can the sender transmit the next frame in Stop-and-Wait?",
-      options: ["Immediately", "After receiving ACK", "After a timeout", "Before the receiver gets the frame"],
-      answer: 1,
-      explanation: "The sender waits for acknowledgement before sending the next frame."
-    },
-    {
-      q: "Do noiseless protocols need retransmission?",
-      options: ["Yes, always", "Only for ACKs", "No, errors are assumed not to occur", "Only for large frames"],
-      answer: 2,
-      explanation: "A noiseless channel does not lose or corrupt frames, so retransmission is unnecessary."
-    },
-    {
-      q: "Which statement about Stop-and-Wait is correct?",
-      options: [
-        "It sends unlimited frames simultaneously",
-        "It uses no acknowledgement",
-        "It sends one frame and waits for ACK",
-        "It always retransmits every frame"
-      ],
-      answer: 2,
-      explanation: "The sender sends one frame, waits for its ACK, and then sends the next."
-    }
-  ];
-
   let protocolIndex = 0;
   let stepIndex = 0;
   let timer = null;
   let playing = false;
-  let quizAnswers = {};
 
   const currentProtocol = () => protocols[protocolIndex];
   const currentStep = () => currentProtocol().steps[stepIndex];
@@ -586,89 +547,6 @@
     renderStep();
   }
 
-  function renderQuiz() {
-    const container = $("quizContainer");
-    container.innerHTML = "";
-
-    questions.forEach((question, qIndex) => {
-      const wrapper = document.createElement("div");
-      wrapper.className = "pa-quiz-q";
-
-      const heading = document.createElement("p");
-      heading.className = "pa-quiz-q-text";
-      heading.textContent = `${qIndex + 1}. ${question.q}`;
-
-      const options = document.createElement("div");
-      options.className = "pa-quiz-options";
-
-      question.options.forEach((option, optionIndex) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "pa-quiz-opt";
-        button.innerHTML =
-          `<span class="pa-quiz-opt-marker">${String.fromCharCode(65 + optionIndex)}</span>`;
-
-        const label = document.createElement("span");
-        label.textContent = option;
-        button.appendChild(label);
-
-        button.addEventListener("click", () => {
-          if (quizAnswers[qIndex] !== undefined) return;
-
-          quizAnswers[qIndex] = optionIndex;
-          renderQuiz();
-        });
-
-        if (quizAnswers[qIndex] !== undefined) {
-          button.disabled = true;
-
-          if (optionIndex === question.answer) {
-            button.classList.add("correct");
-          } else if (optionIndex === quizAnswers[qIndex]) {
-            button.classList.add("wrong");
-          }
-        }
-
-        options.appendChild(button);
-      });
-
-      wrapper.append(heading, options);
-
-      if (quizAnswers[qIndex] !== undefined) {
-        const feedback = document.createElement("div");
-        feedback.className = "pa-quiz-feedback";
-
-        const correct = quizAnswers[qIndex] === question.answer;
-        feedback.classList.add(correct ? "fb-correct" : "fb-wrong");
-        feedback.textContent =
-          (correct ? "Correct! " : "Not quite. ") + question.explanation;
-
-        wrapper.appendChild(feedback);
-      }
-
-      container.appendChild(wrapper);
-    });
-
-    const answered = Object.keys(quizAnswers).length;
-    $("quizProgress").textContent =
-      `${answered} / ${questions.length} ANSWERED`;
-
-    const summary = $("quizSummary");
-
-    if (answered === questions.length) {
-      const score = questions.reduce((total, question, index) => {
-        return total +
-          (quizAnswers[index] === question.answer ? 1 : 0);
-      }, 0);
-
-      summary.hidden = false;
-      $("quizScore").textContent =
-        `Your score: ${score} / ${questions.length}`;
-    } else {
-      summary.hidden = true;
-    }
-  }
-
   function clearLog() {
     elements.log.innerHTML =
       '<li class="pa-log-empty">Event log cleared. Continue playback to record events.</li>';
@@ -693,11 +571,6 @@
   elements.restart.addEventListener("click", restart);
   $("btnClearLog").addEventListener("click", clearLog);
 
-  $("btnQuizReset").addEventListener("click", () => {
-    quizAnswers = {};
-    renderQuiz();
-  });
-
   elements.speed.addEventListener("change", () => {
     if (playing) {
       stopPlayback();
@@ -706,6 +579,5 @@
   });
 
   renderProtocol();
-  renderQuiz();
 
 })();

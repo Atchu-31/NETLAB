@@ -9,9 +9,11 @@
   <link rel="stylesheet" href="../css/arp-evidence.css">
   <link rel="stylesheet" href="../css/arp-chapters.css">
   <link rel="stylesheet" href="../css/topic-explanation.css">
+  <link rel="stylesheet" href="../css/testing-pad.css">
   <script src="../js/arp-detective.js" defer></script>
   <script src="../js/arp-chapters.js" defer></script>
   <script src="../js/topic-explanations.js" defer></script>
+  <script src="../js/testing-pad.js?v=2" defer></script>
 </head>
 <body class="arp-page">
   <main class="game-shell" aria-label="ARP Detective game">
@@ -22,7 +24,6 @@
     </header>
 
     <section class="topic-explanation" data-topic-explanation="arp" hidden></section>
-
     <section class="game-stage" aria-label="Game scene">
       <canvas id="gameCanvas" aria-label="Side-scrolling computer office. Use the keyboard to explore."></canvas>
       <div class="hud-top" id="gameHud" hidden>
@@ -130,6 +131,7 @@
       <div class="toast" id="toast" role="status" hidden></div>
     </section>
     <footer class="game-footer"><span id="footerChapterLabel">ARP DETECTIVE <i>·</i> CHAPTER 01</span><span class="footer-keys"><kbd>←</kbd><kbd>→</kbd> MOVE <kbd>SPACE</kbd> JUMP <kbd>E</kbd> INTERACT <kbd>I</kbd> EVIDENCE <kbd>H</kbd> HINT <kbd>ESC</kbd> PAUSE</span><span>SIMULATED NETWORK · NO PACKETS SENT</span></footer>
+    <section class="testing-pad-host" data-testing-pad="arp" hidden></section>
   </main>
 </body>
 </html>
