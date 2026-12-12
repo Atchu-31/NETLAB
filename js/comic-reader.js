@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
   }
 
-  if (comic.unit === "UNIT 3" && testingPad) {
+  if ((comic.unit === "UNIT 3" || comic.unit === "UNIT 4") && testingPad) {
     explanationElement.after(testingPad);
   }
 

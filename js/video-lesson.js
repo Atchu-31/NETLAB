@@ -141,7 +141,7 @@ if (!lesson) {
     );
   }
 
-  if (lesson.unit === "Unit 3" && testingPad) {
+  if ((lesson.unit === "Unit 3" || lesson.unit === "Unit 4") && testingPad) {
     explanationElement.after(testingPad);
   }
 
