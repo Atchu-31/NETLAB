@@ -6,24 +6,22 @@
   <meta name="description" content="Interactive simulations of Stop-and-Wait ARQ, Go-Back-N ARQ and Selective Repeat ARQ.">
   <title>ARQ Control Room — Noisy Protocols | NETLAB</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/noisy-protocols.css">
-  <script src="../js/noisy-protocols.js" defer></script>
+  <link rel="stylesheet" href="../css/noisy-protocols.css?v=2">
+  <link rel="stylesheet" href="../css/topic-explanation.css">
+  <link rel="stylesheet" href="../css/testing-pad.css">
+  <link rel="stylesheet" href="../css/topic-layout.css">
+  <script src="../js/noisy-protocols.js?v=2" defer></script>
+  <script src="../js/topic-explanations.js" defer></script>
+  <script src="../js/testing-pad.js?v=2" defer></script>
 </head>
 <body>
 
-<header class="site-header">
-  <a class="brand" href="../index.html" aria-label="NETLAB home">
-    <span class="brand-mark">N</span>
-    <span>NET<span class="brand-accent">LAB</span>
-      <small>COMPUTER NETWORKS INTERACTIVE LAB</small>
-    </span>
-  </a>
-
-  <nav class="top-nav" aria-label="Main navigation">
-    <a href="../index.html">Home</a>
-    <a class="active" href="unit-2.html">Unit 2</a>
-    <a href="unit-3.html">Unit 3</a>
+<header class="topic-common-header">
+  <a class="topic-common-brand" href="../index.html" aria-label="NETLAB home"><span class="topic-common-brand-mark">N</span><span>NET<span>LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span></a>
+  <nav class="topic-common-nav" aria-label="Main navigation">
+    <a href="../index.html">Home</a><a href="../index.html#about">About</a><a href="unit-2.html" aria-current="page">Unit 2</a><a href="unit-3.html">Unit 3</a><a href="unit-4.html">Unit 4</a><a href="unit-5.html">Unit 5</a>
   </nav>
+  <a class="topic-unit-back" href="unit-2.html">← Back to Unit 2</a>
 </header>
 
 <main class="lab-main">
@@ -40,6 +38,8 @@
     </div>
     <span class="lab-tag">NOISY PROTOCOLS</span>
   </section>
+
+  <section class="topic-explanation" data-topic-explanation="arq" hidden></section>
 
   <section class="np-intro panel">
     <p class="eyebrow">THE CHALLENGE</p>
@@ -65,6 +65,8 @@
       </div>
     </div>
   </section>
+
+  <section class="testing-pad-host" data-testing-pad="arq" hidden></section>
 
   <section class="np-selector">
     <div class="section-heading">
@@ -309,22 +311,6 @@
           </tr>
         </tbody>
       </table>
-    </div>
-  </section>
-
-  <section class="panel np-quiz">
-    <p class="eyebrow">CHECK YOUR UNDERSTANDING</p>
-    <h2>Quick protocol challenge</h2>
-
-    <div id="quizArea"></div>
-
-    <div class="np-quiz-footer">
-      <span id="quizFeedback" aria-live="polite">
-        Choose an answer to check your understanding.
-      </span>
-      <button class="button button-secondary" id="nextQuestion">
-        Next question →
-      </button>
     </div>
   </section>
 

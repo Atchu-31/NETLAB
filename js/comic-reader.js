@@ -35,6 +35,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const backToUnit =
     document.getElementById("back-to-unit");
 
+  const topBackToUnit =
+    document.getElementById("top-back-to-unit");
+
   const footerUnit =
     document.getElementById("site-footer-unit");
 
@@ -54,6 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
       description:
         "Learn IPv4 and IPv6 addressing through an illustrated comic lesson.",
       unit: "UNIT 3",
+      explanationKey: "ipv4-ipv6",
       pdf: "../assets/comics/unit-3/IPv4-and-IPv6-address.pdf",
       unitPage: "unit-3.html"
     },
@@ -64,6 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
       description:
         "Learn how data is divided into frames through an illustrated Data Link Layer comic.",
       unit: "UNIT 2",
+      explanationKey: "framing",
       pdf: "../assets/comics/unit-2/framing-in-ddl.pdf",
       unitPage: "unit-2.html"
     },
@@ -74,6 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
       description:
         "Explore RSA public-key cryptography through an illustrated comic lesson.",
       unit: "UNIT 5",
+      explanationKey: "rsa",
       pdf: "../assets/comics/unit-5/rsa.pdf",
       unitPage: "unit-5.html"
     },
@@ -84,6 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
       description:
         "Learn about UDP and datagram delivery through an illustrated comic lesson.",
       unit: "UNIT 4",
+      explanationKey: "udp",
       pdf: "../assets/comics/unit-5/udp.pdf",
       unitPage: "unit-4.html"
     }
@@ -103,6 +110,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const comic =
     comics[comicKey] || comics["ipv4-ipv6"];
+
+  const explanationElement =
+    document.getElementById("topic-explanation");
+
+  if (comic.explanationKey) {
+    window.renderNETLABTopicExplanation(
+      explanationElement,
+      comic.explanationKey
+    );
+  }
 
 
   console.log("Comic selected:", comicKey);
@@ -149,6 +166,17 @@ document.addEventListener("DOMContentLoaded", function () {
       `← Back to ${comic.unit}`;
   }
 
+  if (topBackToUnit) {
+    topBackToUnit.href = comic.unitPage;
+    topBackToUnit.textContent = `← Back to ${comic.unit}`;
+  }
+
+  const activeUnitLink =
+    document.querySelector(`.topic-common-nav a[href="${comic.unitPage}"]`);
+  if (activeUnitLink) {
+    activeUnitLink.setAttribute("aria-current", "page");
+  }
+
   if (footerUnit) {
     footerUnit.textContent =
       `${comic.unit} · ${comic.title}`;
@@ -159,7 +187,7 @@ document.addEventListener("DOMContentLoaded", function () {
       comic.unitPage;
 
     footerUnitLink.textContent =
-      `Explore ${comic.unit} →`;
+      `← Back to ${comic.unit}`;
   }
 
 

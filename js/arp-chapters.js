@@ -129,6 +129,19 @@
     });
   });
 
+  document.querySelectorAll('[data-arp-portal-mode]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const shell = document.getElementById('arp-game-shell');
+      shell.hidden = false;
+      window.dispatchEvent(new Event('resize'));
+      shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('newGameButton').click();
+      if (button.dataset.arpPortalMode === 'learner') {
+        document.querySelector('[data-select-chapter="1"]').click();
+      }
+    });
+  });
+
   document.getElementById('extraDialogClose').addEventListener('click', () => closeDialog());
   document.getElementById('pauseButton').addEventListener('click', () => {
     if (game?.active && game.mode === 'playing') pauseGame();

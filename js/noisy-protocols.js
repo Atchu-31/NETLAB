@@ -263,49 +263,11 @@
   };
 
 
-  /* QUIZ QUESTIONS */
-
-  const questions = [
-    {
-      q: "Which ARQ protocol allows only one unacknowledged frame at a time?",
-      a: ["Go-Back-N", "Stop-and-Wait", "Selective Repeat", "All three"],
-      c: 1,
-      e: "Stop-and-Wait has a sender window size of one."
-    },
-    {
-      q: "In Go-Back-N, what happens to a correctly received frame that arrives after a missing frame?",
-      a: ["It is buffered", "It is delivered out of order", "It is discarded", "It is retransmitted by receiver"],
-      c: 2,
-      e: "The receiver discards out-of-order frames and repeats its cumulative ACK."
-    },
-    {
-      q: "Which protocol buffers correctly received out-of-order frames?",
-      a: ["Stop-and-Wait", "Go-Back-N", "Selective Repeat", "None"],
-      c: 2,
-      e: "Selective Repeat buffers later frames until the missing frame arrives."
-    },
-    {
-      q: "What does a timeout indicate to the sender?",
-      a: ["The receiver is powered off", "An expected ACK did not arrive in time", "The frame was definitely corrupted", "The window is full"],
-      c: 1,
-      e: "A timeout means the sender did not receive the expected ACK before the timer expired."
-    },
-    {
-      q: "Which protocol generally causes the fewest unnecessary retransmissions after one frame is lost?",
-      a: ["Go-Back-N", "Selective Repeat", "Stop-and-Wait always", "None"],
-      c: 1,
-      e: "Selective Repeat retransmits only the missing or damaged frame."
-    }
-  ];
-
-
   /* SIMULATION STATE */
 
   let protocol = "stop";
   let index = 0;
   let timer = null;
-  let quizIndex = 0;
-  let quizLocked = false;
 
 
   const el = {
@@ -581,77 +543,8 @@
   });
 
 
-  /* QUIZ */
-
-  function renderQuestion() {
-    const q = questions[quizIndex];
-
-    quizLocked = false;
-
-    $("quizArea").innerHTML = `
-      <p class="np-question">${quizIndex + 1}. ${q.q}</p>
-
-      <div class="np-options">
-        ${q.a.map((answer, i) => `
-          <button class="np-option" data-answer="${i}">
-            ${String.fromCharCode(65 + i)}. ${answer}
-          </button>
-        `).join("")}
-      </div>
-    `;
-
-    $("quizFeedback").textContent =
-      "Choose an answer to check your understanding.";
-
-    document.querySelectorAll(".np-option").forEach(button => {
-
-      button.addEventListener("click", () => {
-
-        if (quizLocked) return;
-
-        quizLocked = true;
-
-        const chosen = Number(button.dataset.answer);
-
-        document.querySelectorAll(".np-option").forEach((option, i) => {
-
-          option.disabled = true;
-
-          if (i === q.c) {
-            option.classList.add("correct");
-          }
-
-        });
-
-        if (chosen !== q.c) {
-          button.classList.add("wrong");
-        }
-
-        $("quizFeedback").textContent =
-          (chosen === q.c ? "Correct! " : "Not quite. ") + q.e;
-
-      });
-
-    });
-
-    $("nextQuestion").disabled =
-      quizIndex === questions.length - 1;
-  }
-
-
-  $("nextQuestion").addEventListener("click", () => {
-
-    if (quizIndex < questions.length - 1) {
-      quizIndex++;
-      renderQuestion();
-    }
-
-  });
-
-
   /* INITIALISE */
 
   render();
-  renderQuestion();
 
 })();

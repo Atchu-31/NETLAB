@@ -5,6 +5,7 @@ const videoLessons = {
     unitPage: "unit-2.html",
     description:
       "Understand how flow control regulates the rate of data transmission and how error control detects and handles transmission errors.",
+    explanationKey: "flow-error-control",
     video: "../assets/videos/unit-2/flow-and-error-control.mp4"
   },
 
@@ -14,6 +15,7 @@ const videoLessons = {
     unitPage: "unit-2.html",
     description:
       "Learn about the Medium Access Control sublayer and how devices share access to a communication medium.",
+    explanationKey: "mac-sublayer",
     video: "../assets/videos/unit-2/mac-sublayer.mp4"
   },
 
@@ -23,6 +25,7 @@ const videoLessons = {
     unitPage: "unit-2.html",
     description:
       "Explore switching techniques used in computer networks to transfer data between devices.",
+    explanationKey: "switching-techniques",
     video: "../assets/videos/unit-2/switching-techniques.mp4"
   },
 
@@ -32,6 +35,7 @@ const videoLessons = {
     unitPage: "unit-2.html",
     description:
       "Learn how Hamming Code uses parity bits to detect and correct single-bit errors during data transmission.",
+    explanationKey: "hamming-code",
     video: "../assets/videos/unit-2/hamming-code.mp4"
   },
 
@@ -41,6 +45,7 @@ const videoLessons = {
     unitPage: "unit-3.html",
     description:
       "Understand tunneling and how encapsulation allows packets to travel through another network.",
+    explanationKey: "tunneling",
     video: "../assets/videos/unit-3/tunneling.mp4"
   },
 
@@ -50,6 +55,7 @@ const videoLessons = {
     unitPage: "unit-3.html",
     description:
       "Learn how different networks are interconnected and how routing determines the path taken by packets.",
+    explanationKey: "internetworking-routing",
     video: "../assets/videos/unit-3/internetworking-and-routing.mp4"
   },
 
@@ -59,6 +65,7 @@ const videoLessons = {
     unitPage: "unit-4.html",
     description:
       "Understand how socket programming provides communication between applications using network connections.",
+    explanationKey: "berkeley-sockets",
     video: "../assets/videos/unit-4/berkeley-socket.mp4"
   },
 
@@ -68,6 +75,7 @@ const videoLessons = {
     unitPage: "unit-5.html",
     description:
       "Understand how the Domain Name System translates human-readable domain names into IP addresses.",
+    explanationKey: "dns",
     video: "../assets/videos/unit-5/dns.mp4"
   },
 
@@ -77,6 +85,7 @@ const videoLessons = {
     unitPage: "unit-5.html",
     description:
       "Learn how email services and network protocols support sending and receiving messages.",
+    explanationKey: "email",
     video: "../assets/videos/unit-5/email.mp4"
   }
 };
@@ -122,6 +131,16 @@ if (!lesson) {
 
 } else {
 
+  const explanationElement = document.getElementById("topic-explanation");
+  const topBackLink = document.getElementById("top-back-to-unit");
+
+  if (lesson.explanationKey) {
+    window.renderNETLABTopicExplanation(
+      explanationElement,
+      lesson.explanationKey
+    );
+  }
+
   document.title = `${lesson.title} | NETLAB`;
 
   document.getElementById("video-title").textContent =
@@ -152,8 +171,16 @@ if (!lesson) {
   backLink.href = lesson.unitPage;
   backLink.textContent = `← Back to ${lesson.unit}`;
 
+  if (topBackLink) {
+    topBackLink.href = lesson.unitPage;
+    topBackLink.textContent = `← Back to ${lesson.unit}`;
+  }
+
   footerUnitLink.href = lesson.unitPage;
-  footerUnitLink.textContent = `Explore ${lesson.unit} →`;
+  footerUnitLink.textContent = `← Back to ${lesson.unit}`;
+
+  const activeUnitLink = document.querySelector(`.topic-common-nav a[href="${lesson.unitPage}"]`);
+  if (activeUnitLink) activeUnitLink.setAttribute("aria-current", "page");
 
 
   videoSource.src = lesson.video;

@@ -6,20 +6,21 @@
   <meta name="description" content="Explore noiseless Data Link Layer protocols step by step in NETLAB Protocol Atlas.">
   <title>Protocol Atlas — Noiseless Protocols | NETLAB</title>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/protocol-atlas.css">
-  <script src="../js/protocol-atlas.js" defer></script>
+  <link rel="stylesheet" href="../css/protocol-atlas.css?v=2">
+  <link rel="stylesheet" href="../css/topic-explanation.css">
+  <link rel="stylesheet" href="../css/testing-pad.css">
+  <link rel="stylesheet" href="../css/topic-layout.css">
+  <script src="../js/protocol-atlas.js?v=2" defer></script>
+  <script src="../js/topic-explanations.js" defer></script>
+  <script src="../js/testing-pad.js?v=2" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="../index.html" aria-label="NETLAB home">
-      <span class="brand-mark">N</span>
-      <span>NET<span class="brand-accent">LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span>
-    </a>
-    <nav class="top-nav" aria-label="Main navigation">
-      <a href="../index.html">Home</a>
-      <a class="active" href="unit-2.html">Unit 2</a>
-      <a href="unit-3.html">Unit 3</a>
+  <header class="topic-common-header">
+    <a class="topic-common-brand" href="../index.html" aria-label="NETLAB home"><span class="topic-common-brand-mark">N</span><span>NET<span>LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span></a>
+    <nav class="topic-common-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../index.html#about">About</a><a href="unit-2.html" aria-current="page">Unit 2</a><a href="unit-3.html">Unit 3</a><a href="unit-4.html">Unit 4</a><a href="unit-5.html">Unit 5</a>
     </nav>
+    <a class="topic-unit-back" href="unit-2.html">← Back to Unit 2</a>
   </header>
 
   <main class="lab-main">
@@ -35,6 +36,8 @@
       </div>
       <span class="lab-tag">NOISELESS PROTOCOLS</span>
     </section>
+
+    <section class="topic-explanation" data-topic-explanation="protocol-atlas" hidden></section>
 
     <!-- ── Protocol intro ── -->
     <section class="pa-intro panel">
@@ -63,6 +66,8 @@
         </div>
       </div>
     </section>
+
+    <section class="testing-pad-host pa-quiz-section" data-testing-pad="protocol-atlas" hidden></section>
 
     <!-- ── Protocol selector ── -->
     <section class="pa-selector-section">
@@ -261,22 +266,6 @@
             </tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <!-- ── Knowledge check ── -->
-    <section class="panel pa-quiz-section" id="quizSection">
-      <div class="panel-heading">
-        <h2>Knowledge Check</h2>
-        <span class="step-label" id="quizProgress">0 / 5 ANSWERED</span>
-      </div>
-      <p class="field-help" style="margin-bottom:20px">Test your understanding of noiseless protocols. Select an answer and see instant feedback.</p>
-      <div class="pa-quiz" id="quizContainer">
-        <!-- filled by JS -->
-      </div>
-      <div class="pa-quiz-summary" id="quizSummary" hidden>
-        <div class="pa-quiz-score" id="quizScore"></div>
-        <button class="button button-quiet" id="btnQuizReset">Try Again</button>
       </div>
     </section>
 
