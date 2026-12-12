@@ -1125,6 +1125,15 @@ $('btnStartLearn').addEventListener('click', () => {
 $('btnStartChallenge').addEventListener('click', () => {
   switchToChallenge();
 });
+document.querySelectorAll('[data-pf-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    const shell = document.querySelector('.pf-shell');
+    shell.hidden = false;
+    window.dispatchEvent(new Event('resize'));
+    shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $(button.dataset.pfMode === 'learn' ? 'btnStartLearn' : 'btnStartChallenge').click();
+  });
+});
 $('btnStageBegin').addEventListener('click', () => {
   beginStage(S.stage);
 });

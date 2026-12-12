@@ -8,14 +8,18 @@
     <link rel="stylesheet" href="../css/switching.css">
     <link rel="stylesheet" href="../css/topic-explanation.css">
     <link rel="stylesheet" href="../css/testing-pad.css">
+    <link rel="stylesheet" href="../css/topic-layout.css">
     <script src="../js/switching.js" defer></script>
     <script src="../js/topic-explanations.js" defer></script>
     <script src="../js/testing-pad.js?v=2" defer></script>
 </head>
 <body>
-<header class="sw-header">
-    <a class="sw-brand" href="../index.html">NETLAB</a>
-    <a class="sw-home" href="unit-2.html">← Back to Unit 2</a>
+<header class="topic-common-header">
+    <a class="topic-common-brand" href="../index.html" aria-label="NETLAB home"><span class="topic-common-brand-mark">N</span><span>NET<span>LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span></a>
+    <nav class="topic-common-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a><a href="../index.html#about">About</a><a href="unit-2.html" aria-current="page">Unit 2</a><a href="unit-3.html">Unit 3</a><a href="unit-4.html">Unit 4</a><a href="unit-5.html">Unit 5</a>
+    </nav>
+    <a class="topic-unit-back" href="unit-2.html">← Back to Unit 2</a>
 </header>
 
 <main class="sw-container">
@@ -29,6 +33,7 @@
     </section>
 
     <section class="topic-explanation" data-topic-explanation="smart-switch" hidden></section>
+    <section class="testing-pad-host" data-testing-pad="smart-switch" hidden></section>
     <section class="sw-card">
         <div class="sw-card-heading">
             <h2>1. Network Topology</h2>
@@ -221,9 +226,8 @@
     </div>
 
     <p class="sw-disclaimer">This is a conceptual browser simulation. It does not transmit real Ethernet frames.</p>
-    <section class="testing-pad-host" data-testing-pad="smart-switch" hidden></section>
 </main>
 
-<footer class="sw-footer">NETLAB · Computer Networks Interactive Lab</footer>
+<footer class="sw-footer">NETLAB · Computer Networks Interactive Lab · <a href="unit-2.html">Back to Unit 2</a></footer>
 </body>
 </html>

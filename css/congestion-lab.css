@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 body.lab{background:#f0f4ff;color:#0f1e3d;min-height:100vh;margin:0;font-family:'Manrope',Arial,sans-serif;font-size:17px}
-.lab header{max-width:1120px;margin:auto;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #c8d4f0;background:#fff}
+.lab header:not(.topic-common-header){max-width:1120px;margin:auto;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #c8d4f0;background:#fff}
 .lab a{color:#2563eb;text-decoration:none;font-weight:600}
 .logo{font-weight:900;letter-spacing:1px;font-size:20px;color:#0f1e3d}
 .logo span{color:#4a5a7a;font-size:14px}

@@ -10,23 +10,17 @@
   <link rel="stylesheet" href="../css/video-lesson.css">
   <link rel="stylesheet" href="../css/topic-explanation.css">
   <link rel="stylesheet" href="../css/testing-pad.css">
+  <link rel="stylesheet" href="../css/topic-layout.css">
   <script src="../js/main.js" defer></script>
   <script src="../js/topic-explanations.js?v=5" defer></script>
   <script src="../js/testing-pad.js?v=4" defer></script>
   <script src="../js/video-lesson.js?v=7" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="../index.html" aria-label="NETLAB home">
-      <span class="brand-mark">N</span>
-      <span>NET<span class="brand-accent">LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span>
-    </a>
-    <nav class="top-nav" aria-label="Main navigation">
-      <a href="../index.html">Home</a>
-      <a href="unit-2.html">Unit 2</a>
-      <a href="unit-3.html">Unit 3</a>
-      <a href="unit-4.html">Unit 4</a>
-      <a href="unit-5.html">Unit 5</a>
+  <header class="topic-common-header">
+    <a class="topic-common-brand" href="../index.html" aria-label="NETLAB home"><span class="topic-common-brand-mark">N</span><span>NET<span>LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span></a>
+    <nav class="topic-common-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../index.html#about">About</a><a href="unit-2.html">Unit 2</a><a href="unit-3.html">Unit 3</a><a href="unit-4.html">Unit 4</a><a href="unit-5.html">Unit 5</a>
     </nav>
   </header>
 
@@ -77,10 +71,6 @@
           <h2 id="video-info-title">Video Lesson</h2>
           <p id="video-info-description">Watch the lesson to understand this topic.</p>
         </div>
-
-        <a id="back-to-unit" class="video-back-link" href="unit-2.html">
-          ← Back to Unit
-        </a>
       </div>
     </section>
     <section class="testing-pad-host" data-testing-pad hidden></section>
@@ -89,7 +79,6 @@
   <footer class="site-footer">
     <a class="footer-brand" href="../index.html">NETLAB</a>
     <span>Computer Networks · Video Lessons</span>
-    <span><a id="video-unit-link" href="unit-2.html">Explore Unit 2 →</a></span>
     <div class="footer-community">
       <div class="footer-team" aria-label="Team Members">
         <strong>Team Members</strong>
@@ -98,6 +87,8 @@
       </div>
       <a class="footer-repository" href="https://github.com/Atchu-31/NETLAB" target="_blank" rel="noopener noreferrer">NETLAB GitHub Repository ↗</a>
     </div>
+    <span id="back-to-unit" hidden></span>
+    <span><a id="video-unit-link" href="unit-2.html">← Back to Unit</a></span>
   </footer>
 </body>
 </html>

@@ -8,20 +8,46 @@
   <link rel="stylesheet" href="../css/route-rescue.css?v=2">
   <link rel="stylesheet" href="../css/topic-explanation.css">
   <link rel="stylesheet" href="../css/testing-pad.css">
+  <link rel="stylesheet" href="../css/topic-layout.css">
   <script src="../js/topic-explanations.js?v=3" defer></script>
   <script src="../js/testing-pad.js?v=3" defer></script>
   <script src="../js/route-rescue.js" defer></script>
 </head>
 <body class="pf-page">
-<section class="pf-topic-intro">
-  <p class="pf-eyebrow">COMPUTER NETWORKS · UNIT 3</p>
-  <h1>Dijkstra's Shortest Path</h1>
-  <p>Understand shortest-path routing with the topic explanation and quiz before exploring the Pathfinder simulation.</p>
-  <section class="topic-explanation" data-topic-explanation="dijkstra-shortest-path" hidden></section>
-</section>
-<section class="testing-pad-host" data-testing-pad="dijkstra-shortest-path" hidden></section>
+<header class="topic-common-header">
+  <a class="topic-common-brand" href="../index.html" aria-label="NETLAB home"><span class="topic-common-brand-mark">N</span><span>NET<span>LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span></a>
+  <nav class="topic-common-nav" aria-label="Main navigation">
+    <a href="../index.html">Home</a><a href="../index.html#about">About</a><a href="unit-2.html">Unit 2</a><a href="unit-3.html" aria-current="page">Unit 3</a><a href="unit-4.html">Unit 4</a><a href="unit-5.html">Unit 5</a>
+  </nav>
+  <a class="topic-unit-back" href="unit-3.html">← Back to Unit 3</a>
+</header>
 
-<div class="pf-shell">
+<section class="pf-topic-intro topic-portal-main" aria-labelledby="dijkstra-topic-title">
+  <div class="topic-portal-intro">
+    <p class="pf-eyebrow">COMPUTER NETWORKS · UNIT 3</p>
+    <h1 id="dijkstra-topic-title">Dijkstra's Shortest Path</h1>
+    <p>Routing can be represented as a weighted graph: routers are nodes and link costs are edges. Dijkstra's algorithm repeatedly selects the nearest unvisited node, relaxes its links, and builds the minimum-cost route when edge weights are non-negative.</p>
+  </div>
+  <section class="topic-explanation" data-topic-explanation="dijkstra-shortest-path" hidden></section>
+  <section class="topic-mode-selection" aria-labelledby="dijkstra-mode-title">
+    <h2 id="dijkstra-mode-title">Choose a learning mode</h2>
+    <div class="topic-mode-options">
+      <article class="topic-mode-card">
+        <h3>Learner Mode</h3>
+        <p>Follow the existing Pathfinder stages to inspect the graph, update tentative distances, and reconstruct the shortest path.</p>
+        <button type="button" data-pf-mode="learn">Open Learner Mode</button>
+      </article>
+      <article class="topic-mode-card">
+        <h3>Challenge Mode</h3>
+        <p>Use the existing challenge graph to select a route, compare its cost with the optimum, and retry with a new graph.</p>
+        <button type="button" data-pf-mode="challenge">Open Challenge Mode</button>
+      </article>
+    </div>
+  </section>
+  <section class="testing-pad-host" data-testing-pad="dijkstra-shortest-path" hidden></section>
+</section>
+
+<div class="pf-shell" hidden>
 
   <!-- TOP BAR -->
   <header class="pf-topbar">
@@ -231,5 +257,10 @@
 <div class="pf-toast" id="pfToast" hidden></div>
 
 </div>
+<footer class="topic-common-footer">
+  <a href="unit-3.html">← Back to Unit 3</a>
+  <span>NETLAB · Dijkstra's Shortest Path</span>
+  <a href="../index.html">NETLAB Home</a>
+</footer>
 </body>
 </html>

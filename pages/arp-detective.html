@@ -10,20 +10,53 @@
   <link rel="stylesheet" href="../css/arp-chapters.css">
   <link rel="stylesheet" href="../css/topic-explanation.css">
   <link rel="stylesheet" href="../css/testing-pad.css">
+  <link rel="stylesheet" href="../css/topic-layout.css">
   <script src="../js/arp-detective.js" defer></script>
   <script src="../js/arp-chapters.js" defer></script>
   <script src="../js/topic-explanations.js" defer></script>
   <script src="../js/testing-pad.js?v=2" defer></script>
 </head>
 <body class="arp-page">
-  <main class="game-shell" aria-label="ARP Detective game">
+  <header class="topic-common-header">
+    <a class="topic-common-brand" href="../index.html" aria-label="NETLAB home"><span class="topic-common-brand-mark">N</span><span>NET<span>LAB</span><small>COMPUTER NETWORKS INTERACTIVE LAB</small></span></a>
+    <nav class="topic-common-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../index.html#about">About</a><a href="unit-2.html" aria-current="page">Unit 2</a><a href="unit-3.html">Unit 3</a><a href="unit-4.html">Unit 4</a><a href="unit-5.html">Unit 5</a>
+    </nav>
+    <a class="topic-unit-back" href="unit-2.html">← Back to Unit 2</a>
+  </header>
+
+  <section class="topic-portal-main" id="arp-topic-portal" aria-labelledby="arp-topic-title">
+    <div class="topic-portal-intro">
+      <p class="eyebrow">COMPUTER NETWORKS · UNIT 2</p>
+      <h1 id="arp-topic-title">ARP Detective: The Missing Address</h1>
+      <p>Investigate how a device uses Address Resolution Protocol to find the local MAC address for a known IPv4 destination, then use that mapping to build an Ethernet frame.</p>
+    </div>
+    <section class="topic-explanation" data-topic-explanation="arp" hidden></section>
+    <section class="topic-mode-selection" aria-labelledby="arp-mode-title">
+      <h2 id="arp-mode-title">Choose how to explore ARP</h2>
+      <div class="topic-mode-options">
+        <article class="topic-mode-card">
+          <h3>Learner Mode</h3>
+          <p>Start the guided “Missing Address” case. The existing chapter introduction and investigation controls remain unchanged.</p>
+          <button type="button" data-arp-portal-mode="learner">Open Learner Mode</button>
+        </article>
+        <article class="topic-mode-card">
+          <h3>Choose an Investigation</h3>
+          <p>Select an existing ARP investigation from the chapter list. Later cases remain locked until their prerequisite chapters are completed.</p>
+          <button type="button" data-arp-portal-mode="challenge">Open Investigation Selector</button>
+        </article>
+      </div>
+    </section>
+    <section class="testing-pad-host" data-testing-pad="arp" hidden></section>
+  </section>
+
+  <main class="game-shell" id="arp-game-shell" aria-label="ARP Detective game" hidden>
     <header class="game-topbar">
       <a class="back-link" href="unit-2.html" aria-label="Back to Unit 2">← <span>UNIT 2</span></a>
       <div class="game-brand"><span class="brand-symbol">N</span><span>NEXUS <b>CYBER SYSTEMS</b></span></div>
       <div class="chapter-label" id="chapterHeading"><span class="live-dot"></span> CHAPTER 01 <i></i> THE MISSING ADDRESS</div>
     </header>
 
-    <section class="topic-explanation" data-topic-explanation="arp" hidden></section>
     <section class="game-stage" aria-label="Game scene">
       <canvas id="gameCanvas" aria-label="Side-scrolling computer office. Use the keyboard to explore."></canvas>
       <div class="hud-top" id="gameHud" hidden>
@@ -131,7 +164,11 @@
       <div class="toast" id="toast" role="status" hidden></div>
     </section>
     <footer class="game-footer"><span id="footerChapterLabel">ARP DETECTIVE <i>·</i> CHAPTER 01</span><span class="footer-keys"><kbd>←</kbd><kbd>→</kbd> MOVE <kbd>SPACE</kbd> JUMP <kbd>E</kbd> INTERACT <kbd>I</kbd> EVIDENCE <kbd>H</kbd> HINT <kbd>ESC</kbd> PAUSE</span><span>SIMULATED NETWORK · NO PACKETS SENT</span></footer>
-    <section class="testing-pad-host" data-testing-pad="arp" hidden></section>
   </main>
+  <footer class="topic-common-footer">
+    <a href="unit-2.html">← Back to Unit 2</a>
+    <span>NETLAB · ARP Detective</span>
+    <a href="../index.html">NETLAB Home</a>
+  </footer>
 </body>
 </html>

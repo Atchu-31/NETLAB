@@ -132,17 +132,13 @@ if (!lesson) {
 } else {
 
   const explanationElement = document.getElementById("topic-explanation");
-  const testingPad = document.querySelector("[data-testing-pad]");
+  const topBackLink = document.getElementById("top-back-to-unit");
 
   if (lesson.explanationKey) {
     window.renderNETLABTopicExplanation(
       explanationElement,
       lesson.explanationKey
     );
-  }
-
-  if ((lesson.unit === "Unit 3" || lesson.unit === "Unit 4") && testingPad) {
-    explanationElement.after(testingPad);
   }
 
   document.title = `${lesson.title} | NETLAB`;
@@ -175,8 +171,16 @@ if (!lesson) {
   backLink.href = lesson.unitPage;
   backLink.textContent = `← Back to ${lesson.unit}`;
 
+  if (topBackLink) {
+    topBackLink.href = lesson.unitPage;
+    topBackLink.textContent = `← Back to ${lesson.unit}`;
+  }
+
   footerUnitLink.href = lesson.unitPage;
-  footerUnitLink.textContent = `Explore ${lesson.unit} →`;
+  footerUnitLink.textContent = `← Back to ${lesson.unit}`;
+
+  const activeUnitLink = document.querySelector(`.topic-common-nav a[href="${lesson.unitPage}"]`);
+  if (activeUnitLink) activeUnitLink.setAttribute("aria-current", "page");
 
 
   videoSource.src = lesson.video;

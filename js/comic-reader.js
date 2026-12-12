@@ -35,6 +35,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const backToUnit =
     document.getElementById("back-to-unit");
 
+  const topBackToUnit =
+    document.getElementById("top-back-to-unit");
+
   const footerUnit =
     document.getElementById("site-footer-unit");
 
@@ -110,18 +113,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const explanationElement =
     document.getElementById("topic-explanation");
-  const testingPad =
-    document.querySelector("[data-testing-pad]");
 
   if (comic.explanationKey) {
     window.renderNETLABTopicExplanation(
       explanationElement,
       comic.explanationKey
     );
-  }
-
-  if ((comic.unit === "UNIT 3" || comic.unit === "UNIT 4") && testingPad) {
-    explanationElement.after(testingPad);
   }
 
 
@@ -169,6 +166,17 @@ document.addEventListener("DOMContentLoaded", function () {
       `← Back to ${comic.unit}`;
   }
 
+  if (topBackToUnit) {
+    topBackToUnit.href = comic.unitPage;
+    topBackToUnit.textContent = `← Back to ${comic.unit}`;
+  }
+
+  const activeUnitLink =
+    document.querySelector(`.topic-common-nav a[href="${comic.unitPage}"]`);
+  if (activeUnitLink) {
+    activeUnitLink.setAttribute("aria-current", "page");
+  }
+
   if (footerUnit) {
     footerUnit.textContent =
       `${comic.unit} · ${comic.title}`;
@@ -179,7 +187,7 @@ document.addEventListener("DOMContentLoaded", function () {
       comic.unitPage;
 
     footerUnitLink.textContent =
-      `Explore ${comic.unit} →`;
+      `← Back to ${comic.unit}`;
   }
 
 
