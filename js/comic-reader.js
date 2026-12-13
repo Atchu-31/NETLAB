@@ -29,6 +29,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const breadcrumbUnit =
     document.getElementById("breadcrumb-unit");
 
+  const breadcrumbTopic =
+    document.getElementById("breadcrumb-topic");
+
   const comicUnitLabel =
     document.getElementById("comic-unit-label");
 
@@ -151,6 +154,13 @@ document.addEventListener("DOMContentLoaded", function () {
   if (breadcrumbUnit) {
     breadcrumbUnit.textContent =
       comic.unit;
+    breadcrumbUnit.href =
+      comic.unitPage;
+  }
+
+  if (breadcrumbTopic) {
+    breadcrumbTopic.textContent =
+      comic.title.toUpperCase();
   }
 
   if (comicUnitLabel) {

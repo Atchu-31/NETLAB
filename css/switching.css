@@ -6,13 +6,13 @@
 .sw-home{color:#4a5a7a;text-decoration:none;font-size:16px;font-weight:600}
 .sw-home:hover{color:#2563eb}
 
-.sw-container{width:min(1200px,92%);margin:28px auto;color:#0f1e3d}
-.sw-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px}
-.sw-kicker{color:#0891b2;font-size:12px;font-weight:800;letter-spacing:1.5px}
-.sw-intro h1{font-size:clamp(28px,4vw,40px);margin:8px 0;color:#0f1e3d}
+.sw-container{max-width:1250px;width:100%;margin:0 auto 48px;padding:0 34px;color:#0f1e3d}
+.sw-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;padding:10px 0 24px}
+.sw-kicker{color:var(--accent);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;margin:0 0 10px;text-transform:uppercase}
+.sw-intro h1{font-size:clamp(32px,4vw,42px);line-height:1.15;letter-spacing:-.04em;margin:0 0 10px;color:#0f1e3d}
 .sw-intro h1 span{color:#2563eb}
-.sw-intro p{max-width:700px;color:#4a5a7a;line-height:1.7;font-size:17px}
-.sw-tag{display:inline-block;padding:6px 10px;border-radius:6px;background:#eff6ff;color:#2563eb;font-size:11px;font-weight:800;white-space:nowrap;border:1.5px solid #bfdbfe}
+.sw-intro p{max-width:690px;color:#4a5a7a;line-height:1.8;font-size:17px;margin:0}
+.sw-tag{font:700 12px var(--mono);white-space:nowrap;color:var(--accent);border:2px solid var(--accent);border-radius:7px;padding:7px 12px;margin-bottom:3px;background:#eff6ff}
 
 .sw-card{min-width:0;padding:22px;margin-bottom:18px;border:2px solid #c8d4f0;border-radius:13px;background:#fff;box-shadow:0 2px 12px rgba(37,99,235,.08)}
 .sw-card-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
@@ -138,8 +138,11 @@
   .sw-concept-grid{grid-template-columns:repeat(2,1fr)}
   .sw-intro{align-items:flex-start;flex-direction:column}
 }
+@media(max-width:560px){
+  .sw-container{padding:0 16px}
+}
 @media(max-width:430px){
-  .sw-container{width:94%}
+  .sw-container{padding:0 14px}
   .sw-card{padding:14px}
   .sw-computers{gap:12px 15%}
   .sw-pc code{font-size:8px}

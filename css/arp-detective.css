@@ -1,12 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{
+  --bg:#f0f4ff;--panel:#ffffff;--panel2:#f5f7ff;--text:#0f1e3d;
   --ink:#0f1e3d;--paper:#f0f4ff;--mint:#d1fae5;--acid:#fef08a;
-  --coral:#f87171;--sky:#bae6fd;--muted:#4a5a7a;--line:#c8d4f0;
+  --coral:#f87171;--sky:#bae6fd;--muted:#4a5a7a;--line:#c8d4f0;--line2:#b0c0e8;
   --accent:#2563eb;--teal:#0891b2;--green:#16a34a;--orange:#ea580c;
-  --mono:'DM Mono',monospace;--display:'Manrope',sans-serif
+  --font:'Manrope',system-ui,sans-serif;--mono:'DM Mono',monospace;--display:'Manrope',sans-serif;
+  --shadow:0 2px 12px rgba(37,99,235,.10)
 }
 *{box-sizing:border-box}
-body.arp-page{margin:0;min-height:100vh;background:#e8eeff;color:var(--ink);font-family:var(--display);display:grid;place-items:center;padding:clamp(10px,2.5vw,28px);line-height:1.5;font-size:17px}
+body.arp-page{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--display);display:grid;place-items:center;padding:clamp(10px,2.5vw,28px);line-height:1.6;font-size:17px}
+.arp-page .breadcrumb{padding:0 0 14px;font:600 13px var(--mono);color:var(--muted)}
+.arp-page .breadcrumb a{color:var(--accent);text-decoration:none}
+.arp-page .breadcrumb a:hover{text-decoration:underline}
 .game-shell{width:min(1360px,100%);background:var(--paper);border:2px solid var(--line);box-shadow:0 16px 60px rgba(37,99,235,.12);border-radius:10px;overflow:hidden}
 .game-topbar{height:58px;padding:0 20px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border-bottom:2px solid var(--line);background:#fff}
 .back-link{width:max-content;color:var(--muted);font:600 13px var(--mono)}
