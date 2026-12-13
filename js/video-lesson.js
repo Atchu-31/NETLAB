@@ -149,8 +149,9 @@ if (!lesson) {
   document.getElementById("video-breadcrumb-title").textContent =
     lesson.title.toUpperCase();
 
-  document.getElementById("video-unit-label").textContent =
-    lesson.unit.toUpperCase();
+  const videoUnitLabel = document.getElementById("video-unit-label");
+  videoUnitLabel.textContent = lesson.unit.toUpperCase();
+  videoUnitLabel.href = lesson.unitPage;
 
   document.getElementById("video-unit-eyebrow").textContent =
     `COMPUTER NETWORKS · ${lesson.unit.toUpperCase()}`;

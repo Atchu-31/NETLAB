@@ -111,25 +111,36 @@
 
 .topic-portal-intro {
   padding: clamp(20px, 4vw, 34px);
-  border: 1px solid var(--line, #c8d4f0);
-  border-radius: 14px;
+  border: 2px solid var(--line, #c8d4f0);
+  border-radius: 12px;
   background: var(--panel, #fff);
   color: var(--text, #0f1e3d);
-  box-shadow: var(--shadow, 0 2px 12px rgba(37, 99, 235, .08));
+  box-shadow: var(--shadow, 0 2px 12px rgba(37, 99, 235, .10));
+}
+
+.topic-portal-intro .eyebrow,
+.topic-portal-intro .pf-eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent, #2563eb);
+  font: 600 11px var(--mono, 'DM Mono', monospace);
+  letter-spacing: .14em;
+  text-transform: uppercase;
 }
 
 .topic-portal-intro h1 {
   margin: 0 0 10px;
-  font-size: clamp(30px, 5vw, 44px);
-  line-height: 1.2;
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.15;
 }
 
 .topic-portal-intro p:last-child {
-  max-width: 850px;
+  max-width: 690px;
   margin-bottom: 0;
   color: var(--muted, #4a5a7a);
   font-size: 17px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .topic-mode-selection {
@@ -154,10 +165,11 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 22px;
-  border: 1px solid var(--line, #c8d4f0);
+  border: 2px solid var(--line, #c8d4f0);
   border-radius: 12px;
   background: var(--panel, #fff);
   color: var(--text, #0f1e3d);
+  box-shadow: var(--shadow, 0 2px 12px rgba(37, 99, 235, .10));
 }
 
 .topic-mode-card h3 {
