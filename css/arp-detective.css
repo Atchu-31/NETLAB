@@ -12,6 +12,7 @@ body.arp-page{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);fo
 .arp-page .breadcrumb{padding:0 0 14px;font:600 13px var(--mono);color:var(--muted)}
 .arp-page .breadcrumb a{color:var(--accent);text-decoration:none}
 .arp-page .breadcrumb a:hover{text-decoration:underline}
+body.arp-page>.testing-pad-host{width:min(1120px,calc(100% - 36px));margin:24px auto 40px}
 .game-shell{width:min(1360px,100%);background:var(--paper);border:2px solid var(--line);box-shadow:0 16px 60px rgba(37,99,235,.12);border-radius:10px;overflow:hidden}
 .game-topbar{height:58px;padding:0 20px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border-bottom:2px solid var(--line);background:#fff}
 .back-link{width:max-content;color:var(--muted);font:600 13px var(--mono)}
